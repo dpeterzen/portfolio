@@ -22,7 +22,7 @@ The welcome window opens on phones and desktops. Select a project to open it, or
 
 The taskbar camera prints the current scene with a local postmark. Edit the message, then choose **Save PNG**. Switching scenes leaves the print intact until **Retake**. The camera only reads the portfolio artwork. The message and image stay in the browser.
 
-Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a time. Turning motion off in Display or enabling reduced motion on the device keeps these details still.
+Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a time. The courier cat has a different outfit and greeting in each scene. Tap once to wake the cat and again to read the delivery. Turning motion off in Display or enabling reduced motion on the device keeps these details still.
 
 ## Go Sox
 
@@ -32,7 +32,7 @@ The app uses no API key, background polling or application server. The site allo
 
 ## Globe
 
-Open **Globe** from the desktop, Start menu or [direct link](https://danimal-dev.com/#globe). The canvas turns toward Boston, drops a city pin and shows the local time. **Spin again** replays the animation. With motion disabled the pin appears immediately.
+Open **Globe** from the desktop, Start menu or [direct link](https://danimal-dev.com/#globe). The canvas turns toward Boston, drops a city pin and shows the local time. Four seconds after the pin lands, a tiny saucer flies around Earth once. **Spin again** replays the sequence. With motion disabled the pin appears immediately and the saucer stays hidden.
 
 The coordinates are fixed to central Boston. The app never requests a visitor's location. The coastline samples in `dist/globe.js` come from [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), sampled every two degrees of latitude. Rendering runs locally with no map service.
 

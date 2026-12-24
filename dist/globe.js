@@ -121,6 +121,36 @@ window.PortfolioGlobe = (() => {
     });
     return samples;
   }
+  function makeSaucer() {
+    const sprite = document.createElement('canvas');
+    const pixels = [
+      '         #######         ',
+      '       ##wwwwaac##       ',
+      '      #wwaaaccccpb#      ',
+      '      #waapgggpppb#      ',
+      '     #waapgggggppbb#     ',
+      '     #wacpg#g#gppbb#     ',
+      '     #acbppgggppbbb#     ',
+      '   ##wwaaabbbbbbbccp##   ',
+      ' ##wwwwwwwwwwwaaaacccp## ',
+      '#aaaccccccccccccpppppppb#',
+      '#pppppppppppppppppppppbb#',
+      ' ###bbbbbbbbbbbbbbbbb### ',
+      '    ###ppppppppppp###    ',
+      '       ##aaaaaaa##       ',
+      '         #######         '
+    ];
+    const colors = {'#':'#13132e',w:'#fffcec',a:'#a9faff',c:'#69a8e6',p:'#7154b2',b:'#332c6a',g:'#bdff76'};
+    sprite.width = pixels[0].length;
+    sprite.height = pixels.length;
+    const paint = sprite.getContext('2d');
+    pixels.forEach((row,y) => [...row].forEach((pixel,x) => {
+      if (pixel === ' ') return;
+      paint.fillStyle = colors[pixel];
+      paint.fillRect(x,y,1,1);
+    }));
+    return sprite;
+  }
   function init() {
     const box = document.querySelector('#window-globe'), root = document.documentElement;
     const ctx = box.querySelector('canvas').getContext('2d');
@@ -129,7 +159,7 @@ window.PortfolioGlobe = (() => {
     const cx=160, cy=119, R=94;
     const ocean=['#091831','#0a2243','#0c2a51','#0e365f','#12426f','#164c7c'];
     const earth=['#166880','#268a9a','#36a8aa','#5ad3b6','#88ecc3','#c3ffce'];
-    let globe,backdrop,frame = null,timer = null;
+    let globe,backdrop,saucer,frame = null,timer = null,flybyTimer = null;
     // Cache the stationary stars and ocean so only the surface dots rotate.
     function prepare() {
       globe=makeMap();
@@ -188,6 +218,63 @@ window.PortfolioGlobe = (() => {
       ctx.fillStyle='#fff4cf';ctx.fillRect(-2,-10,5,4);
       ctx.restore();
     }
+    function orbitPoint(angle) {
+      const x = Math.round(-129*Math.cos(angle));
+      const y = Math.round(62*Math.sin(angle) - .28*x + 2*Math.sin(10*angle));
+      return [cx+x,cy+y];
+    }
+    // A tilted orbit, with the far side masked by the stationary Earth.
+    function flyby() {
+      flybyTimer = null;
+      saucer ??= makeSaucer();
+      const still = ctx.getImageData(0,0,320,240);
+      const begin = performance.now();
+      function fly(now) {
+        const t = Math.max(0,now-begin)/5200;
+        ctx.putImageData(still,0,0);
+        if (t >= 1) {
+          frame = null;
+          return;
+        }
+        const angle = -1 + t * (Math.PI+2.6);
+        const depth = Math.sin(angle);
+        ctx.save();
+        if (depth < 0) {
+          ctx.beginPath();
+          ctx.rect(0,0,320,240);
+          ctx.moveTo(cx+R+1,cy);
+          ctx.arc(cx,cy,R+1,0,Math.PI*2);
+          ctx.clip('evenodd');
+        }
+        // Leave a few fading points of light along the same curve.
+        for (let i=0;i<5;i++) {
+          const [x,y] = orbitPoint(angle-.14-.055*i);
+          ctx.fillStyle = ['#c2fbff','#90e8ff','#6bbfffbd','#a39cff88','#8079fb66'][i];
+          const size = i < 2 ? 2 : 1;
+          ctx.fillRect(x,y,size,size);
+        }
+        // Bank at the turns and grow a few pixels as the ship passes in front.
+        ctx.translate(...orbitPoint(angle));
+        ctx.rotate(.18*Math.cos(angle) - .07);
+        ctx.imageSmoothingEnabled = false;
+        const size = 1.1 + .2*depth;
+        ctx.scale(size,size);
+        ctx.drawImage(saucer,-12,-8);
+        for (let i=0;i<5;i++) {
+          ctx.fillStyle = i === Math.floor((now-begin)/130)%5 ? '#fffcab' : '#ff9178';
+          ctx.fillRect(-10+i*5,1,2,2);
+        }
+        ctx.restore();
+        frame = requestAnimationFrame(fly);
+      }
+      frame = requestAnimationFrame(fly);
+    }
+    function stopJourney() {
+      clearTimeout(flybyTimer);
+      flybyTimer = null;
+      cancelAnimationFrame(frame);
+      frame = null;
+    }
     function tick() {
       const now = new Date();
       clock.dateTime = now.toISOString();
@@ -196,7 +283,7 @@ window.PortfolioGlobe = (() => {
     }
     function start() {
       if (box.hidden || document.hidden || root.dataset.motion !== 'on') return;
-      cancelAnimationFrame(frame);
+      stopJourney();
       const begin = performance.now();
       render(0,-1);
       function turn(now) {
@@ -205,6 +292,7 @@ window.PortfolioGlobe = (() => {
         const drop = Math.min(1,(elapsed-2210)/450);
         render(1-(1-t)**3,drop);
         frame = drop < 1 ? requestAnimationFrame(turn) : null;
+        if (drop === 1) flybyTimer = setTimeout(flyby,4000);
       }
       frame = requestAnimationFrame(turn);
     }
@@ -213,16 +301,14 @@ window.PortfolioGlobe = (() => {
     // minimized window or switching back to the tab keeps Boston in view.
     function sync() {
       if (box.hidden || document.hidden) {
-        cancelAnimationFrame(frame);
-        frame = null;
+        stopJourney();
         clearTimeout(timer);
         timer = null;
         return;
       }
       spin.hidden = root.dataset.motion !== 'on';
-      if (spin.hidden && frame !== null) {
-        cancelAnimationFrame(frame);
-        frame = null;
+      if (spin.hidden && (frame !== null || flybyTimer !== null)) {
+        stopJourney();
         render(1,1);
       }
       if (timer === null) {

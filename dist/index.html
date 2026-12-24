@@ -25,11 +25,11 @@
   <meta name="twitter:image" content="https://danimal-dev.com/assets/og-image.jpg?v=5">
   <meta name="twitter:image:alt" content="A cat sleeps on a retro window with a smiling pixel computer and the words danimal dev above a moonlit desert city.">
   <script src="theme.js?v=20261224-1"></script><script src="motion.js?v=20261224-1" defer></script><link rel="stylesheet" href="styles.css?v=20261224-6">
-  <link rel="stylesheet" href="desktop.css?v=20261224-4">
+  <link rel="stylesheet" href="desktop.css?v=20261224-5">
   <script src="postcards.js?v=20261224-4" defer></script>
-  <script src="globe.js?v=1" defer></script>
+  <script src="globe.js?v=2" defer></script>
   <script src="redsox.js?v=1" defer></script>
-  <script src="projects.js?v=20261224-1" defer></script><script src="window-state.js?v=20261028-12" defer></script><script src="notes.js?v=20261028-12" defer></script><script src="secrets.js?v=20261224-2" defer></script><script src="games-engine.js?v=20261028-12" defer></script><script src="arcade.js?v=20261028-12" defer></script><script src="app.js?v=20261224-3" defer></script><script src="greeting.js?v=20261028-12" defer></script><script src="wallpaper.js?v=20261224-1" defer></script>
+  <script src="projects.js?v=20261224-1" defer></script><script src="window-state.js?v=20261028-12" defer></script><script src="notes.js?v=20261028-12" defer></script><script src="secrets.js?v=20261224-3" defer></script><script src="games-engine.js?v=20261028-12" defer></script><script src="arcade.js?v=20261028-12" defer></script><script src="app.js?v=20261224-3" defer></script><script src="greeting.js?v=20261028-12" defer></script><script src="wallpaper.js?v=20261224-1" defer></script>
 </head>
 <body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -172,6 +172,13 @@
   <header class="desktop-topbar"><button type="button" class="os-name" aria-label="Daniel Peterson’s portfolio, open readme" data-launch="about"><svg class="pixel-icon" aria-hidden="true"><use href="#i-computer"/></svg>danimal dev</button><div class="desktop-controls"><div class="scene-switch" role="group" aria-label="Wallpaper views"><button type="button" data-scene-step="-1" aria-label="Previous scene" title="Previous scene"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m8 2-4 4 4 4"/></svg></button><span id="scene-name">City</span><button type="button" data-scene-step="1" aria-label="Next scene" title="Next scene"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button><span id="wallpaper-view" class="sr-only" role="status"></span></div><div class="theme-switch" role="group" aria-label="Desktop theme"><button type="button" data-theme-choice="dune" aria-pressed="true"><svg class="pixel-icon" aria-hidden="true"><use href="#i-dune"/></svg>Dune</button><button type="button" data-theme-choice="keep" aria-pressed="false"><svg class="pixel-icon" aria-hidden="true"><use href="#i-keep"/></svg>Keep</button><button type="button" data-theme-choice="coda" aria-pressed="false"><svg class="pixel-icon" aria-hidden="true"><use href="#i-spark"/></svg>Coda</button></div></div></header>
   <main id="workspace" aria-label="Portfolio desktop"><h1 class="sr-only">Daniel Peterson’s portfolio desktop</h1><div id="scene-interactions"><div class="artwork-plane"><div id="world-notes" hidden></div><button id="desk-lamp" type="button" aria-label="Turn desk lamp off" aria-pressed="true" hidden><span class="lamp-glow" aria-hidden="true"></span><span class="lamp-hint">click lamp · on</span></button></div></div><div class="desktop-icons" id="desktop-icons" aria-label="Desktop folders and shortcuts"></div><button type="button" id="coda-launcher" class="desktop-icon coda-launcher" aria-label="Open The Beginner’s Guide.exe" title="Open The Beginner’s Guide.exe — or type coda in the terminal"><span class="icon-art"><img src="assets/favicon-notes.svg" width="48" height="48" alt=""></span><span class="icon-label">The Beginner’s Guide.exe</span></button><button type="button" id="courier" aria-label="Wake the cat" title="Wake the cat">
     <svg viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true">
+      <defs>
+        <g id="cat-note">
+          <path fill="#173358" d="M-2-6h4v3h3v2h2v3H4v3H1v2h-3V4h-3V2h-2v-4h3v-3h2z"/>
+          <path fill="#7bddf0" d="M-1-5h2v4h2v-1h2v1H4v2h1v1H2v2H1v1h-2V3h-2v1h-1V1h-2v-2h3v-2h1v1h1z"/>
+          <path fill="#e3ffff" d="M-1-2h2v1h1v2H1v1h-2V1h-1v-2h1z"/>
+        </g>
+      </defs>
       <g class="cat-tail">
         <path fill="#301f25" d="M27 17h6v-3h1v-3h4v1h1v6h-1v2h-2v2h-9z"/>
         <path fill="#e58041" d="M28 18h6v-3h1v-3h3v5h-1v2h-2v2h-7z"/>
@@ -181,18 +188,83 @@
       <path fill="#f29b4e" d="M13 16h1v-3h3v-2h3v-1h7v1h2v2h1v3h1v5h-2v1H13z"/>
       <path fill="#ab4d30" d="M20 11h2v4h-2zm4-1h2v4h-2zm4 3h2v3h-2z"/>
       <path fill="#fff0c6" d="M13 18h7v2h3v2H13z"/>
+      <!-- The same little scrap of fabric doubles as a quilt and a royal cape. -->
+      <g class="cat-gear cat-quilt cat-royal">
+        <path fill="#302134" d="M14 12h2v-2h3V8h9v1h2v2h2v4h1v6h-2v2H15z"/>
+        <path fill="var(--cat-fabric)" d="M15 13h2v-2h3V9h7v1h2v2h2v4h1v4h-2v2H16z"/>
+        <path fill="#171b4a" opacity=".48" d="M29 13h2v4h1v3h-2v2H16v-3h8v-2h4v-2h1z"/>
+        <path fill="#ffdd94" d="M16 19h13v-2h2v2h-1v1H16zm5-7h1v1h1v1h-1v1h-1v-1h-1v-1h1zm5 2h1v1h-1z"/>
+      </g>
+      <g class="cat-gear cat-scout">
+        <g class="cat-scarf">
+          <path fill="#432134" d="M14 12h5V9h3V7h6V6h5V4h3v5h-3v2h-6v2h-6v2h-7z"/>
+          <path fill="#cc3947" d="M16 13h4v-3h3V8h6V7h5V6h1v2h-3v2h-6v2h-6v2h-4z"/>
+          <path fill="#ff895e" d="M20 10h3V8h6V7h4v1h-4v1h-6v2h-3z"/>
+        </g>
+        <path fill="#8e2736" d="M13 11h5v1h2v3h-2v6h-4z"/>
+        <path fill="#fe5840" d="M15 12h4v2h-1v2h-3z"/>
+      </g>
+      <g class="cat-gear cat-drake">
+        <g class="cat-wing">
+          <path fill="#381e35" d="M16 14v-3h2V9h2V7h3V5h8v1h3v2h-2v1h-2v3h1v3h-5v2h-3v-2h-3v2h-4z"/>
+          <path fill="#ad3446" d="M17 14v-2h2v-2h2V8h2V7h8v1h-2v5h-4v2h-1v-1h-5v2h-2z"/>
+          <path fill="#f37a58" d="M17 12h2v-2h2V8h2V6h8v1h-7v2h-2v2h-2v2h-3z"/>
+          <path fill="#762738" d="M22 10h2v2h1v2h-2v-2h-1zm4-2h1v2h2v2h-2v-2h-1z"/>
+        </g>
+      </g>
+      <path fill="#301f25" d="M3 18h13v5H3z"/>
+      <path fill="#ffe9b8" d="M4 19h10v3H4z"/>
       <g class="cat-face">
         <path fill="#301f25" d="M4 21H2v-6h1V8h2v1h2v2h5V9h2V8h2v7h1v5h-1v2H4z"/>
         <path fill="#ffae5c" d="M4 20H3v-5h1v-5h1v1h2v1h6v-2h2v5h1v5h-2v1H4z"/>
         <path fill="#b65233" d="M8 12h1v2H8zm2 0h1v2h-1zM4 11h1v2H4zm10 0h1v2h-1z"/>
         <path fill="#ffebbf" d="M4 18h3v-1h5v1h3v2h-2v1H5v-1H4z"/>
-        <path class="cat-eyes" fill="#301f25" d="M5 16h3v1H5zm6 0h3v1h-3z"/><path fill="#702d26" d="M9 18h1v1H9z"/>
+        <path fill="#301f25" d="M5 16h3v1H5zm6 0h3v1h-3z"/>
+        <g class="cat-peek">
+          <path fill="#301f25" d="M5 14h3v3H5z"/>
+          <path fill="#fffbe4" d="M5 14h1v1H5z"/>
+        </g>
+        <g class="cat-alert">
+          <path fill="#301f25" d="M11 14h3v3h-3z"/>
+          <path fill="#fffbe4" d="M11 14h1v1h-1z"/>
+          <path fill="#f47e56" d="M4 17h2v1H4zm9 0h2v1h-2z"/>
+        </g>
+        <path fill="#702d26" d="M9 18h1v1H9z"/>
+        <g class="cat-gear cat-scout">
+          <path fill="#432134" d="M4 7h5v1h1V7h5v1h1v4h-1v1h-5v-2H9v2H4v-1H3V8h1z"/>
+          <path fill="#e59940" d="M4 8h4v1h3V8h4v4h-4v-2H8v2H4z"/>
+          <path fill="#285c88" d="M5 9h3v2H5zm6 0h3v2h-3z"/>
+          <path fill="#8be4e6" d="M5 9h2v1H5zm6 0h2v1h-2z"/>
+        </g>
+        <g class="cat-gear cat-royal">
+          <path fill="#342237" d="M4 3h2v1h1v1h1V3h1V1h2v2h1v2h1V4h1V3h2v4h-1v4H5V7H4z"/>
+          <path fill="#ffbd39" d="M5 5h1v1h3V4h1V3h1v3h3V5h1v2h-1v3H6V7H5z"/>
+          <path fill="#fff4a3" d="M5 4h1v1H5zm4-2h2v2H9zm5 2h1v1h-1zM6 8h8v1H6z"/>
+          <path fill="#3572c1" d="M9 7h2v2H9z"/>
+        </g>
+        <g class="cat-gear cat-drake">
+          <path fill="#432134" d="M4 11V7h2V5h2V4h2v3H9v2H8v2zm7 0V7h2V5h2V4h2v3h-1v2h-1v2z"/>
+          <path fill="#ffda84" d="M5 10V8h1V7h1V6h2v1H8v1H7v2zm7 0V8h1V7h1V6h2v1h-1v1h-1v2z"/>
+        </g>
+        <g class="cat-gear cat-paper">
+          <path fill="#2a2030" d="M1 7h3V5h2V3h2V1h3v2h2v2h2v2h3v5H1z"/>
+          <path fill="#ffefc9" d="M2 8h3V6h2V4h2V2h1v2h2v2h2v2h3v3H2z"/>
+          <path fill="#b2bfd0" d="M9 4h1v5H9zM2 8h6v1H2zm9 0h6v1h-6zm-7 2h4v1H4z"/>
+        </g>
       </g>
-      <path fill="#301f25" d="M2 21h6v-1h6v1h4v3H2z"/><path fill="#ffe9b8" d="M3 22h4v1H3zm7-1h3v1h3v1h-6z"/>
-      <path class="cat-mail" fill="#fff2c3" stroke="#50263a" d="M14.5 14.5h12v8h-12zM15 15l5.5 4 5.5-4"/>
-      <path class="cat-heart" fill="#ff856e" d="M6 1h3v1h1V1h3v1h1v3h-1v1h-1v1h-1v1h-1v1H9V8H8V7H7V6H6V5H5V2h1z"/>
+      <path fill="#301f25" d="M7 21h1v-1h6v1h4v3H7z"/><path fill="#ffe9b8" d="M10 21h3v1h3v1h-6z"/>
+      <g class="cat-paw">
+        <path fill="#301f25" d="M2 21h6v3H2z"/><path fill="#ffe9b8" d="M3 22h4v1H3z"/>
+      </g>
+      <g class="cat-gear cat-chase"><use href="#cat-note" transform="translate(-2 10) scale(.7)"/></g>
+      <g class="cat-mail">
+        <path fill="#fff2c3" stroke="#50263a" d="M15.5 14.5h12v8h-12zM16 15l5.5 4 5.5-4"/>
+        <path fill="#ca3a49" d="M20 18h3v2h-1v1h-1v-1h-1z"/>
+      </g>
+      <use class="cat-delivery" href="#cat-note" x="22" y="17"/>
     </svg>
     <span class="cat-nap" aria-hidden="true">z<span>z</span></span>
+    <span class="cat-says" aria-hidden="true"></span>
   </button><div id="windows"></div><noscript><p class="noscript-message">Enable JavaScript to open the desktop folders. <a href="https://ruthiepaintings.com">Ruthie Paintings</a> · <a href="https://github.com/dpeterzen/portfolio">Source</a></p></noscript></main>
   <nav class="start-menu" id="start-menu" aria-label="Start menu" hidden><div class="start-banner"><span>portfolio</span><small>Daniel Peterson</small></div><div id="start-items"></div><a class="start-item" href="https://github.com/dpeterzen/portfolio" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-source"/></svg>View source <span aria-hidden="true">↗</span></a><button type="button" class="start-item restart-desktop" id="restart-desktop" title="Return to Dune and hide Coda until you discover it again"><span aria-hidden="true">↻</span>Reboot desktop</button></nav>
   <footer class="taskbar"><button class="start-button raised" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><svg aria-hidden="true"><use href="#i-start"/></svg>Start</button><span class="taskbar-grip" aria-hidden="true"></span><nav id="task-buttons" class="task-buttons" aria-label="Open windows"></nav><div class="system-tray"><button type="button" data-launch="camera" id="shutter" aria-label="Take a postcard" title="Take a postcard"><svg class="pixel-icon" aria-hidden="true"><use href="#i-camera"/></svg></button><button type="button" id="chimes" aria-pressed="false" aria-label="Desktop sounds" title="Turn on desktop sounds">

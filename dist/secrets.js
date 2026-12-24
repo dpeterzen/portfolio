@@ -100,10 +100,20 @@
     const play = setupChimes();
     // The cat delivers the file that can also be found via the terminal.
     const cat = document.querySelector('#courier');
+    const speech = cat.querySelector('.cat-says');
+    const replies = {
+      dune: {city:'Sorry about the sand.', room:'Read it to me?'},
+      keep: {city:'Royal mail. For you.', room:'Shh. The dragon’s asleep.'},
+      coda: {city:'Caught one!', room:'I saved your place.'}
+    };
     let napTimer;
+    function updateSpeech() {
+      speech.textContent = cat.classList.contains('awake') ? replies[currentTheme()][root.dataset.wallpaperScene] : '';
+    }
     function setAwake(awake) {
       clearTimeout(napTimer);
       cat.classList.toggle('awake', awake);
+      updateSpeech();
       cat.title = awake ? (currentTheme() === 'coda' ? 'Read a blue note' : 'Open unsent.txt') : 'Wake the cat';
       cat.setAttribute('aria-label', cat.title);
       if (awake) napTimer = setTimeout(() => setAwake(false), 15000);
@@ -112,7 +122,7 @@
       if (!cat.classList.contains('awake')) {
         setAwake(true);
         play(659, 988);
-        document.querySelector('#desktop-status').textContent = 'The cat brought you mail. ' + cat.title;
+        document.querySelector('#desktop-status').textContent = speech.textContent + ' ' + cat.title;
         return;
       }
       setAwake(false);
@@ -363,7 +373,7 @@
       if (event.detail.id === 'notes') selectNote(selectedNote);
       if (event.detail.id === 'terminal') input.focus({preventScroll:true});
     });
-    new MutationObserver(() => { syncLamp(); syncWorldNotes(); }).observe(root,{attributes:true,attributeFilter:['data-wallpaper-scene']});
+    new MutationObserver(() => { syncLamp(); syncWorldNotes(); updateSpeech(); }).observe(root,{attributes:true,attributeFilter:['data-wallpaper-scene']});
     new MutationObserver(updateLetter).observe(document.querySelector('#window-letter'),{attributes:true,attributeFilter:['hidden']});
     print('NIGHT SHIFT','terminal-welcome');
     syncTheme();
