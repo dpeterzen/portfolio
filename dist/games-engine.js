@@ -89,7 +89,7 @@
       this.particles=this.particles.filter(p=>p.life>0);
       if(!this.rocks.length && this.mode==='running'){this.wave++;this.spawnWave();}
     }
-    snapshot(){return {game:'asteroids',mode:this.mode,coordinates:'640 × 480; origin top-left, x right, y down; edges wrap; angle radians',score:this.score,lives:this.lives,wave:this.wave,ship:{...this.ship},asteroids:this.rocks.map(({x,y,vx,vy,r,size})=>({x,y,vx,vy,r,size})),bullets:this.bullets,cooldown:this.cooldown};}
+    snapshot(){return {game:'cartwars',mode:this.mode,coordinates:'640 × 480; origin top-left, x right, y down; edges wrap; angle radians',score:this.score,lives:this.lives,wave:this.wave,ship:{...this.ship},asteroids:this.rocks.map(({x,y,vx,vy,r,size})=>({x,y,vx,vy,r,size})),bullets:this.bullets,cooldown:this.cooldown};}
   }
   const api={Snake,Asteroids};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ArcadeGames=api;

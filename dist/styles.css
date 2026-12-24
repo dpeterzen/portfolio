@@ -544,8 +544,7 @@ html[data-motion=off] #desk-lamp::after{display:none}
 
 /* The pocket arcade uses the same window chrome as the rest of the desktop. */
 .arcade{--arcade-ink:#cce8ff;display:flex;flex-direction:column;flex:1;min-height:0;background:#0c1a3a;color:var(--arcade-ink);font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
-.arcade-asteroids{--arcade-ink:#b8e6e3;background:#081923}
-.game-window{min-width:320px;min-height:360px}
+.game-window{min-width:min(320px,calc(100% - 16px));min-height:360px}
 .game-window .window-content{overflow:hidden}
 .arcade-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid #90b28c40;letter-spacing:.04em}
 .arcade-label{font-size:9px;opacity:.6;width:100%}
@@ -553,7 +552,6 @@ html[data-motion=off] #desk-lamp::after{display:none}
 .arcade-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .arcade-screen canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;image-rendering:pixelated}
 .arcade-overlay{position:relative;text-align:center;background:#0c1c18ed;border:1px solid #96bd8560;box-shadow:0 8px 30px #0005;padding:24px 18px;max-width:94%;max-height:100%;overflow:auto;z-index:1}
-.arcade-asteroids .arcade-overlay{background:#0a1b26f2;border-color:#92cfce60}
 .arcade-eyebrow{font-size:9px;letter-spacing:.18em;opacity:.7}
 .arcade-overlay h2{font:700 clamp(25px,4vw,38px)/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;margin:12px 0;color:var(--arcade-ink)}
 .arcade-overlay p{margin:10px 0 18px}
@@ -574,11 +572,37 @@ html[data-motion=off] #desk-lamp::after{display:none}
 }
 .arcade-moonworm :is(.arcade-footer,.arcade-toolbar){border-color:#5087d555}
 .arcade-moonworm .arcade-overlay{background:#0d2049f5;border-color:#5c90db;box-shadow:0 0 0 3px #08132c,0 6px 0 #060c25a1;padding-block:16px}
-.moonworm-badge{margin:auto;width:56px;height:56px;filter:drop-shadow(2px 3px #070f2c)}
+.arcade-badge{margin:auto;width:56px;height:56px;filter:drop-shadow(2px 3px #070f2c)}
 .arcade-moonworm .arcade-eyebrow{display:none}
 .arcade-moonworm .arcade-overlay h2{font:600 clamp(28px,4vw,42px)/1 var(--pixel);color:#baf6ff;letter-spacing:1px;text-shadow:0 3px #3671e3,0 5px #07122e;margin:6px 0 13px}
 .arcade-moonworm .arcade-play{--chrome:#7ddfff;--bevel-light:#dbfaff;--bevel-shadow:#3993cc;color:#0c214b;font-weight:600}
 .arcade-moonworm [data-game-best]{color:#ffe9a2}
-@media(max-height:590px),(max-width:370px){.arcade-moonworm .moonworm-badge{width:36px;height:36px}}
+@media(max-height:590px),(max-width:370px){.arcade .arcade-badge{width:36px;height:36px}}
+/* Cartwars: lamplit asphalt outside, a cream shelf tag under a store awning inside. */
+.arcade-cartwars {
+  --arcade-ink:#ffe9c9;--chrome:#4a3f63;--ink:#fff6e4;--bevel-light:#8a7aa8;--bevel-shadow:#2c2440;--bevel-dark:#110d1d;
+  background:#1d1a2c;font-family:var(--mono);
+}
+.arcade-cartwars :is(.arcade-footer,.arcade-toolbar){border-color:#8a7aa855}
+.arcade-cartwars .arcade-screen canvas{image-rendering:auto}
+.arcade-cartwars:not(:fullscreen) .arcade-screen canvas{max-width:min(100%,640px);max-height:min(100%,480px)}
+.arcade-cartwars .arcade-overlay {
+  padding:26px 22px 16px;color:#3a2434;border:0;box-shadow:0 0 0 3px #1a1323,0 6px 0 3px #0d0a16a1;
+  background:repeating-linear-gradient(90deg,#d8433f 0 14px,#fff8e8 14px 28px) 0 0/100% 12px no-repeat,linear-gradient(#a92f36,#a92f36) 0 12px/100% 3px no-repeat,#fff3d9;
+}
+.arcade-cartwars .arcade-badge{filter:none}
+.arcade-cartwars .arcade-eyebrow{display:block;margin-top:4px}
+.arcade-cartwars .arcade-overlay h2{font:600 clamp(28px,4vw,42px)/1 var(--pixel);color:#c8323e;letter-spacing:1px;text-shadow:0 2px #f6c65b;margin:8px 0 12px}
+.arcade-cartwars [data-game-message]{text-wrap:balance}
+.arcade-cartwars .arcade-play{--chrome:#ffc84f;--bevel-light:#fff0b8;--bevel-shadow:#c98a2b;color:#3a2434;font-weight:600}
+.arcade-cartwars [data-game-best]{color:#ffd25e}
 @media(pointer:coarse),(max-width:639px){.arcade-touch{display:flex}.arcade-stage{margin:8px}.arcade-toolbar{padding:8px 10px}.arcade-footer{padding:8px 10px}.arcade-overlay{padding:18px 12px}}
+@media(max-height:590px),(max-width:370px){
+  .arcade-cartwars .arcade-overlay{padding:19px 12px 8px}
+  .arcade-cartwars .arcade-eyebrow{display:none}
+  .arcade-cartwars .arcade-overlay h2{margin:4px 0 6px}
+  .arcade-cartwars .arcade-overlay p{margin:6px 0 10px}
+  .arcade-cartwars .arcade-play{padding-block:6px}
+  .arcade-cartwars .arcade-overlay .arcade-instructions{margin:8px 0 0;line-height:1.7}
+}
 @media(max-width:360px){.arcade-footer{gap:4px;font-size:9px}.arcade-footer button{padding:4px}}

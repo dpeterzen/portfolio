@@ -21,3 +21,7 @@ Cleanup: Stopped the local preview server and removed the task’s temporary bro
 - Checked the existing game state and time-step hooks, installed Playwright and the skill client. The installed headless Chromium is a newer build than Playwright's default, so the temporary client will use the installed executable.
 - Built Moonworm.exe with a blue pixel worm, crescent pickups and a starry 24 × 24 board. The old `#snake` link resolves to `#moonworm` and existing best scores use the same storage key.
 - Reviewed the game client's Chromium screenshot and state after two turns and one pickup (score 10, length 5). Chromium and WebKit checks passed for both launchers, the legacy bookmark, movement, scoring, pause/resume, game over, restart, fullscreen, minimize/restore, saved score, and 320px controls. No browser errors.
+
+### Cartwars refresh
+- The user requested a grocery store parking lot reskin of the existing Asteroids game, named Cartwars. Keep controls, physics, collisions, scoring and waves intact.
+- Built Cartwars.exe with a shopper, three sizes of angry customer, seven thrown foods, traffic-cone shield and a lamplit lot. Artwork is drawn in `dist/cartwars.js`. The old `#asteroids` link resolves to `#cartwars` and existing best scores use the same storage key.
