@@ -47,11 +47,11 @@ function setup({reduced = false, saved, brokenStorage = false} = {}) {
 }
 
 let app = setup();
-assert.equal(app.sceneName.textContent, 'City');
+assert.equal(app.sceneName.textContent, 'out');
 assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(29999); assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(1); assert.equal(app.root.dataset.wallpaperScene, 'room');
-assert.equal(app.sceneName.textContent, 'Room');
+assert.equal(app.sceneName.textContent, 'in');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene, 'room');
 app.document.emit('portfolio:theme', {theme: 'keep'});
@@ -134,10 +134,10 @@ assert.equal(app.timers.size, 1);
 app = setup();
 app.arrows[1].emit('click');
 app.document.emit('portfolio:theme', {theme:'coda'});
-assert.equal(app.sceneName.textContent, 'Room');
+assert.equal(app.sceneName.textContent, 'in');
 assert.equal(app.root.dataset.wallpaperScene,'room');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene,'city');
-assert.equal(app.sceneName.textContent, 'Cavern');
+assert.equal(app.sceneName.textContent, 'out');
 app.arrows[1].emit('click'); app.arrows[1].emit('click');
 assert.equal(app.status.textContent,'Cavern view');
 console.log('PASS: timed sequence, manual navigation and deadline reset, rapid clicks, theme viewpoint preservation, pause persistence, background tabs, reduced motion, and blocked storage.');

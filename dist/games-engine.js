@@ -37,7 +37,7 @@
         }
       }
     }
-    snapshot() {return {game:'snake',mode:this.mode,coordinates:'24 × 24 cells; origin top-left, x right, y down',score:this.score,body:this.body,food:this.food,direction:this.direction,queuedTurns:this.queue};}
+    snapshot() {return {game:'moonworm',mode:this.mode,coordinates:'24 × 24 cells; origin top-left, x right, y down',score:this.score,body:this.body,food:this.food,direction:this.direction,queuedTurns:this.queue};}
   }
   class Asteroids {
     constructor(random = Math.random) {this.random=random;this.width=640;this.height=480;this.reset();this.mode='ready';}

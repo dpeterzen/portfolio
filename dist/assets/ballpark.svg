@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 32" shape-rendering="crispEdges">
+  <defs>
+    <g id="lights">
+      <path fill="#0a332f" d="M0 0h13v7H9v19H4V7H0z"/>
+      <path fill="#70a790" d="M4 7h1v17H4zm4 0h1v17H8zM5 9h1v1H5zm1 1h1v1H6zm1 1h1v1H7zm0 3h1v1H7zm-1 1h1v1H6zm-1 1h1v1H5z"/>
+      <path fill="#fff0ad" d="M1 1h2v2H1zm3 0h2v2H4zm3 0h2v2H7zm3 0h2v2h-2zM1 4h2v2H1zm3 0h2v2H4zm3 0h2v2H7zm3 0h2v2h-2z"/>
+    </g>
+    <g id="flag">
+      <path fill="#e5deb5" d="M0 0h1v11H0z"/>
+      <path fill="#ef5053" d="M1 0h3v1h3v1h3v1H7v1H4v1H1z"/>
+    </g>
+  </defs>
+  <!-- The outfield lights, city skyline and left-field wall. -->
+  <path fill="#26665a" d="M6 32V19h7v-3h8v5h5v-8h8v3h5v-6h4V7h1v3h2v11h7v-9h3V9h5v3h2v6h7v-5h5V9h2V7h1V3h1v4h1v2h2v4h1v6h4V9h2V8h6v1h2v10h6v-6h8v2h4v4h11v-5h7v8h5v10z"/>
+  <path fill="#63947a" d="M40 12h1v6h-1zm3 0h1v4h-1zm12 2h6v1h-6zm21-1h5v1h-5zm13-3h1v5h-1zm3 0h1v5h-1zm12 5h5v1h-5z"/>
+  <use href="#lights" x="16" y="4"/><use href="#lights" x="114" y="4"/>
+  <use href="#flag" x="34" y="6"/><use href="#flag" x="68" y="5"/><use href="#flag" x="100" y="6"/>
+  <path fill="#0b3532" d="M0 27h7v-3h7v-2h8v-2h8v-3h76v1h9v2h10v3h9v3h10v6H0z"/>
+  <path fill="#44826a" d="M0 28h7v-3h7v-2h8v-2h8v-3h77v1h8v2h10v3h9v3h10v1h-11v-3h-9v-3h-10v-2H31v2h-8v2h-8v2H8v3H0z"/>
+  <path fill="#266052" d="M32 21h74v11H32z"/>
+  <path fill="#0d3c34" d="M36 23h34v8H36zm40 0h14v8H76zm19 0h7v8h-7z"/>
+  <path fill="#b6cda0" d="M38 24h5v1h-5zm0 3h5v1h-5zm7-3h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm-20 3h2v1h-2zm4 0h2v1h-2zm8 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm13-2h3v3h-3zm6 0h3v3h-3z"/>
+  <path fill="#ffb95f" d="M53 27h2v1h-2zm45-2h2v3h-2zM21 16h1v6h-1zm100 1h1v5h-1z"/>
+</svg>

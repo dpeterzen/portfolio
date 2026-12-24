@@ -5,9 +5,9 @@ const workspace = document.querySelector('#workspace');
 const windowsHost = document.querySelector('#windows');
 const taskButtons = document.querySelector('#task-buttons');
 const entries = [
-  {id:'about',title:'readme.txt',icon:'paper',windowTitle:'readme.txt — Notepad'},
+  {id:'about',title:'readme.txt',icon:'paper',windowTitle:'dan peterson — readme.txt'},
   ...projects.map(project=>({id:project.id,title:project.name,icon:'folder',project,windowTitle:project.name})),
-  {id:'snake',title:'Snake.exe',icon:'snake',game:true,windowTitle:'Snake.exe — Pocket arcade'},
+  {id:'moonworm',title:'Moonworm.exe',icon:'moonworm',game:true,windowTitle:'Moonworm.exe — Pocket arcade'},
   {id:'asteroids',title:'Asteroids.exe',icon:'asteroids',game:true,windowTitle:'Asteroids.exe — Sector patrol'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
   {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
@@ -32,7 +32,7 @@ let desktopReady = false;
 const windowEffects = new Map();
 let music, musicLoading;
 function loadMusic(app) {
-  musicLoading ??= import('./music.js?v=2').then(async ({createPlayer}) => {
+  musicLoading ??= import('./music.js?v=6').then(async ({createPlayer}) => {
     music = await createPlayer(app);
     music.sync(model.get('music'));
   }).catch(() => {
@@ -61,17 +61,23 @@ function animateWindowVisibility(id,app,task,show,fromTask,ghost,rect) {
 
 
 function selectIcon(button) {
-  icons.querySelectorAll('.desktop-icon').forEach(icon=>icon.classList.toggle('selected',icon===button));
+  workspace.querySelectorAll('.desktop-icon').forEach(icon=>icon.classList.toggle('selected',icon===button));
 }
+const displayStorm = `<svg class="display-storm" viewBox="0 0 32 32" aria-hidden="true">
+  <rect x="5" y="8" width="18" height="11" fill="#050c26"/>
+  <path fill="#fff5af" d="M14 8h4l-4 4h4l-7 7 2-5h-3z"/>
+</svg>`;
 function launchIcon(entry) {
   // Windows reached only from the scene or the terminal: no desktop icon, no Start entry.
   if (entry.launcher === false) return;
   if (entry.desktop !== false) {
     const button = document.createElement('button'); button.type='button'; button.className=`desktop-icon ${entry.project?.visual || ''}`;
     button.dataset.open=entry.id; button.setAttribute('aria-label',`Open ${entry.title}${entry.project?' project folder':''}`);
-    button.innerHTML=`<span class="icon-art">${entryIcon(entry)}</span><span class="icon-label">${entry.title}</span>`;
+    button.innerHTML=`<span class="icon-art">${entryIcon(entry)}${entry.id==='display'?displayStorm:''}</span><span class="icon-label">${entry.title}</span>`;
     button.addEventListener('click',()=>{ selectIcon(button); openWindow(entry.id,true); });
-    icons.append(button); launchers.set(entry.id,button);
+    if (entry.id==='music') document.querySelector('.desktop-pair').prepend(button);
+    else icons.append(button);
+    launchers.set(entry.id,button);
   }
   const start = document.createElement('button'); start.type='button'; start.className='start-item'; start.dataset.open=entry.id;
   start.innerHTML=`${entryIcon(entry)}<span>${entry.startTitle || entry.title}</span>`;
@@ -80,6 +86,9 @@ function launchIcon(entry) {
   document.querySelector('#start-items').append(start);
 }
 
+function projectPreview(project) {
+  return `<span class="thumbnail ${project.visual}"><img src="${project.art}" alt="" width="400" height="210"></span>`;
+}
 function projectContent(project) {
   const other = projects.length > 1 && projects[(projects.indexOf(project) + 1) % projects.length];
   return `<div class="explorer-toolbar">
@@ -89,7 +98,7 @@ function projectContent(project) {
   <div class="file-content inset">
     <section class="project-sheet">
       <figure>
-        <img src="${project.art}" alt="" width="336" height="192">
+        ${projectPreview(project)}
         <figcaption>${project.caption}</figcaption>
       </figure>
       <div class="project-text">
@@ -98,7 +107,7 @@ function projectContent(project) {
         <p class="project-description">${project.description}</p>
         <div class="project-link-row">
           ${project.pending ? '<span class="status-tag">In development</span>' :
-            `<a class="raised link-button" href="${project.url}" target="_blank" rel="noopener noreferrer">Visit gallery ↗<span class="sr-only"> (opens in a new tab)</span></a>`}
+            `<a class="raised link-button" href="${project.url}" target="_blank" rel="noopener noreferrer">View demo ↗<span class="sr-only"> (opens in a new tab)</span></a>`}
           <span class="project-domain">${new URL(project.url).hostname}</span>
         </div>
       </div>
@@ -113,18 +122,32 @@ function aboutContent() {
   return `<div class="notepad-paper inset">
     <div class="welcome">
       <div class="readme-intro">
-        <button type="button" class="buddy" data-launch="terminal" aria-label="Open terminal" title="Run terminal.exe">
-          <img src="assets/buddy.svg" width="128" height="104" alt="">
-        </button>
-        <div>
-          <h2>Daniel Peterson</h2>
-          <p>I build web apps and websites. <br>Sometimes I hide games in them.</p>
+        <div class="television" role="group" aria-label="App channels">
+          <button type="button" class="buddy" aria-label="Open Globe" aria-keyshortcuts="ArrowLeft ArrowRight">
+            <img src="assets/buddy.svg?v=7" width="120" height="98" draggable="false" alt="">
+            <span class="tv-glass" aria-hidden="true">
+              <span class="tv-station"></span><canvas></canvas>
+            </span>
+          </button>
+          <button type="button" data-tune="-1" aria-label="Previous channel"></button>
+          <button type="button" data-tune="1" aria-label="Next channel"></button>
+          ${['Left','Right'].map(side=>`
+            <span class="aerial">
+              <span role="slider" tabindex="0" aria-label="${side} TV antenna" aria-orientation="vertical" title="Drag to tune the TV"></span>
+            </span>`).join('')}
+        </div>
+        <div class="intro-copy">
+          <h2>welcome in</h2>
+          <p>I’m a web developer in <span class="home-location"><button type="button" class="home-link" data-launch="globe" aria-label="Boston, open globe"><svg viewBox="0 0 10 13" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h6v1h1v1h1v5H9v2H8v1H7v1H6v2H4v-2H3v-1H2V9H1V7H0V2h1V1h1z M3 3v3h4V3z"/></svg>Boston</button>.</span></p>
+          <p>The TV works, by the way.</p>
+          <p class="music-invite">While you’re here, enjoy the <button type="button" class="tunes-link" data-launch="music" aria-label="Free vibes, open music player">free vibes</button>.</p>
+          <p>Read the <button type="button" class="guide-link" data-launch="notes" aria-label="Guide, open The Beginner’s Guide">guide<span class="constellation" aria-hidden="true"><i></i><i></i><i></i></span></button> to get a little lost.</p>
         </div>
       </div>
       <h3>Selected projects</h3>
       <nav aria-label="Selected projects">${projects.map(project => `
         <button type="button" class="project-shortcut" data-launch="${project.id}">
-          <span class="thumbnail"><img src="${project.art}" width="112" height="64" alt=""></span>
+          ${projectPreview(project)}
           <span><strong>${project.name}</strong><span>${project.summary}</span></span>
           ${svg('arrow')}
         </button>`).join('')}
@@ -132,8 +155,13 @@ function aboutContent() {
     </div>
   </div>
   <div class="window-status">
-    <span class="status-greeting"><span class="sr-only">Hello world!</span><span id="status-greeting-text" lang="en" aria-hidden="true">Hello world!</span></span>
-    <a href="https://github.com/dpeterzen" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+    <button type="button" class="dragon-pet" aria-label="Pet the dragon" title="Pet the dragon">
+      <span class="hatchling" aria-hidden="true">${svg('hatchling')}${svg('heart','love-puff')}</span>
+      <span class="pet-label">Pet the dragon</span>
+      <span class="pet-hearts" aria-hidden="true">${svg('heart').repeat(3)}</span>
+    </button>
+    <span class="sr-only" role="status" id="pet-status"></span>
+    <a href="https://github.com/dpeterzen" target="_blank" rel="noopener noreferrer">${svg('source')}GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
     <button type="button" id="explore-desktop">Explore desktop ${svg('arrow')}</button>
   </div>`;
 }
@@ -149,15 +177,17 @@ function makeWindow(entry,index) {
   const title=`<header class="window-titlebar"><span class="window-title">${entryIcon(entry)}<span id="title-${entry.id}">${entry.windowTitle}</span></span><div class="window-controls"><button type="button" data-control="minimize" aria-label="Minimize ${entry.title}" title="Minimize"><span class="control-min" aria-hidden="true"></span></button><button type="button" data-control="maximize" aria-label="Maximize ${entry.title}" title="Maximize"><span class="control-max" aria-hidden="true"></span></button><button type="button" data-control="close" aria-label="Close ${entry.title}" title="Close"><span class="control-close" aria-hidden="true">×</span></button></div></header>`;
   app.innerHTML=title+`<div class="window-content">${entry.content?entry.content():entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='camera'?window.PortfolioPostcards.content():entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
   if(entry.game) app.classList.add('game-window');
-  const width=entry.id==='camera'?730:entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?528:entry.id==='guestbook'?440:490;
-  const height=entry.id==='music'?548:entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
-  app.style.width=`${width}px`; app.style.height=`${height}px`;
-  if(!['about','camera','globe'].includes(entry.id) && !entry.project) {
+  const width=entry.id==='music'?790:entry.id==='camera'?730:entry.game?(entry.id==='moonworm'?530:650):entry.id==='redsox'?790:entry.id==='notes'?588:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='guestbook'?440:490;
+  const height=entry.id==='music'?458:entry.id==='camera'?600:entry.game?650:entry.id==='redsox'?640:entry.id==='notes'?592:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?460:entry.id==='guestbook'?540:510;
+  if(entry.id!=='about') app.style.width=`${width}px`;
+  app.style.height=`${height}px`;
+  if(!['about','camera','globe','music','redsox','notes'].includes(entry.id) && !entry.project) {
     app.style.left=`${Math.max(8, Math.min(235+index*22, workspace.clientWidth-width-16))}px`;
     app.style.top=`${Math.max(8, Math.min(65+index*19, workspace.clientHeight-height-12))}px`;
   }
   windowsHost.append(app); elements.set(entry.id,app);
   const task=document.createElement('button');task.type='button';task.className='task-button raised';task.hidden=true;task.setAttribute('aria-label',`Restore or minimize ${entry.title}`);task.innerHTML=`${entryIcon(entry)}<span>${entry.title}</span>`;
+  task.dataset.task=entry.id;
   task.addEventListener('click',()=>{model.task(entry.id);renderWindows();if(!model.get(entry.id).minimized){app.focus({preventScroll:true});app.querySelector('#terminal-input')?.focus({preventScroll:true});}});taskButtons.append(task);tasks.set(entry.id,task);
   app.addEventListener('pointerdown',()=>{model.focus(entry.id);renderWindows();});
   app.addEventListener('focusin',()=>{if(model.active!==entry.id){model.focus(entry.id);renderWindows();}});
@@ -184,6 +214,17 @@ function makeWindow(entry,index) {
 for(const [index,entry] of entries.entries()){launchIcon(entry);makeWindow(entry,index);}
 const sourceLink=document.createElement('a');sourceLink.className='desktop-icon';sourceLink.href='https://github.com/dpeterzen/portfolio';sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.setAttribute('aria-label','Source on GitHub, opens in a new tab');sourceLink.innerHTML=`<span class="icon-art">${svg('source')}<span class="shortcut-arrow" aria-hidden="true">↗</span></span><span class="icon-label">Source</span>`;icons.append(sourceLink);
 
+// Give the TV the same artwork and launch paths as the desktop, including
+// the Guide's discovery sequence. The readme cannot launch itself.
+const channels = entries
+  .filter(entry => entry.id !== 'about' && entry.launcher !== false)
+  .sort((a,b) => Number(b.id==='globe') - Number(a.id==='globe'))
+  .map(entry => ({title:entry.title, art:entryIcon(entry), open:()=>openWindow(entry.id,true)}));
+const guide = document.querySelector('#coda-launcher');
+launchers.set('notes',guide);
+channels.push({title:guide.querySelector('.icon-label').textContent, art:svg('spark'), open:()=>guide.click()});
+const showTelevision = window.PortfolioTV(elements.get('about').querySelector('.television'),channels);
+
 function renderWindows() {
   for(const entry of entries){
     const state=model.get(entry.id);const app=elements.get(entry.id);const task=tasks.get(entry.id);
@@ -205,6 +246,10 @@ function renderWindows() {
     }
     app.hidden=!show;app.classList.toggle('active',model.active===entry.id);app.classList.toggle('maximized',state.maximized);app.style.zIndex=String(state.z+10);
     task.hidden=!state.open;task.classList.toggle('active',model.active===entry.id);task.setAttribute('aria-pressed',String(model.active===entry.id));
+    if (entry.id==='about' && changed) {
+      if (!show) stopShortcutPreview();
+      showTelevision(show);
+    }
     if (entry.id==='music') {
       if (show && !music) loadMusic(app);
       if (music) music.sync(state);
@@ -228,7 +273,7 @@ function openWindow(id,route=false) {
   model.open(id);renderWindows();const app=elements.get(id);app.focus({preventScroll:true});
   if(route&&routable.some(entry=>entry.id===id)&&location.hash!==`#${id}`)history.pushState(null,'',`#${id}`);
   document.querySelector('#desktop-status').textContent=`${entries.find(entry=>entry.id===id).title} opened`;
-  document.dispatchEvent(new CustomEvent('portfolio:window-open',{detail:{id}}));
+  document.dispatchEvent(new CustomEvent('portfolio:window-open',{detail:{id,launched:route}}));
 }
 function controlWindow(id,action) {
   if(action==='maximize')model.maximize(id);else if(action==='minimize')model.minimize(id);else model.close(id);
@@ -240,19 +285,178 @@ function controlWindow(id,action) {
     target.focus({preventScroll:true});
   }
 }
+function requestedEntry() {
+  // Keep existing arcade bookmarks working.
+  if (location.hash==='#snake') history.replaceState(history.state,'','#moonworm');
+  return routable.find(entry=>location.hash==='#'+entry.id);
+}
 function syncRoute() {
-  const selected=routable.find(entry=>location.hash===`#${entry.id}`);
+  const selected=requestedEntry();
   if(selected)openWindow(selected.id);
   else {for(const item of routable)if(model.get(item.id).open)model.minimize(item.id);renderWindows();}
 }
 window.addEventListener('popstate',syncRoute);window.addEventListener('hashchange',syncRoute);
 const startButton=document.querySelector('#start-button');const startMenu=document.querySelector('#start-menu');
 function closeStart(){startMenu.hidden=true;startButton.setAttribute('aria-expanded','false');}
-startButton.addEventListener('click',()=>{startMenu.hidden=!startMenu.hidden;startButton.setAttribute('aria-expanded',String(!startMenu.hidden));});
+document.querySelector('.intro-copy').append(startMenu.querySelector('.profiles').cloneNode(true));
+startButton.addEventListener('click',event=>{
+  if (!startMenu.hidden) return closeStart();
+  startMenu.hidden=false;
+  startMenu.scrollTop=0;
+  startButton.setAttribute('aria-expanded','true');
+  if (!event.detail) startMenu.querySelector('.profiles .expanded').focus();
+});
+document.querySelectorAll('.profiles').forEach(picker=>{
+  const profiles=[...picker.querySelectorAll('a')];
+  profiles.forEach((link,index)=>{
+    const expand=()=>profiles.forEach(other=>other.classList.toggle('expanded',other===link));
+    link.addEventListener('pointerenter',expand);
+    link.addEventListener('focus',expand);
+    link.addEventListener('keydown',event=>{
+      if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const step=event.key==='ArrowRight'?1:-1;
+      profiles[(index+step+profiles.length)%profiles.length].focus();
+    });
+  });
+});
 document.addEventListener('pointerdown',event=>{if(!startMenu.contains(event.target)&&!startButton.contains(event.target))closeStart();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented){if(!startMenu.hidden){closeStart();startButton.focus();}else if(model.active)controlWindow(model.active,'close');}});
 document.querySelector('#show-desktop').addEventListener('click',()=>{model.desktop();renderWindows();});
-document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',()=>{
+
+const pet = elements.get('about').querySelector('.dragon-pet');
+const dragon = pet.querySelector('.hatchling');
+const hearts = [...pet.querySelectorAll('.pet-hearts svg')];
+let affection = 0, restTimer;
+function showHearts(count) {
+  affection = count;
+  hearts.forEach((heart,i)=>heart.classList.toggle('filled',i<count));
+  document.querySelector('#pet-status').textContent = count ? `Dragon happiness, ${count} of ${hearts.length} hearts` : '';
+}
+pet.addEventListener('click',()=>{
+  clearTimeout(restTimer);
+  showHearts(affection % hearts.length + 1);
+  const happy = affection === hearts.length;
+  if (happy) restTimer = setTimeout(()=>showHearts(0),3200);
+  if (!canAnimateWindows()) return;
+  dragon.animate({translate:['0 0','0 -3px','0 0']},{duration:270,easing:'ease-out'});
+  if (happy) dragon.querySelector('.love-puff').animate({
+    transform:['translate(0,0) scale(.45)','translate(7px,-14px) scale(1.2)','translate(4px,-30px) scale(.9)'],
+    opacity:[0,1,1,0]
+  },{duration:1100,easing:'ease-out'});
+});
+
+let shortcutPreview, previewTimer;
+function finishShortcutPreview() {
+  if (!shortcutPreview) return;
+  const {shortcut,animation,flight} = shortcutPreview;
+  shortcutPreview = null;
+  animation.cancel();
+  flight?.remove();
+  shortcut.classList.remove('spotlit');
+}
+
+function stopShortcutPreview() {
+  clearTimeout(previewTimer);
+  finishShortcutPreview();
+}
+
+function flyShortcut(link, art, target, compact) {
+  if (!CSS.supports('offset-path','path("M0 0 L1 1")')) return {};
+  // Leave from the image, pin or link itself, even after moving the window.
+  const source = (link.querySelector('.thumbnail,svg') || link).getBoundingClientRect();
+  const zoom = window.PortfolioZoom();
+  const x = (source.left + source.width/2) / zoom;
+  const y = (source.top + source.height/2) / zoom;
+  const endX = (target.left + target.width/2) / zoom;
+  const endY = (target.top + target.height/2) / zoom;
+  const dx = endX - x, dy = endY - y;
+  const distance = Math.hypot(dx,dy);
+  if (distance < 32) return {};
+
+  // Bow upward for side trips and sideways for the dock and dragon.
+  const vertical = Math.abs(dy) > Math.abs(dx);
+  const width = innerWidth / zoom;
+  const direction = vertical ? (x < width/2 ? 1 : -1) : Math.sign(dx);
+  const bend = Math.min(150,distance * .30);
+  const midX = Math.max(20,Math.min(width - 20,(x + endX)/2 + (vertical ? direction * bend : 0)));
+  const midY = Math.max(48,(y + endY)/2 - (vertical ? 0 : bend));
+  const path = `M${x} ${y} Q${midX} ${midY} ${endX} ${endY}`;
+  const travel = Math.min(920,510 + distance * .6);
+  const flight = document.createElement('div');
+  flight.className = 'shortcut-flight';
+  flight.inert = true;
+  flight.setAttribute('aria-hidden','true');
+  flight.style.setProperty('--route',`path("${path}")`);
+  flight.style.setProperty('--travel',travel+'ms');
+  flight.style.setProperty('--tilt',direction * 9+'deg');
+  flight.style.setProperty('--size',compact ? '44px' : target.width / zoom+'px');
+  if (compact) flight.style.setProperty('--landing','.28');
+  for (let i=0; i<3; i++) flight.append(document.createElement('i'));
+  const icon = art.firstElementChild.cloneNode(true);
+  icon.classList.add('pixel-icon');
+  flight.append(icon);
+  document.body.append(flight);
+  return {flight,delay:travel * .89};
+}
+
+window.addEventListener('resize',stopShortcutPreview);
+document.addEventListener('visibilitychange',stopShortcutPreview);
+document.addEventListener('pointerdown',stopShortcutPreview,true);
+document.addEventListener('portfolio:window-open',stopShortcutPreview);
+document.querySelector('#motion-enabled').addEventListener('change',stopShortcutPreview);
+reduced.addEventListener('change',stopShortcutPreview);
+function previewShortcut(link, tapped=false) {
+  const shortcut = launchers.get(link.dataset.launch);
+  if (shortcutPreview?.shortcut === shortcut) return;
+  stopShortcutPreview();
+  if (!canAnimateWindows()) return;
+  const art = shortcut.querySelector('.icon-art');
+  // On phones the readme hides the desktop. Send hover previews to the
+  // dragon, and taps straight to the new window without delaying its launch.
+  let landing = tapped ? elements.get(link.dataset.launch).querySelector('.window-title .pixel-icon') : art;
+  let target = landing.getBoundingClientRect();
+  if (!tapped && (!target.width || !shortcut.contains(document.elementFromPoint(target.left + target.width/2,target.top + target.height/2)))) {
+    landing = dragon;
+    target = dragon.getBoundingClientRect();
+  }
+  if (!target.width || !landing.animate) return;
+  const {flight,delay=0} = flyShortcut(link,art,target,landing!==art);
+  // The opening window scales into place during the first part of a tap's
+  // flight. Ease the endpoint over to the title icon's settled position.
+  const opening = tapped && windowEffects.get(link.dataset.launch);
+  if (opening && flight) {
+    opening.animation.addEventListener('finish',()=>{
+      if (!flight.isConnected) return;
+      const settled = landing.getBoundingClientRect(), zoom = window.PortfolioZoom();
+      const dx = settled.left - target.left + (settled.width - target.width)/2;
+      const dy = settled.top - target.top + (settled.height - target.height)/2;
+      flight.style.translate = `${dx/zoom}px ${dy/zoom}px`;
+    },{once:true});
+  }
+  if (landing===art) shortcut.classList.add('spotlit');
+  const animation = landing.animate(landing===dragon ? {
+    filter:['brightness(1)','brightness(1.65)','brightness(1)']
+  } : {
+    rotate:['0deg','-6deg','5deg','-3deg','1deg','0deg'],
+    translate:['0 0','0 -2px','0 0']
+  }, {delay,duration:390, easing:'ease-out'});
+  shortcutPreview = {shortcut,animation,flight};
+  animation.onfinish = animation.oncancel = () => {
+    if (shortcutPreview?.animation === animation) finishShortcutPreview();
+  };
+}
+document.querySelectorAll('.welcome [data-launch]').forEach(link=>{
+  // Let the pointer cross a row on the way to another link without launching it.
+  link.addEventListener('pointerenter', event=>{
+    if (event.pointerType !== 'touch' && !event.buttons) previewTimer = setTimeout(()=>previewShortcut(link),65);
+  });
+  link.addEventListener('pointerleave', ()=>clearTimeout(previewTimer));
+  link.addEventListener('focus', ()=>{if (link.matches(':focus-visible')) previewShortcut(link);});
+});
+document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',event=>{
+  // The Guide's desktop launcher handles discovery and the first trip to Coda.
+  if (button.dataset.launch==='notes') return guide.click();
   const source = button.closest('.project-window');
   if(source) {
     const id = source.id.slice('window-'.length);
@@ -260,6 +464,9 @@ document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListen
     if(button.dataset.launch==='about' && location.hash===`#${id}`)history.replaceState(null,'',location.pathname+location.search);
   }
   openWindow(button.dataset.launch,true);
+  if (button.closest('.welcome') && (event.pointerType==='touch' || (event.detail && matchMedia('(hover:none)').matches))) {
+    previewShortcut(button,true);
+  }
 }));
 document.querySelector('#explore-desktop').addEventListener('click',()=>{
   model.desktop();
@@ -292,7 +499,7 @@ function updateClock(){const now=new Date();const clock=document.querySelector('
 updateClock();setInterval(updateClock,30000);
 window.RedSox.init();
 window.PortfolioGlobe.init();
-if(routable.some(entry=>location.hash===`#${entry.id}`))syncRoute();else openWindow('about');
+if(requestedEntry())syncRoute();else openWindow('about');
 
 window.PortfolioPostcards.init();
 window.PortfolioSecrets.init({open:openWindow,close:id=>controlWindow(id,'close'),projectList:projects});

@@ -1,29 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52" shape-rendering="crispEdges">
-  <title>A little desktop computer and a plant</title>
-  <path fill="#633123" opacity=".24" d="M3 44h52v2h7v3H42v2H10v-2H1v-3h2z"/>
-  <path fill="#47302c" d="M10 4h2V2h36v1h3v2h2v32h-2v2h-2v5H8v-8H7V7h1V5h2z"/>
-  <path fill="#b78156" d="M12 4h36v1h2v2h1v29h-2v1h-7V8H12z"/>
-  <path fill="#87543c" d="M44 8h2v25h5v3h-2v1h-5zm3 1h2v16h-2z"/>
-  <path fill="#ffe4ae" d="M12 4h35v1H14v1h-2v2h-2V6h2z"/>
-  <path fill="#fdd599" d="M10 7h32v1h2v28h-2v2H10v-2H9V8h1z"/>
-  <path fill="#fff6cf" d="M10 7h32v1H11v27H9V8h1z"/>
-  <path fill="#c38c62" d="M42 9h2v27h-2v2H11v-2h30v-1h1zM12 11h1v-1h26v1h1v18H12z"/>
-  <path fill="#fff1c2" d="M13 29h26v1H13zM39 12h1v17h-1z"/>
-  <path fill="#482f2c" d="M14 11h23v1h2v15h-1v2H14v-1h-1V13h1z"/>
-  <path fill="#264040" d="M15 13h21v1h1v12h-1v1H15z"/>
-  <path fill="#38605a" d="M16 14h10v1h-6v1h-3v2h-1z"/>
-  <path fill="#8febaa" d="M20 17h3v5h-3zm10 0h3v5h-3zm-6 5h1v1h3v-1h1v2h-5z"/>
-  <path fill="#eb937a" d="M18 22h3v1h-3zm14 0h3v1h-3z"/>
-  <path fill="#724132" d="M13 32h4v2h-4zm14 0h12v2H27z"/><path fill="#70a457" d="M13 32h3v1h-3z"/>
-  <path fill="#67402e" d="M10 38h38v4H10z"/><path fill="#d09463" d="M11 39h29v2H11z"/>
-  <path fill="#472c29" d="M10 41h31v2h2v2h2v4H5v-4h2v-2h3z"/>
-  <path fill="#ffe0a4" d="M11 42h29v2h2v2h1v2H7v-2h1v-2h3z"/>
-  <path fill="#ae7453" d="M12 43h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zm4 0h3v1h-3zM10 45h5v1h-5zm6 0h15v1H16zm16 0h3v1h-3zm4 0h4v1h-4zM7 47h36v1H7z"/>
-  <path fill="#31272b" d="M53 34v-5h-4v-2h-3v-3h-2v-5h6v1h2v-3h2v-2h5v6h-1v3h5v5h-2v2h-5v3z"/>
-  <path fill="#4d813f" d="M54 34v-6h-4v-2h-2v-2h-2v-4h3v1h2v2h2v-5h2v-2h3v4h-2v4h-1v4h2v-2h5v2h-2v2h-5v4z"/>
-  <path fill="#abd65e" d="M46 20h3v1h2v2h2v3h-2v-2h-3v-2h-2zm8-2h1v-2h3v2h-2v2h-2zm4 8h4v1h-4z"/>
-  <path fill="#432a28" d="M47 31h15v5h-1v6h-1v3H49v-3h-1v-6h-1z"/>
-  <path fill="#cf613e" d="M48 32h13v3H48zm2 4h9v6h-1v2h-7v-2h-1z"/>
-  <path fill="#ffad65" d="M48 32h11v2H48zm2 5h2v5h-2z"/>
-  <path fill="#8c4836" d="M50 36h9v1h-9zm7 1h2v5h-2zm-5 6h6v1h-6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 98">
+  <title>Cream television with rabbit ears</title>
+  <defs>
+    <linearGradient id="case" x2=".13" y2="1">
+      <stop stop-color="#fffdf6"/><stop offset=".51" stop-color="#f3ead7"/>
+      <stop offset=".9" stop-color="#e0d1b4"/><stop offset="1" stop-color="#c3b194"/>
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#f9eed6"/><stop offset=".15" stop-color="#d3c3a6"/>
+      <stop offset=".33" stop-color="#b6a080"/><stop offset=".78" stop-color="#a99170"/>
+      <stop offset="1" stop-color="#786249"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".1" y2="1">
+      <stop stop-color="#6e5d4a"/><stop offset=".4" stop-color="#a69c87"/><stop offset="1" stop-color="#fffbed"/>
+    </linearGradient>
+    <linearGradient id="metal">
+      <stop stop-color="#8f7a5d"/><stop offset=".4" stop-color="#e7d3ac"/><stop offset="1" stop-color="#968366"/>
+    </linearGradient>
+    <radialGradient id="glass">
+      <stop stop-color="#25404c"/><stop offset="1" stop-color="#0c141e"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="60" cy="92" rx="50" ry="4" fill="#23172a" opacity=".16"/>
+  <g fill="#826d52" stroke="#644c3a" stroke-width="1">
+    <rect x="29" y="82" width="13" height="11" rx="3"/>
+    <rect x="86" y="84" width="13" height="11" rx="3"/>
+  </g>
+  <!-- Just the rear curve is visible beyond the cream bezel. -->
+  <path d="M88 15 29 12Q7 12 7 33v34Q7 86 27 89L84 88Z" fill="url(#side)" stroke="#a48f70" stroke-width="1.2"/>
+  <path d="M39 4 62 17 83 5" stroke="#9f896a" stroke-width="3.3" fill="none"/>
+  <path d="M53 16q8-11 18 0" fill="#948165"/>
+  <g fill="url(#metal)" stroke="#978264"><circle cx="39" cy="4" r="3"/><circle cx="83" cy="5" r="3"/></g>
+  <!-- A level screen. The visible left side and top lip give the case depth. -->
+  <g transform="translate(8 0)">
+    <rect x="5" y="14" width="99" height="76" rx="21" fill="#ddd0b8" stroke="#ad9676"/>
+    <path d="M8 33Q9 16 28 16H82" fill="none" stroke="#fff8e7" stroke-width="2"/>
+    <rect x="7" y="16" width="98" height="74" rx="20" fill="url(#case)" stroke="#b8a98d" stroke-width="1.6"/>
+    <path d="M9 56V36Q9 18 28 18h56q16 0 18 16" fill="none" stroke="#fffef7" stroke-width="1.6"/>
+    <rect x="13" y="22" width="86" height="62" rx="15.5" fill="#0a0f17" stroke="url(#trim)" stroke-width="2"/>
+    <rect x="14" y="23" width="84" height="60" rx="15" fill="none" stroke="#796d59" stroke-width=".85"/>
+    <rect x="16" y="25" width="80" height="56" rx="12.5" fill="url(#glass)"/>
+    <rect x="77" y="85.2" width="6" height="2.3" rx="1.1" fill="#887760"/>
+    <rect x="78" y="85.4" width="4" height="1.6" rx=".8" fill="#76efbd"/>
+  </g>
 </svg>

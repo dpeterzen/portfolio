@@ -1,12 +1,9 @@
 // Loaded on the first visit to Music. Only Play assigns an audio source.
-import {createVisualizer} from './visualizer.js?v=2';
+import {createVisualizer} from './visualizer.js?v=4';
+import {sleeve} from './sleeves.js?v=2';
+import {createScrubber} from './scrubber.js?v=2';
+import {playlistFor,nextInQueue} from './playlist.js';
 
-const originals = [
-  {world:'dune', title:'Rooftops at Dusk', artist:'Dune', duration:82, bpm:64},
-  {world:'keep', title:'The Sleeping Tower', artist:'Keep', duration:88, bpm:80},
-  {world:'coda', title:'Clair de lune', artist:'Claude Debussy', duration:313.8, bpm:43},
-  {world:'vault', title:'Secret Floor', artist:'Dungeon mix', duration:96, bpm:116, bonus:true}
-];
 const pad = n => String(n).padStart(2,'0');
 const time = t => Math.floor(t/60) + ':' + pad(Math.floor(t%60));
 const glyphs = {
@@ -23,7 +20,7 @@ const button = (action,label,body=icon(action)) => '<button class="raised" type=
 export async function createPlayer(box) {
   const style = document.createElement('link');
   style.rel='stylesheet';
-  style.href='music.css?v=2';
+  style.href='music.css?v=6';
   // Measure the display only after the canvas has its CSS dimensions.
   await new Promise((resolve,reject)=>{
     style.onload=resolve;
@@ -34,8 +31,15 @@ export async function createPlayer(box) {
   const tray = document.querySelector('#tape');
   const panel = box.querySelector('.window-content');
   panel.innerHTML = `
+    <div class="deck-layout">
     <div class="deck-screen inset vinyl-on">
-      <canvas aria-hidden="true"></canvas>
+      <div class="deck-art">
+        <canvas aria-hidden="true"></canvas>
+        ${button('scene','Next visualizer','')}
+        ${button('vinyl','Show vinyl record','<span aria-hidden="true"></span>')}
+        ${button('expand','Expand visualizer')}
+      </div>
+      <div class="deck-strip">
       <div class="turntable">
         <button type="button" class="record">
           <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -56,43 +60,59 @@ export async function createPlayer(box) {
           <circle cx="90" cy="10" r="3" fill="#c4c2cd"/></g>
         </svg>
       </div>
-      ${button('vinyl','Show vinyl record','Vinyl')}
-      <span class="deck-tempo"></span>
       <div class="deck-display"><span class="deck-state"></span><span class="deck-title" aria-live="polite"></span></div>
-      ${button('expand','Expand visualizer')}
-      <div class="deck-timeline"><span class="rolling-time" aria-hidden="true"></span><input type="range" value="0" min="0" step=".1" aria-label="Seek"><span></span></div>
+      <span class="deck-tempo"></span>
+      <div class="deck-timeline">
+        <div class="wave-seek">
+          <svg aria-hidden="true" preserveAspectRatio="none"><path/><path/></svg>
+          <input type="range" value="0" min="0" step=".1" aria-label="Seek">
+          <span class="cue-time" aria-hidden="true"></span>
+        </div>
+        <span class="rolling-time" aria-hidden="true"></span><span class="time-left"></span>
+      </div>
+      </div>
     </div>
     <div class="deck-controls">
-      ${button('prev','Previous track')}${button('back','Back 10 seconds','−10')}
-      ${button('play','Play')}${button('ahead','Forward 10 seconds','+10')}${button('next','Next track')}
+      ${button('prev','Previous track')}${button('back','Back 5 seconds','−5')}
+      ${button('play','Play')}${button('ahead','Forward 5 seconds','+5')}${button('next','Next track')}
       <div class="deck-volume">${button('volume','Mute music')}<input type="range" aria-label="Music volume" min="0" max="100" value="24"></div>
       ${button('mini','Mini player','Mini')}
     </div>
-    <div class="deck-list inset" role="group" aria-label="Playlist"></div>
-    <div class="deck-files">
-      ${button('files','Add audio files from this device','+ Add files')}
-      <input type="file" multiple accept="audio/*" hidden>
-      <span role="status">Files stay on this device.</span>
+    <div class="deck-sidebar">
+      <div class="deck-library inset">
+        <div class="deck-heading">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 2h8v2H0zm0 4h8v2H0zm0 4h5v2H0zm10-9h2v1h2v1h2v4h-2V6h-2v7h-1v1H7v-1H6v-2h1v-1h3z"/></svg>
+          <strong>Playlist</strong>
+          <div class="playlist-switch" role="group" aria-label="Choose playlist">
+            <button type="button" data-playlist="main">Main</button>
+            <button type="button" data-playlist="coda">Coda</button>
+          </div>
+          <span></span>
+        </div>
+        <div class="deck-list" role="group" aria-label="Playlist"></div>
+      </div>
+      <div class="deck-files">
+        ${button('files','Add audio files from this device','+ Add files')}
+        <input type="file" multiple accept="audio/*" hidden>
+        <span>Local files only</span>
+      </div>
+    </div>
     </div>`;
   const find = selector => panel.querySelector(selector);
   const control = name => find('[data-player="'+name+'"]');
   const list = find('.deck-list'), title = find('.deck-title'), status = find('.deck-state');
   const screen = find('.deck-screen'), record = find('.record'), clock = find('.rolling-time');
   const seek = find('.deck-timeline input'), volume = find('.deck-volume input'), files = find('input[type=file]');
-  const tracks = [...originals];
+  const scrubber=createScrubber(seek,time);
+  const remaining=find('.time-left');
+  const localFiles = [];
+  let tracks, playlist='main';
   const audio = new Audio();
   audio.preload = 'none';
-  const visualizer = createVisualizer(find('canvas'));
-  let current, loaded, context, gain, analyser, started = false, wasOpen = false;
+  const visualizer = createVisualizer(find('canvas'),control('scene'));
+  let current, loaded, context, gain, analyser, wasOpen = false;
   let position = 0, error = '', playing = false, lastVolume = volume.valueAsNumber;
 
-  const selectedWorld = () => originals.find(track=>track.world===root.dataset.theme) || tracks[0];
-  const worldName = track => {
-    if (track.file) return 'Local';
-    if (track.bonus) return 'Bonus';
-    if (track.world==='coda' && root.dataset.codaUnlocked!=='true') return '???';
-    return track.world[0].toUpperCase()+track.world.slice(1);
-  };
   function updateButton(name,label,body) {
     const el=control(name);
     el.title=label;
@@ -100,7 +120,12 @@ export async function createPlayer(box) {
     el.innerHTML=body;
   }
   function showQueue() {
+    tracks=playlistFor(playlist,root.dataset.codaUnlocked==='true').concat(localFiles);
+    for (const choice of panel.querySelectorAll('[data-playlist]')) {
+      choice.setAttribute('aria-pressed',String(choice.dataset.playlist===playlist));
+    }
     list.replaceChildren();
+    find('.deck-heading span').textContent=tracks.length+' tracks';
     tracks.forEach((track,index) => {
       const row = document.createElement('div');
       row.className='deck-row';
@@ -108,11 +133,10 @@ export async function createPlayer(box) {
       item.type='button';
       item.dataset.track=index;
       item.title='Play '+track.title;
-      item.innerHTML='<span></span><strong></strong><span></span><span></span>';
-      item.children[0].textContent=pad(index+1);
-      item.children[1].textContent=track.title;
-      item.children[2].textContent=worldName(track);
-      item.children[3].textContent=track.duration ? time(track.duration) : '–:––';
+      item.innerHTML=sleeve(track.id)+'<span class="track-info"><strong></strong><span></span></span><span class="track-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-length"></span>';
+      item.querySelector('strong').textContent=track.title;
+      item.querySelector('.track-info span').textContent=track.bonus?'Bonus':track.artist || track.bpm+' BPM';
+      item.lastElementChild.textContent=track.duration ? time(track.duration) : '–:––';
       row.append(item);
       if (track.file) {
         const remove=document.createElement('button');
@@ -120,14 +144,17 @@ export async function createPlayer(box) {
         remove.setAttribute('aria-label','Remove '+track.title);
         remove.textContent='×';
         remove.addEventListener('click',()=>{
-          tracks.splice(index,1);
+          localFiles.splice(localFiles.indexOf(track),1);
+          showQueue();
           if (current===track) select(tracks[index] || tracks[0]);
           URL.revokeObjectURL(track.url);
-          showQueue();
         });
         row.append(remove);
       }
-      item.addEventListener('click',()=>{select(track); play();});
+      item.addEventListener('click',()=>{
+        if (track===current) togglePlay();
+        else {select(track);play();}
+      });
       list.append(row);
     });
     highlight();
@@ -136,7 +163,8 @@ export async function createPlayer(box) {
     for (const item of list.querySelectorAll('[data-track]')) {
       const active = tracks[item.dataset.track]===current;
       item.setAttribute('aria-current',String(active));
-      item.firstElementChild.textContent=active && playing ? '▶' : pad(+item.dataset.track+1);
+      item.title=(active && playing?'Pause ':'Play ')+tracks[item.dataset.track].title;
+      item.setAttribute('aria-label',item.title);
     }
   }
   function rollTime(value) {
@@ -159,10 +187,10 @@ export async function createPlayer(box) {
     seek.disabled=!duration;
     seek.max=duration;
     seek.value=position;
-    seek.style.setProperty('--level',(100*position/(duration||1))+'%');
+    seek.parentElement.style.setProperty('--level',(100*position/(duration||1))+'%');
     rollTime(time(position));
     screen.style.setProperty('--arm',(position/(duration||1)*18)+'deg');
-    seek.nextElementSibling.textContent=duration ? time(duration) : '–:––';
+    remaining.textContent=duration ? '−'+time(Math.max(0,duration-position)) : '–:––';
     seek.setAttribute('aria-valuetext',time(position)+' of '+time(duration));
   }
   function move(seconds) {
@@ -177,14 +205,16 @@ export async function createPlayer(box) {
     tray.classList.toggle('playing',playing);
     tray.title=playing?'Playing '+current.title:'Music';
     title.textContent=current.title;
-    screen.dataset.label=current.world || root.dataset.theme;
+    screen.dataset.label=current.id || 'local';
     find('.deck-tempo').textContent=current.bpm ? '≈ '+current.bpm+' BPM' : '33⅓ RPM';
     record.title=playing?'Pause record':'Play record';
     record.setAttribute('aria-label',record.title);
-    status.textContent=error || (playing?'Playing':position?'Paused':'Track '+pad(tracks.indexOf(current)+1))+' · '+current.artist;
+    const trackIndex=tracks.indexOf(current);
+    const state=playing?'Playing':position || trackIndex<0?'Paused':'Track '+pad(trackIndex+1);
+    status.textContent=error || (current.artist ? state+' · '+current.artist : state);
     updateButton('play',playing?'Pause':'Play',icon(playing?'pause':'play'));
     highlight();
-    visualizer.sync(playing,analyser,current.world || root.dataset.theme);
+    visualizer.sync(playing,analyser,screen.dataset.label);
   }
   function select(track) {
     audio.pause();
@@ -194,6 +224,7 @@ export async function createPlayer(box) {
       audio.load();
     }
     current=track;
+    scrubber.select(track);
     error='';
     position=0;
     timeline();
@@ -227,12 +258,11 @@ export async function createPlayer(box) {
     context?.resume().catch(()=>{});
   }
   function play() {
-    started=true;
     connect();
     error='';
     if (loaded!==current || audio.error) {
       loaded=current;
-      audio.src=current.url || 'assets/music/'+current.world+'.mp3';
+      audio.src=current.url || 'assets/music/'+current.id+'.mp3?v=2';
     }
     const track=current;
     audio.play().catch(e=>{
@@ -241,8 +271,13 @@ export async function createPlayer(box) {
       update();
     });
   }
-  function step(direction, resume=playing) {
-    const index=(tracks.indexOf(current)+direction+tracks.length)%tracks.length;
+  function step(direction) {
+    // A song from the other playlist can still be playing.
+    const from=tracks.indexOf(current);
+    const index=from<0 ? (direction>0 ? 0 : tracks.length-1) : (from+direction+tracks.length)%tracks.length;
+    selectRow(index,playing);
+  }
+  function selectRow(index,resume) {
     select(tracks[index]);
     list.children[index].scrollIntoView({block:'nearest'});
     if (resume) play();
@@ -260,8 +295,9 @@ export async function createPlayer(box) {
     const big=box.classList.toggle('visuals-only');
     updateButton('expand',big?'Show playlist':'Expand visualizer',icon(big?'collapse':'expand'));
   };
-  control('play').onclick=()=>audio.paused ? play() : audio.pause();
-  record.onclick=control('play').onclick;
+  function togglePlay() { if (audio.paused) play(); else audio.pause(); }
+  control('play').onclick=togglePlay;
+  record.onclick=togglePlay;
   control('vinyl').setAttribute('aria-pressed','true');
   control('vinyl').onclick=()=>{
     const visible=screen.classList.toggle('vinyl-on');
@@ -269,8 +305,9 @@ export async function createPlayer(box) {
   };
   control('prev').onclick=()=>step(-1);
   control('next').onclick=()=>step(1);
-  control('back').onclick=()=>move(position-10);
-  control('ahead').onclick=()=>move(position+10);
+  const skip=seconds=>move((current===loaded && audio.readyState ? audio.currentTime : position)+seconds);
+  control('back').onclick=()=>skip(-5);
+  control('ahead').onclick=()=>skip(5);
   seek.oninput=()=>move(seek.valueAsNumber);
   volume.oninput=setVolume;
   control('volume').onclick=()=>{volume.value=volume.valueAsNumber?0:lastVolume;setVolume();};
@@ -280,17 +317,19 @@ export async function createPlayer(box) {
     if (!added.length) return;
     const index=tracks.length;
     for (const file of added) {
-      tracks.push({file,url:URL.createObjectURL(file),title:file.name.replace(/\.[^.]+$/,''),artist:'On this device'});
+      localFiles.push({file,url:URL.createObjectURL(file),title:file.name.replace(/\.[^.]+$/,''),artist:'On this device'});
     }
     files.value='';
-    if (!playing) select(tracks[index]);
     showQueue();
+    if (audio.paused) select(tracks[index]);
     list.children[index].scrollIntoView({block:'nearest'});
   };
   audio.onloadedmetadata=()=>{
     if (current!==loaded || !Number.isFinite(audio.duration)) return;
     current.duration=audio.duration;
-    list.children[tracks.indexOf(current)].firstElementChild.lastElementChild.textContent=time(audio.duration);
+    scrubber.local(current);
+    const row=list.children[tracks.indexOf(current)];
+    if (row) row.querySelector('.track-length').textContent=time(audio.duration);
     move(position);
   };
   audio.ontimeupdate=()=>{
@@ -298,32 +337,38 @@ export async function createPlayer(box) {
   };
   audio.onplay=audio.onpause=update;
   audio.onended=()=>{
-    // The faster bonus track is always a deliberate choice.
-    const next=tracks[tracks.indexOf(current)+1];
-    if (next && !next.bonus && !current.bonus) step(1,true);
+    const next=nextInQueue(tracks,current);
+    if (next>=0) selectRow(next,true);
     else {move(0);update();}
   };
   audio.onerror=()=>{if (loaded) {error='Cannot play this track';update();}};
-  document.addEventListener('portfolio:theme',()=>{
-    if (!started && !current.file) select(selectedWorld());
-    showQueue();
-    update();
-  });
-  select(selectedWorld());
+  for (const choice of panel.querySelectorAll('[data-playlist]')) {
+    choice.onclick=()=>{
+      if (choice.dataset.playlist===playlist) return;
+      playlist=choice.dataset.playlist;
+      showQueue();
+      if (audio.paused && !tracks.includes(current)) select(tracks[0]);
+      else update();
+      list.scrollTop=0;
+    };
+  }
+  // Discovery expands the library. Display changes never select music.
+  document.addEventListener('portfolio:coda-unlocked',showQueue);
   showQueue();
+  select(tracks[0]);
   setVolume();
   return {sync(state) {
     if (state.open!==wasOpen) {
       wasOpen=state.open;
       if (!state.open) {
-        started=false;
-        select(selectedWorld());
+        select(tracks[0]);
+        list.scrollTop=0;
         mini(false);
         box.classList.remove('visuals-only');
         updateButton('expand','Expand visualizer',icon('expand'));
       }
     }
     if (state.maximized && box.classList.contains('mini-player')) mini(false);
-    visualizer.sync(playing,analyser,current.world || root.dataset.theme);
+    visualizer.sync(playing,analyser,screen.dataset.label);
   }};
 }

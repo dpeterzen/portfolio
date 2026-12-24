@@ -28,8 +28,46 @@
     {scene:'room',x:95,y:14}
   ];
   const gameNotes = typeof module === 'object' && module.exports ? require('./notes.js') : window.PORTFOLIO_NOTES;
+  // Each pair draws from the supplied notes. The questions are original.
+  const echoes = [
+    [9,76,'If the reply arrives after you leave, did you still have a conversation?'],
+    [23,46,'How far back would you have to stand to see the shape of your own life?'],
+    [51,66,'When a door stays shut, why do we assume somebody meant it to open?'],
+    [28,61,'What would you write here if you knew exactly one stranger would read it?'],
+    [78,63,'How many voices can one person leave in an empty room?'],
+    [47,75,'If you could leave a note anywhere in the real world, where would you put it?']
+  ];
   function notesContent() {
-    return `<div class="notepad-toolbar"><span>Messages in the dark</span><span>The Beginner’s Guide</span></div><details class="coda-intro" open><summary>About this world</summary><p><strong>The Beginner’s Guide is one of my favorite games.</strong></p><p>It’s a short narrative game by Davey Wreden, creator of The Stanley Parable. A guided tour through strange, unfinished games becomes a story about creativity, connection, and the limits of understanding someone through their work.</p><p>Inspired by its Notes chapter. <a href="https://www.thebeginnersgui.de/" target="_blank" rel="noopener noreferrer">About the game ↗<span class="sr-only"> (opens in a new tab)</span></a></p></details><div class="found-notes-layout"><nav class="note-navigation" aria-label="Notes navigation"><button type="button" data-note-step="-1" aria-label="Previous note">←</button><label class="sr-only" for="note-select">Jump to note</label><span class="note-select-wrap"><select id="note-select">${gameNotes.map((note,index)=>`<option value="${index}">Note ${String(index+1).padStart(2,'0')}</option>`).join('')}</select><span class="note-select-chevron" aria-hidden="true"></span></span><span class="notes-total">/ ${gameNotes.length}</span><button type="button" data-note-step="1" aria-label="Next note">→</button></nav><article class="found-note-paper inset"><p id="found-note-location" class="found-note-location sr-only">The cavern</p><blockquote id="found-note-text" aria-live="polite"></blockquote><a class="notes-source" href="https://the-beginners-guide.fandom.com/wiki/Notes" target="_blank" rel="noopener noreferrer">The Beginner’s Guide · Notes ↗<span class="sr-only"> (opens in a new tab)</span></a></article></div>`;
+    return `<section class="guide-reader inset" aria-label="Messages in the dark">
+      <div class="guide-header">
+        <div class="guide-tabs" role="group" aria-label="Reading mode">
+          <button type="button" data-reading="echoes">Echoes</button>
+          <button type="button" data-reading="notes">All ${gameNotes.length} notes</button>
+        </div>
+        <button type="button" class="guide-random" title="Choose a random entry">Shuffle</button>
+      </div>
+      <div class="guide-sky" role="group" aria-label="Choose an echo">
+        ${echoes.map(([first],i)=>`<button type="button" data-echo="${i}" aria-label="Echo ${i+1}"><span aria-hidden="true">✦</span></button>`).join('')}
+      </div>
+      <article class="guide-lines" aria-live="polite" aria-atomic="true">
+        <div><span id="found-note-location"></span><blockquote id="found-note-text"></blockquote></div>
+        <div class="guide-response"><span></span><blockquote></blockquote></div>
+        <p class="guide-question"></p>
+      </article>
+      <nav class="note-navigation" aria-label="Browse notes">
+        <button type="button" data-note-step="-1" aria-label="Previous entry">←</button>
+        <select id="note-select" aria-label="Jump to entry"></select>
+        <span class="notes-total"></span>
+        <button type="button" data-note-step="1" aria-label="Next entry">→</button>
+      </nav>
+      <details class="coda-intro">
+        <summary>About The Beginner’s Guide</summary>
+        <p>The Beginner’s Guide is one of my favorite games. Davey Wreden walks you through a collection of unfinished games by a developer named Coda. The more he explains what Coda meant, the harder it gets to tell whose story you’re hearing.</p>
+        <p>Echoes pairs notes from the game’s cavern as if two strangers were talking. The questions underneath are new. You can also read each note on its own.</p>
+        <a href="https://www.thebeginnersgui.de/" target="_blank" rel="noopener noreferrer">Visit the game ↗</a>
+        <a href="https://the-beginners-guide.fandom.com/wiki/Notes" target="_blank" rel="noopener noreferrer">Notes source ↗</a>
+      </details>
+    </section>`;
   }
   function parseCommand(value) {
     const [name = '', ...args] = value.trim().toLowerCase().split(/\s+/);
@@ -41,23 +79,32 @@
   function letterContent() {
     return `<div class="notepad-toolbar"><span>Unsent correspondence</span><span id="letter-number"></span></div><article class="letter-paper inset"><p class="letter-subject" id="letter-subject"></p><div id="letter-body"></div><p class="letter-signature" id="letter-signature"></p><p class="letter-clue">This file feels different somewhere else.</p></article><div class="window-status"><span id="letter-discovery">one file / two places</span><span>unsent.txt</span></div>`;
   }
-  // Load Cuelume only after the visitor opts in. One cue per action, even
+  // Load Cuelume only after the visitor clicks Music or the speaker. One cue per action, even
   // when a click also opens a window or changes the view.
   function setupChimes() {
     const speaker = document.querySelector('#chimes');
+    // Match short clicks to the player controls. The longer chimes and
+    // navigation sweeps need less gain to sound about as loud.
+    const levels = {tap:.56, type:.50, select:.74, toggle:.76, open:.55, close:.55, navigate:.40, ready:.38, success:.38};
     let cues, enabled = false, lastSound = -Infinity;
     if (!window.AudioContext) speaker.hidden = true;
     function sound(name, direction) {
+      if (!enabled || !cues || document.hidden) return;
       const now = performance.now();
-      if (!enabled || !cues || document.hidden || now-lastSound < 55) return;
+      // Merge duplicate events from one action. Cuelume softens repeated taps.
+      if (now-lastSound < 65) return;
       lastSound = now;
+      // The tray speaker is independent of music mute. Raise the clicks
+      // with the playing track, even when its window is minimized.
+      const music = document.querySelector('#window-music.playing .deck-volume input')?.valueAsNumber || 0;
       cues.play(name, {
-        theme:'press', emphasis:'subtle', direction,
-        volume:document.querySelector('#tape.playing') ? .16 : .3
+        theme:'bubble', emphasis:'normal', direction,
+        volume:Math.min(1, levels[name] * (1 + .8 * music/100))
       });
     }
-    speaker.addEventListener('click', async () => {
-      enabled = !enabled;
+    async function setSounds(on) {
+      if (speaker.hidden) return;
+      enabled = on;
       speaker.setAttribute('aria-pressed',String(enabled));
       speaker.title = enabled ? 'Turn off desktop sounds' : 'Turn on desktop sounds';
       if (!enabled) { cues?.setEnabled(false); return; }
@@ -71,21 +118,52 @@
         speaker.title = 'Turn on desktop sounds';
         document.querySelector('#desktop-status').textContent = 'Desktop sounds unavailable';
       }
+    }
+    speaker.addEventListener('click', () => setSounds(!enabled));
+    document.addEventListener('portfolio:window-open', ({detail}) => {
+      // A direct link or history navigation must stay quiet.
+      if (detail.id==='music' && detail.launched) setSounds(true);
+      else sound(detail.id === 'notes' ? 'ready' : 'open');
     });
-    document.addEventListener('portfolio:window-open', ({detail}) => sound(detail.id === 'notes' ? 'ready' : 'open'));
     document.addEventListener('portfolio:enter-room', () => sound('navigate'));
     document.addEventListener('change', ({target}) => {
       if (target.matches('input[type=checkbox],input[type=radio]')) sound('toggle',target.checked?'forward':'back');
-      else if (target.matches('select')) sound('select');
+      // A single tick when a drag finishes, including volume and seek.
+      else if (target.matches('select,input[type=range]')) sound('select');
     });
-    document.addEventListener('click', ({target}) => {
+    document.addEventListener('pointerdown', ({target}) => {
+      if (enabled && target.closest('[data-game-key]:enabled')) sound('type');
+    });
+    document.addEventListener('dblclick', ({target}) => {
+      if (target.closest('.window-titlebar') && !target.closest('button')) sound('toggle');
+    });
+    document.addEventListener('keydown', event => {
+      if (enabled && !event.repeat && ['ArrowLeft','ArrowRight'].includes(event.key) && event.target.closest('.television')) {
+        sound('select',event.key==='ArrowLeft'?'back':'forward');
+      }
+    });
+    document.addEventListener('click', event => {
+      // Play, mute and other controls can replace the clicked SVG before
+      // the click bubbles. The event path still contains the original button.
+      const el = event.composedPath().find(node => node.matches?.('button, a[href], summary, [role="button"]'));
+      if (!el || el === speaker || el.disabled || el.matches('[aria-disabled=true]')) return;
+      if (el.matches('[data-task=music]') || (!enabled && el.matches('[data-player=play],.record,[data-track]'))) {
+        setSounds(true);
+        return;
+      }
       if (!enabled) return;
-      const el = target.closest('button, a, summary');
-      if (!el || el === speaker || el.disabled || el.closest('.arcade-touch')) return;
+      // Arcade buttons act on pointerdown. Keyboard clicks have no pointer.
+      if (el.matches('[data-game-key]')) {
+        if (event.detail===0) sound('type');
+        return;
+      }
       if (el.matches('[data-control=close],[data-window-close]')) sound('close');
       else if (el.matches('[data-control=minimize],[data-window-minimize]')) sound('navigate','back');
       else if (el.matches('[data-scene-step],[data-note-step]')) sound('navigate',Number(el.dataset.sceneStep || el.dataset.noteStep)<0?'back':'forward');
-      else if (el.matches('[data-theme-choice],.task-button,[data-track]')) sound('select');
+      else if (el.matches('[data-tune],[data-player=prev],[data-player=next],[data-player=back],[data-player=ahead]')) {
+        sound('select',el.matches('[data-tune="-1"],[data-player=prev],[data-player=back]')?'back':'forward');
+      }
+      else if (el.matches('[data-theme-choice],.task-button,[data-track],[data-playlist]')) sound('select');
       else if (el.matches('#start-button')) sound(el.getAttribute('aria-expanded')==='true'?'open':'close');
       else if (el.matches('summary,[aria-pressed],[data-control=maximize],#show-desktop')) sound('toggle');
       else if (el.matches('a')) sound('navigate');
@@ -253,14 +331,69 @@
       localStorage.removeItem('portfolio-found-notes-v1');
       localStorage.removeItem('portfolio-found-notes-v2');
     } catch { /* Storage is optional. */ }
+    const reader=document.querySelector('.guide-reader');
+    const picker=reader.querySelector('#note-select');
+    let paired=true, selectedEcho=0;
+    const pad=n=>String(n).padStart(2,'0');
+    function renderReading() {
+      const index=paired?selectedEcho:selectedNote;
+      const count=paired?echoes.length:gameNotes.length;
+      const [first,second,question]=paired?echoes[index]:[index+1];
+      reader.dataset.mode=paired?'echoes':'notes';
+      for(const tab of reader.querySelectorAll('[data-reading]')) tab.setAttribute('aria-pressed',String(tab.dataset.reading===reader.dataset.mode));
+      for(const star of reader.querySelectorAll('[data-echo]')) star.setAttribute('aria-pressed',String(paired && Number(star.dataset.echo)===selectedEcho));
+      if (picker.length!==count) {
+        picker.replaceChildren();
+        for(let i=0;i<count;i++) picker.add(new Option((paired?'Echo ':'Note ')+pad(i+1),i));
+      }
+      picker.selectedIndex=index;
+      reader.querySelector('.notes-total').textContent='of '+count;
+      reader.querySelector('#found-note-location').textContent='Note '+pad(first);
+      reader.querySelector('#found-note-text').textContent=gameNotes[first-1].text;
+      reader.querySelector('.guide-response span').textContent=paired?'Note '+pad(second):'';
+      reader.querySelector('.guide-response blockquote').textContent=paired?gameNotes[second-1].text:'';
+      reader.querySelector('.guide-question').textContent=question||'';
+      const lines=reader.querySelector('.guide-lines');
+      if (root.dataset.motion==='on' && lines.offsetHeight) {
+        lines.animate([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+      }
+    }
     function selectNote(index) {
       if (!gameNotes[index]) return;
-      selectedNote = index;
-      document.querySelector('#found-note-text').textContent = gameNotes[index].text;
-      document.querySelector('#found-note-location').textContent = `Note ${String(index+1).padStart(2,'0')} / ${gameNotes.length}`;
-      document.querySelector('#note-select').value = String(index);
-      document.querySelector('.found-note-paper').scrollTop = 0;
+      paired=false;
+      selectedNote=index;
+      renderReading();
     }
+    function changeReading(index) {
+      if (paired) selectedEcho=index;
+      else selectedNote=index;
+      renderReading();
+    }
+    function stepReading(step) {
+      const n=paired?echoes.length:gameNotes.length;
+      changeReading(((paired?selectedEcho:selectedNote)+step+n)%n);
+    }
+    picker.onchange=()=>changeReading(picker.selectedIndex);
+    for(const tab of reader.querySelectorAll('[data-reading]')) tab.onclick=()=>{
+      paired=tab.dataset.reading==='echoes';
+      renderReading();
+    };
+    for(const star of reader.querySelectorAll('[data-echo]')) star.onclick=()=>{
+      paired=true;
+      changeReading(Number(star.dataset.echo));
+    };
+    for(const button of reader.querySelectorAll('[data-note-step]')) button.onclick=()=>stepReading(Number(button.dataset.noteStep));
+    reader.querySelector('.guide-random').onclick=()=>stepReading(1+Math.floor(Math.random()*((paired?echoes.length:gameNotes.length)-1)));
+    reader.closest('.app-window').addEventListener('keydown',event=>{
+      if (event.target===picker || event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key==='ArrowRight'||event.key==='ArrowLeft') {
+        event.preventDefault();
+        reader.querySelector('[data-note-step="'+(event.key==='ArrowLeft'?-1:1)+'"]').click();
+      }
+    });
+    reader.querySelector('details').ontoggle=event=>{
+      if(event.target.open) reader.scrollTop=reader.scrollHeight;
+    };
     noteSpots.forEach((note,index) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'world-note';
       button.dataset.noteSpot = String(index); button.dataset.noteScene = note.scene;
@@ -273,10 +406,6 @@
       });
       worldNotes.append(button);
     });
-    document.querySelector('#note-select').addEventListener('change', event => selectNote(Number(event.target.value)));
-    document.querySelectorAll('[data-note-step]').forEach(button => button.addEventListener('click', () => {
-      selectNote((selectedNote + Number(button.dataset.noteStep) + gameNotes.length) % gameNotes.length);
-    }));
     // A note behind a window, desktop icon or the edge of the scene can't
     // catch the light. Recheck at each glint as the user moves windows.
     let glintTimer, lastGlint;
@@ -309,7 +438,7 @@
       });
       syncSparkles();
     }
-    selectNote(0);
+    renderReading();
     function syncTheme() {
       document.querySelector('#terminal-prompt').textContent = `${currentTheme()}:~$`;
       updateLetter(); syncLamp(); syncWorldNotes();
@@ -322,6 +451,8 @@
     // The launcher stays on the Coda desktop as the way back into the notes; only the first click travels.
     document.querySelector('#coda-launcher').addEventListener('click', event => {
       if (currentTheme() !== 'coda') enterCoda(event);
+      paired=true;
+      renderReading();
       open('notes');
     });
     function run(raw) {
@@ -381,7 +512,7 @@
     document.addEventListener('portfolio:theme', syncTheme);
     document.addEventListener('portfolio:window-open', event => {
       if (event.detail.id === 'letter') updateLetter();
-      if (event.detail.id === 'notes') selectNote(selectedNote);
+      if (event.detail.id === 'notes') reader.scrollTop=0;
       if (event.detail.id === 'terminal') input.focus({preventScroll:true});
     });
     new MutationObserver(() => { syncLamp(); syncWorldNotes(); updateSpeech(); }).observe(root,{attributes:true,attributeFilter:['data-wallpaper-scene']});

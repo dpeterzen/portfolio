@@ -15,7 +15,7 @@
   root.dataset.wallpaperScene = 'city';
 
   function labelScene() {
-    sceneName.textContent = root.dataset.wallpaperScene === 'room' ? 'Room' : theme === 'coda' ? 'Cavern' : 'City';
+    sceneName.textContent = root.dataset.wallpaperScene === 'room' ? 'in' : 'out';
   }
 
   function advance(direction, manual = false) {

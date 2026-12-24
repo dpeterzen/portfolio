@@ -78,7 +78,7 @@ Pet refinement prompt:
 
 Precise object replacement only: the curled sleeping animal on the floor just behind and to the right of the laptop user's chair, around x1393,y685, should clearly be a sleeping DOG. Keep it in the same place and similar small scale. Give it a softly curled body, a tucked muzzle, one relaxed floppy ear, closed eyes, and a gently curved tail resting beside its hind paws. No pointed cat ears. Subdued charcoal/slate coat with small warm lamp-lit accents, integrated with the blue palette and lo-fi pixel-art style. Keep the newly tousled hair, person, desk, room, all architecture and the cross only on the LEFT outdoor turret exactly as they are. Do not add a second animal or change anything else. Full original wide composition.
 
-The characters are stylized representations, not photographic portraits. Desktop icons and the Dune/Keep favicons are code-native SVG; project previews are conceptual CSS illustrations.
+The characters are stylized portraits. The desktop icons and the shared favicon are SVG drawings.
 
 ## Latest character refinements
 
@@ -113,7 +113,7 @@ Use case: precise-object-edit. Replace ONLY the sleeping dog on the floor beside
 
 ## Coda — original cavern and study
 
-Generated with the built-in image tool. The generation brief used the working name Notes; the finished theme is named Coda. These are original environments inspired by The Beginner’s Guide, not game screenshots. The blue star favicon and interactive markers are code-native SVG/CSS.
+Generated with the built-in image tool. The generation brief used the working name Notes; the finished theme is named Coda. These are original environments inspired by The Beginner’s Guide, not game screenshots. The blue star launcher and interactive markers are code-native SVG/CSS.
 
 ### Cavern
 
@@ -154,7 +154,13 @@ Use case: precise-object-edit. Edit target: the supplied full 1672x941 Coda stud
 
 ## Desktop illustrations and link previews
 
-The new desktop uses original SVG illustrations. The welcome computer and its plant live in `dist/assets/buddy.svg`. The project thumbnails in `wall.svg` and `lakeside.svg` are conceptual illustrations for this portfolio. The latter is an original pixel landscape, separate from Ruthie’s gallery. The desktop icons and the cat are inline in `dist/index.html`. The postcard camera draws a local copy of one of the six existing wallpapers with a custom pixel stamp and an editable caption. The social card uses the same Dune skyline, computer, and cat. Rendering instructions are in the README.
+The browser tab and home screen icon use the hand-drawn pixel initials in `dist/assets/dp.svg`. The cream TV in `dist/assets/buddy.svg` and the earlier outline in `dist/assets/tv-mark.svg` draw on TileRecall’s Little TV study. The cream TV faces slightly right toward the welcome message. The bezel and glass sit level. `dist/television.js` adds grain and occasional silent interference. The flowering cactus launches Ruthie’s Paintings.
+
+`dist/assets/echoes.svg` is an original pixel landscape for the Guide’s reader. A staircase rises from the water to a lit doorway. Six interactive stars in `dist/secrets.js` sit above the landscape. Each selects two entries from `dist/notes.js` and an original question.
+
+The TileRecall preview in `dist/assets/tilerecall-wall.jpg` is a miniature trip-planning wall with the blue brand mark, a checklist and TileRecall’s own `tide-sail.webp` banner. Ruthie’s preview uses the storefront demo’s own share card (`storefront-demo-share-v1.jpg`) with her original paintings and logo. With motion enabled, each preview zooms inside its frame to frame the TileRecall logo and sailboat together or focus on the desert painting.
+
+The desktop icons and the cat are inline in `dist/index.html`. The postcard camera draws a local copy of one of the six existing wallpapers with a custom pixel stamp and an editable caption. The social card uses the same Dune skyline, TV, and cat. Rendering instructions are in the README.
 
 ## Keep room — sleeping puppy
 
@@ -171,6 +177,26 @@ The built-in image generator redrew the pup in `dist/assets/keep-office-cross.pn
 Final prompt
 
 Use case: precise-object-edit. Image 1 is the edit target, an enlarged 3:2 crop of a lo-fi pixel-art castle study at night. Keep the exact original framing and scale, edge to edge. Replace ONLY the sleeping golden puppy, in the same small patch of floor between the chair and the chest, with a very clearly recognizable, elegant blue-gray GREYHOUND, sleeping peacefully. Aim for the silhouette of a slender whippet or young greyhound. Side view facing LEFT. The distinctive long narrow tapered snout with a little black nose rests across two slim forepaws, eyes gently closed, small soft rose ear folded backward, sleek curved neck merging into a deep chest, arched back, tucked belly, graceful long legs folded naturally under the body and one thin curved tail tucked around the haunches. His pose is a low, cozy relaxed curl, slightly longer than the existing pup with room on either side. Make the snout noticeably long and slim so the sighthound shape reads even at tiny size. Smooth short-haired slate gray fur with a subtle pale silver muzzle, throat and toes. A fine warm golden edge of lamplight on the brow, nose and forepaws, soft blue reflected light on the back, a grounded contact shadow. Match the surrounding chunky low-resolution pixel clusters and limited palette. Keep the dog understated, endearing and naturally integrated. No collar, no clothing, no props, no extra limbs, no text. Preserve all other pixels, including the person, desk, lamp, laptop, chair, desk legs, chest, rug, and lighting. Do not zoom or change the crop.
+
+## Keep room — Alliance lion
+
+The built-in image generator used the supplied close-up of the original hanging banner and the supplied Alliance lion reference. The center tapestry carries a single worn gold lion. The narrow right tapestry has a small cross on plain blue cloth. Both edits were scaled down and placed inside the seams of `dist/assets/keep-office-cross.png`. The room and the tower cross outside the window are unchanged.
+
+The first pass established the crest.
+
+> Use case: precise-object-edit. Edit image 1, a vertical detail of a small, worn blue banner in a moonlit castle. Use image 2 only as the design reference for the Alliance crest. Replace just the standing animal in the center of the cloth with the unmistakable front-facing World of Warcraft Alliance lion head from image 2. Weave in the entire silhouette with its dark navy mane, gold eyes and muzzle, small crown of spikes and gold curls. Use muted antique gold threads picked out by very dim cool blue light, a few dull warm ochre highlights in the stitching, with deep shadow across the folds. Make the crest readable in a tiny space. Match the low-resolution, slightly fuzzy, imperfect pixel painting of image 1. The embroidered motif should occupy about 44 percent of the whole image width, centered between the existing side borders, taking the place of the old standing lion. Keep the logo fully on the fabric. Retain the tiny cross detail just above the motif. Exactly preserve the framing and aspect of image 1, the pole, cloth outline, dark blue field, worn points, thin edging, wall, shadows and negative space. Change only the motif. No white surround, no lettering, no new objects, no glow.
+
+The center banner went through three more passes for shape, depth and wear.
+
+> Use case: precise-object-edit. This crop is the actual center pennant on a moonlit castle wall in a charming low resolution pixel painting. Repaint ONLY the little dull-gold Alliance lion embroidery on this hanging cloth. Keep the recognizable front-facing lion silhouette, dark eye holes, pointed crown, navy mane and gold muzzle, identical placement, size, and dim palette. Make it look more lo-fi, quaint, soft, worn and handmade, with gently uneven, fuzzy, blocky edges. Simplify the thin flourishes into fewer chunky clusters and give the embroidery slight irregularities. One ear sits a touch lower, one cheek is a bit rounder, and a few places in the mane lose a stitch to the navy shadow. The fabric pulls the shapes slightly off symmetry. Aim for the softness of a painted 32-pixel sprite enlarged for viewing. Keep the existing tiny pale cross above the lion. Match the input framing and scale EXACTLY. Leave the rod, blue cloth, frayed tails, thin borders, shadows, background and dark blue moonlight unchanged. Avoid sharp vector lines, sparkle, halos, photorealism, fine texture or text.
+
+> Use case: precise-object-edit. This is a zoomed crop of the center hanging banner in Keep, a lo-fi moonlit castle pixel painting. Refine the gold Alliance lion embroidery only. Give the lion a little more angular depth, preserving the soft, worn, hand-stitched, slightly lopsided silhouette and fuzzy pixel edges. Define a few broad, angular planes of lighter muted antique gold on the brow ridges, angular cheek tufts and left edge of the mane. Use triangular facets of cool bronze shadow on their undersides, a small diamond-shaped nose and slightly more pointed corners on the mane. Keep the eye holes dark and open. The lion should feel gently raised like old embroidered cloth, with only two or three simple values of gold, legible at 75 pixels wide. Keep the whole emblem dim, soft, and slightly irregular. Preserve its placement and size, the little cross above the lion, dark blue cloth, frayed hem, rod, framing and wall. No shiny metal, no vector polish, no added detail outside the embroidery, no new symbols or text.
+
+> Use case: precise-object-edit. Take the supplied pixel painting of the castle pennant, and weather JUST the gold embroidered Alliance lion. Keep the current shape, weight, dim gold palette and angular faceted light of the face. Show the passage of a few hundred years in the stitching. Make the silhouette imperfect in specific visible ways: give one gold eyebrow a small notch and lower it slightly, pull the other cheek a little sideways, make the right mane tufts shorter and ragged with a tiny loose thread, wear away small, uneven chunks of the gold along the left mane and at the bottom point revealing blue cloth, and let the gold go patchy in a few places as it crosses the folds. Use a few visible pixel clusters, with some irregular, fuzzy, lost edges and asymmetry, as if this were handmade by an apprentice. Keep the angular depth on the nose and cheeks, and preserve the overall readability at 75 pixels wide. Stay in this image’s soft low-res pixel-painting style. Keep the fabric dark and the tiny cross in the exact same place above the lion. Leave all other pixels, the artwork scale, framing, borders, pennant shape, wall, and upper rod exactly as they are. No extra decoration, no bright glints, no added letters or symbols.
+
+The right banner uses plain cloth.
+
+> Use case: precise-object-edit. Edit this small hanging banner in a lo-fi pixel painting of a moonlit castle. Remove the gold lion completely and fill just its footprint with matching plain midnight-blue cloth, slightly uneven as if softly folded. Keep the tiny pale cross above and to the left of the old crest, exactly where it is. The banner must otherwise be empty. Preserve the same dark blue palette, framing, scale, original ragged triangular point, frayed edge, thin faded trim, wall and hanging rod. Keep the chunky softly imperfect pixel-art look. Do not add lettering, emblems, animals or other decorations.
 
 ## Keep room — sleeping red dragon
 

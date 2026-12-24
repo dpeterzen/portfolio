@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 162" preserveAspectRatio="none">
+  <title>Stairway through a midnight sea to a lone lit door</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#071528"/><stop offset=".62" stop-color="#184161"/><stop offset="1" stop-color="#499ba3"/>
+    </linearGradient>
+    <radialGradient id="beam">
+      <stop stop-color="#ffdc86" stop-opacity=".83"/><stop offset=".26" stop-color="#fbbf86" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ad9dcc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="door" x2="0" y2="1"><stop stop-color="#fffbed"/><stop offset="1" stop-color="#ffb476"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#28657a"/><stop offset="1" stop-color="#071a25"/></linearGradient>
+    <pattern id="stars" width="127" height="71" patternUnits="userSpaceOnUse">
+      <path fill="#b3e9fc" opacity=".75" d="M20 12h1v1h-1zM56 39h1v1h-1zM9 33h1v1H9zM67 56h1v1h-1zM109 5h1v1h-1zM98 62h1v1h-1zM47 24h1v1h-1z"/>
+      <path fill="#73a7c2" d="M36 4h1v1h-1zM103 38h2v1h-2zM23 43h1v2h-1zM90 28h1v1h-1zM70 9h1v1h-1zM2 67h1v1H2z"/>
+    </pattern>
+    <g id="step"><path d="M0 0h42v9H0z" fill="#0b1b31"/><path d="M0 0l6-4h40l-4 4z" fill="#95cbd0"/><path d="M42 0l4-4v8l-4 5z" fill="#376482"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h560v122H0z"/>
+  <path fill="url(#stars)" d="M0 0h560v106H0z"/>
+  <path d="M0 107l49-14 43 13 49-21 19 5 18-3 34 12 29-7 52 15 24-15 15 4 58-24 39 20 27 3 26-10 37 8 41-14v41H0z" fill="#1a415c"/>
+  <path d="M0 87l68 13 22 12 51-10 40 8 31-7 9 2 24-3 42 13 45-11 24-2 22-9 53 16 28-6 69-22 32 8v30H0z" fill="#112f48"/>
+  <path fill="#0b2234" d="M0 68h22v8h13v17h18v10h27v12h76V88h8v24h9V99h15v17h165v-8h11V92h6v24h49v-10h37v-6h28V81h13V42h2v37h9v14h12V66h11V46h29v76H0z"/>
+  <path d="M0 117h560v45H0z" fill="url(#sea)"/>
+  <path stroke="#71bac4" opacity=".5" d="M74 121h54m5 6h24m18 15h60m-95-8h18m59-12h17m87 7h43m32 6h63m-35-12h37m-90 19h22m-34 9h61m-328-2h36"/>
+  <ellipse fill="url(#beam)" cx="280" cy="64" rx="104" ry="108"/>
+  <path fill="#0a172a" d="M246 77h69v11h-9v38h-16v-17h-18v22h-13V89h-13z"/>
+  <path fill="#527681" d="M246 77l8-5h54l7 5z"/>
+  <path fill="#091d30" d="M265 76V31h31v45z"/>
+  <path fill="url(#door)" d="M269 76V35h23v41z"/>
+  <path fill="#583749" d="M268 35l12 5v32l-12 4z"/>
+  <path fill="#fff1b1" d="M276 56h2v2h-2zM269 75h23l10 2h-45z"/>
+  <g shape-rendering="crispEdges">
+    <use href="#step" transform="translate(256 89) scale(.62)"/>
+    <use href="#step" transform="translate(244 101) scale(.72)"/>
+    <use href="#step" transform="translate(232 114) scale(.83)"/>
+    <use href="#step" transform="translate(223 129)"/>
+    <use href="#step" transform="translate(213 146) scale(1.2)"/>
+    <use href="#step" transform="translate(203 164) scale(1.42)"/>
+  </g>
+  <path d="M0 124h47v8h25v9h18v3h22v9h41v9H0zm560-17h-30v14h-19v12h-10v12h-33v9h-44v8h136z" fill="#071a29"/>
+  <path stroke="#c9fdff" stroke-width=".8" fill="none" stroke-dasharray="2 5" opacity=".45" d="M62 61 134 28 202 67M358 59 425 27 486 64"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>dan peterson</title>
+  <defs>
+    <g id="tv">
+      <path d="m10 3 6 6 7-7M9 27l-1.5 2.5M23 27l1.5 2.5"/>
+      <rect x="3" y="9" width="26" height="18" rx="5.5"/>
+      <path d="M13 16.5v3m6-3v3"/>
+    </g>
+  </defs>
+  <use href="#tv" stroke="#211f27" stroke-width="4.2"/>
+  <use href="#tv" stroke="#d6cebc" stroke-width="2.4"/>
+</svg>

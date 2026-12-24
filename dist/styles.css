@@ -30,7 +30,7 @@ button:disabled{opacity:.5;cursor:default}
 .dune-city{background-image:url('assets/dune-city-cross.png?v=2')}
 .keep-city{background-image:url('assets/keep-city-cross.png')}
 .dune-room{--room-art:url('assets/dune-office-cross.png?v=2');background-image:var(--room-art)}
-.keep-room{--room-art:url('assets/keep-office-cross.png?v=6');background-image:var(--room-art)}
+.keep-room{--room-art:url('assets/keep-office-cross.png?v=10');background-image:var(--room-art)}
 .wallpaper-room{opacity:0;transition:opacity 2.4s cubic-bezier(.4,0,.2,1)}
 [data-wallpaper-transition=manual] .wallpaper-room{transition-duration:.76s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 [data-wallpaper-scene=room] .wallpaper-room{opacity:1}
@@ -154,9 +154,23 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 #show-desktop{height:26px;width:18px;border:0;border-left:1px solid var(--bevel-shadow);background:none;margin-left:2px;color:var(--muted);font-size:16px}
 #show-desktop:hover{background:var(--paper)}
 .start-menu{position:fixed;left:5px;bottom:47px;width:264px;z-index:20001;padding:4px;background:var(--chrome);box-shadow:inset 1px 1px var(--bevel-light),inset -1px -1px var(--bevel-dark),3px -3px 0 #0004}
-.start-banner{background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink);padding:18px 14px;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.start-banner{background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink);padding:10px 12px 12px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;row-gap:8px;margin-bottom:5px}
 .start-banner>span{font:24px var(--pixel)}
-.start-banner>small{font:8px var(--mono)}
+.profiles{display:flex;gap:4px;flex-basis:100%;min-width:0}
+.profiles a{
+  flex:0 0 39px;min-width:0;height:37px;display:flex;align-items:center;overflow:hidden;
+  font:500 11px var(--mono);text-decoration:none;background:#0003;
+  box-shadow:inset 0 0 0 1px #fff4,inset 0 -2px #0004;
+}
+.profiles svg{flex:none;width:17px;height:17px;fill:currentColor;margin-inline:11px}
+.profiles span{opacity:0;white-space:nowrap}
+.profiles span::after{content:" ↗"}
+.profiles a.expanded{flex-grow:1;background:var(--title-ink);color:var(--title);box-shadow:inset 0 1px #fff9,inset 0 -2px #0004}
+.profiles a.expanded span{opacity:1}
+.profiles a:active{box-shadow:inset 1px 2px #0005}
+[data-motion=on] .profiles a{transition:flex-grow .26s cubic-bezier(.2,.8,.2,1),background .18s,color .18s}
+[data-motion=on] .profiles a.expanded span{transition:opacity .15s .08s}
+@media (pointer:coarse){.profiles a{height:44px;flex-basis:42px}.profiles svg{margin-inline:12px}.profiles a.expanded svg{margin-right:7px}}
 .start-item{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 13px;background:none;border:0;color:var(--ink);font:12px var(--ui);text-decoration:none}
 .start-item .pixel-icon,.start-item>svg{width:27px;height:27px;shape-rendering:crispEdges}
 .start-item:hover,.start-item:focus-visible{background:var(--selection);color:var(--selection-ink)}
@@ -407,7 +421,6 @@ html[data-motion=off] .room-light{transition:none}
 [data-theme=coda] #desk-lamp{left:87.2%;top:57.3%}
 .wallpaper-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .wallpaper-options small{font-size:9px;overflow-wrap:anywhere}
-html:not([data-theme=coda]) .desktop-icon[data-open=notes]{display:none}
 #world-notes{position:absolute;inset:0;pointer-events:none}
 .world-note{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:transparent;padding:0;pointer-events:auto;color:#091b25}
 .note-glyph{position:absolute;inset:10px;display:grid;place-items:center;opacity:.65;background:#84c9df;font:600 14px var(--mono);clip-path:polygon(50% 0,59% 26%,79% 10%,76% 37%,100% 35%,82% 54%,98% 75%,70% 72%,66% 100%,50% 80%,31% 100%,30% 72%,3% 78%,18% 54%,0 34%,26% 37%,20% 10%,41% 26%);transition:opacity .2s,background .2s,transform .2s}
@@ -424,12 +437,6 @@ html:not([data-theme=coda]) .desktop-icon[data-open=notes]{display:none}
   46%{opacity:.95;transform:scale(1)}
 }
 .world-note:focus-visible{outline:1px dotted #d4f5ff;outline-offset:-3px}
-.found-notes-layout{display:flex;flex-direction:column;flex:1;min-height:0;gap:5px}
-.found-note-paper{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;background:var(--paper);padding:27px}
-.found-note-location{font:10px/1.6 var(--mono);color:var(--muted);margin:0}
-#found-note-text{font:400 23px/1.6 var(--mono);margin:35px 0 25px;overflow-wrap:anywhere}
-.found-note-caption{font:10px/1.7 var(--mono);color:var(--muted)}
-.notes-source{margin-top:auto;padding-top:25px;font:9px/1.8 var(--mono);color:var(--muted);text-underline-offset:3px}
 @media(max-width:639px){
   .notes-wallpaper{top:33px}
   .desktop-controls{gap:6px}
@@ -438,9 +445,6 @@ html:not([data-theme=coda]) .desktop-icon[data-open=notes]{display:none}
   .theme-switch button{padding-inline:7px;font-size:11px}
   .wallpaper-options{gap:6px}
   .wallpaper-options small{font-size:8px}
-  .found-notes-layout{flex-direction:column}
-  .found-note-paper{padding:25px 20px}
-  #found-note-text{font-size:23px}
 }
 
 /* Coda is discovered through its desktop executable or terminal command. */
@@ -457,7 +461,6 @@ html:not([data-coda-unlocked=true]) .wallpaper-options{grid-template-columns:rep
 .coda-intro summary{cursor:pointer;color:var(--ink)}
 .coda-intro p{margin:8px 0;color:var(--ink)}
 .coda-intro a{color:inherit;text-underline-offset:3px}
-.found-note-paper>*{flex-shrink:0}
 @media(max-width:639px){.coda-intro{max-height:170px;font-size:10px}}
 
 .note-navigation{display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 10px;flex-shrink:0}
@@ -466,8 +469,6 @@ html:not([data-coda-unlocked=true]) .wallpaper-options{grid-template-columns:rep
 #note-select{appearance:none;-webkit-appearance:none;width:128px;max-width:100%;height:30px;border:1px solid var(--chrome-mid);background:var(--paper);color:var(--ink);font:11px var(--mono);padding:4px 32px 4px 10px}
 .notes-total{font:10px var(--mono);color:var(--muted)}
 
-.note-select-wrap{position:relative;display:inline-flex;flex-shrink:0}
-.note-select-chevron{position:absolute;right:12px;top:10px;width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);pointer-events:none}
 
 /* Discoverable lamp control; light stays within the scene. */
 #desk-lamp{border:1px dotted #f4d29570;box-shadow:0 0 12px #ffdb9b18}
@@ -538,13 +539,11 @@ html[data-motion=off] #desk-lamp::after{display:none}
 @keyframes reboot-console{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @keyframes reboot-segment{to{opacity:.75}}
 
-/* A fixed baseline keeps the multilingual status greeting quiet between changes. */
-#status-greeting-text{display:inline-block;min-height:14px;line-height:14px;white-space:pre;font-family:var(--mono)}
 .display-body .wallpaper-cycle{gap:9px;margin:12px 0 20px;font-size:11px;cursor:pointer}
 .display-body .wallpaper-cycle input{width:15px;height:15px;accent-color:var(--selection)}
 
 /* The pocket arcade uses the same window chrome as the rest of the desktop. */
-.arcade{--arcade-ink:#cce7a9;display:flex;flex-direction:column;flex:1;min-height:0;background:#101e17;color:var(--arcade-ink);font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.arcade{--arcade-ink:#cce8ff;display:flex;flex-direction:column;flex:1;min-height:0;background:#0c1a3a;color:var(--arcade-ink);font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
 .arcade-asteroids{--arcade-ink:#b8e6e3;background:#081923}
 .game-window{min-width:320px;min-height:360px}
 .game-window .window-content{overflow:hidden}
@@ -569,5 +568,17 @@ html[data-motion=off] #desk-lamp::after{display:none}
 .arcade-touch .arcade-fire{font-size:12px!important}
 .arcade:fullscreen{padding:16px;width:100%;height:100%;box-sizing:border-box}
 .arcade:fullscreen .arcade-screen canvas{width:auto;height:100%}
+.arcade-moonworm {
+  --chrome:#214a86;--ink:#f1f9ff;--bevel-light:#6899d8;--bevel-shadow:#153363;--bevel-dark:#070f29;
+  font-family:var(--mono);
+}
+.arcade-moonworm :is(.arcade-footer,.arcade-toolbar){border-color:#5087d555}
+.arcade-moonworm .arcade-overlay{background:#0d2049f5;border-color:#5c90db;box-shadow:0 0 0 3px #08132c,0 6px 0 #060c25a1;padding-block:16px}
+.moonworm-badge{margin:auto;width:56px;height:56px;filter:drop-shadow(2px 3px #070f2c)}
+.arcade-moonworm .arcade-eyebrow{display:none}
+.arcade-moonworm .arcade-overlay h2{font:600 clamp(28px,4vw,42px)/1 var(--pixel);color:#baf6ff;letter-spacing:1px;text-shadow:0 3px #3671e3,0 5px #07122e;margin:6px 0 13px}
+.arcade-moonworm .arcade-play{--chrome:#7ddfff;--bevel-light:#dbfaff;--bevel-shadow:#3993cc;color:#0c214b;font-weight:600}
+.arcade-moonworm [data-game-best]{color:#ffe9a2}
+@media(max-height:590px),(max-width:370px){.arcade-moonworm .moonworm-badge{width:36px;height:36px}}
 @media(pointer:coarse),(max-width:639px){.arcade-touch{display:flex}.arcade-stage{margin:8px}.arcade-toolbar{padding:8px 10px}.arcade-footer{padding:8px 10px}.arcade-overlay{padding:18px 12px}}
 @media(max-width:360px){.arcade-footer{gap:4px;font-size:9px}.arcade-footer button{padding:4px}}

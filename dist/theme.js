@@ -12,16 +12,9 @@
   try { saved = localStorage.getItem(key); } catch { /* Storage is optional. */ }
   const initial = allowed(query) ? query : allowed(saved) ? saved : 'dune';
   document.documentElement.dataset.theme = initial;
-  function setFavicon(theme) {
-    const icon = theme === 'coda' ? 'assets/favicon-notes.svg' : theme === 'keep' ? 'assets/favicon-keep.svg' : 'assets/favicon.svg';
-    document.querySelector('link[rel="icon"]').href = icon;
-    document.querySelectorAll('[data-theme-logo]').forEach(image => { image.src = icon; });
-  }
-  setFavicon(initial);
   function setTheme(theme, persist = false) {
     if (!allowed(theme)) return;
     document.documentElement.dataset.theme = theme;
-    setFavicon(theme);
     document.querySelector('meta[name="theme-color"]').content = theme === 'coda' ? '#10221f' : theme === 'keep' ? '#101d34' : '#301e1d';
     document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
     document.querySelectorAll('[data-dune]').forEach(element => { element.textContent = element.dataset[theme]; });

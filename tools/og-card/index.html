@@ -5,7 +5,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>danimal dev · preview artwork</title>
+<title>dan peterson · preview artwork</title>
 <link rel="stylesheet" href="../../dist/styles.css">
 <link rel="stylesheet" href="../../dist/desktop.css">
 <style>
@@ -41,8 +41,8 @@
     display:flex;align-items:center;justify-content:center;gap:17px;
     box-shadow:inset 2px 2px var(--bevel-dark),inset -2px -2px var(--bevel-light);
   }
-  .paper img {width:144px;height:auto}
-  h1 {font:600 59px/1 var(--pixel);letter-spacing:-1px;white-space:nowrap}
+  .paper .television {width:132px;image-rendering:auto}
+  h1 {font:600 51px/1 var(--pixel);letter-spacing:-1px;white-space:nowrap}
   h1::after {content:'';display:inline-block;width:.42em;height:.11em;margin-left:.07em;background:currentColor}
   .status {display:flex;gap:6px;margin-top:5px;font:500 17px var(--mono)}
   .status span {display:flex;gap:10px;align-items:center;flex:1;padding:7px 12px}
@@ -59,8 +59,8 @@
   .cat-tail {animation:none}
   .tile {display:none}
   html[data-icon],html[data-icon] body {width:180px;height:180px}
-  [data-icon] .tile {display:grid;position:absolute;inset:0;background:var(--wall);place-items:center;z-index:30000}
-  [data-icon] .tile img {width:164px}
+  [data-icon] .tile {display:grid;position:absolute;inset:0;background:#2b1c1b;place-items:center;z-index:30000}
+  [data-icon] .tile img {width:128px;image-rendering:auto}
 </style>
 </head>
 <body>
@@ -69,15 +69,18 @@
       <svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt
       <span class="controls"><i class="raised"><b class="control-min"></b></i><i class="raised"><b class="control-max"></b></i><i class="raised">×</i></span>
     </div>
-    <div class="paper"><img src="../../dist/assets/buddy.svg" alt=""><h1>danimal dev</h1></div>
-    <div class="status"><span class="inset">Daniel Peterson</span><span class="inset">Hello world!</span></div>
+    <div class="paper"><div class="television"><div class="buddy">
+      <img src="../../dist/assets/buddy.svg" alt="">
+      <span class="tv-glass"><span class="tv-station"><svg class="pixel-icon"><use href="#i-globe"/></svg></span></span>
+    </div></div><h1>dan peterson</h1></div>
+    <div class="status"><span class="inset">Web apps &amp; websites</span><span class="inset">Hello world!</span></div>
   </div>
   <div class="taskbar">
     <span class="start raised"><svg width="20" height="20"><use href="#i-start"/></svg>Start</span>
     <span class="task inset"><svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt</span>
     <span class="tray inset"><svg class="pixel-icon"><use href="#i-camera"/></svg>11:11 PM</span>
   </div>
-  <div class="tile"><img src="../../dist/assets/buddy.svg" alt=""></div>
+  <div class="tile"><img src="../../dist/assets/dp.svg" alt=""></div>
   <script>
     // Reuse the exact icons and cat drawn for the live site.
     if (location.search === '?icon') document.documentElement.dataset.icon = '';

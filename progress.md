@@ -15,3 +15,9 @@ Status: Local implementation and verification complete. Publication is separate 
 Follow-up: Restored the full Asteroids.exe desktop label with no wrapping and a slightly smaller font/padding. Browser layout checks at 1440, 900, 390, and 320px confirm it fits within its icon on one line; visually checked the narrow layout. Updated app/CSS cache versions.
 
 Cleanup: Stopped the local preview server and removed the task’s temporary browser-test files.
+
+### Moonworm refresh
+- The user requested a blue lunar reskin of the existing snake game, named Moonworm. Keep movement, scoring and controls intact. Preserve the original bookmark and local best score.
+- Checked the existing game state and time-step hooks, installed Playwright and the skill client. The installed headless Chromium is a newer build than Playwright's default, so the temporary client will use the installed executable.
+- Built Moonworm.exe with a blue pixel worm, crescent pickups and a starry 24 × 24 board. The old `#snake` link resolves to `#moonworm` and existing best scores use the same storage key.
+- Reviewed the game client's Chromium screenshot and state after two turns and one pickup (score 10, length 5). Chromium and WebKit checks passed for both launchers, the legacy bookmark, movement, scoring, pause/resume, game over, restart, fullscreen, minimize/restore, saved score, and 320px controls. No browser errors.
