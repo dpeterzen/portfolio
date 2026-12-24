@@ -11,6 +11,7 @@ const entries = [
   {id:'asteroids',title:'Asteroids.exe',icon:'asteroids',game:true,windowTitle:'Asteroids.exe — Sector patrol'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
   {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
+  {id:'globe',title:'Globe',icon:'globe',windowTitle:'Globe.exe',content:window.PortfolioGlobe.content,route:true},
   {id:'display',title:'Display',icon:'display',windowTitle:'Display Properties'},
   {id:'camera',title:'Camera',icon:'camera',desktop:false,windowTitle:'postcard.png — Camera'},
   {id:'letter',title:'unsent.txt',launcher:false,icon:'paper',windowTitle:'unsent.txt — Notepad'},
@@ -140,7 +141,7 @@ function makeWindow(entry,index) {
   const width=entry.id==='camera'?730:entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?528:entry.id==='guestbook'?440:490;
   const height=entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
   app.style.width=`${width}px`; app.style.height=`${height}px`;
-  if(!['about','camera'].includes(entry.id) && !entry.project) {
+  if(!['about','camera','globe'].includes(entry.id) && !entry.project) {
     app.style.left=`${Math.max(8, Math.min(235+index*22, workspace.clientWidth-width-16))}px`;
     app.style.top=`${Math.max(8, Math.min(65+index*19, workspace.clientHeight-height-12))}px`;
   }
@@ -182,7 +183,7 @@ function renderWindows() {
       if (canAnimateWindows() && !show && app.animate) {
         rect = app.getBoundingClientRect();
         ghost = app.cloneNode(true); ghost.removeAttribute('id');
-        if (entry.id==='camera') ghost.querySelector('canvas').getContext('2d').drawImage(app.querySelector('canvas'),0,0);
+        if (entry.id==='camera' || entry.id==='globe') ghost.querySelector('canvas').getContext('2d').drawImage(app.querySelector('canvas'),0,0);
         ghost.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
         ghost.classList.add('window-ghost'); ghost.inert = true;
         ghost.setAttribute('aria-hidden','true'); ghost.removeAttribute('role');
@@ -273,6 +274,7 @@ document.querySelector('#note-form').addEventListener('submit',event=>{event.pre
 function updateClock(){const now=new Date();const clock=document.querySelector('#clock');clock.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});clock.dateTime=now.toISOString();clock.title=now.toLocaleDateString([],{dateStyle:'full'});}
 updateClock();setInterval(updateClock,30000);
 window.RedSox.init();
+window.PortfolioGlobe.init();
 if(routable.some(entry=>location.hash===`#${entry.id}`))syncRoute();else openWindow('about');
 
 window.PortfolioPostcards.init();
