@@ -8,7 +8,7 @@ const entries = [
   {id:'about',title:'readme.txt',icon:'paper',windowTitle:'dan peterson — readme.txt'},
   ...projects.map(project=>({id:project.id,title:project.name,icon:'folder',project,windowTitle:project.name})),
   {id:'moonworm',title:'Moonworm.exe',icon:'moonworm',game:true,windowTitle:'Moonworm.exe — Pocket arcade'},
-  {id:'asteroids',title:'Asteroids.exe',icon:'asteroids',game:true,windowTitle:'Asteroids.exe — Sector patrol'},
+  {id:'cartwars',title:'Cartwars.exe',icon:'cartwars',game:true,windowTitle:'Cartwars.exe — Lot C'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
   {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
   {id:'globe',title:'Globe',icon:'globe',windowTitle:'Globe.exe',content:window.PortfolioGlobe.content,route:true},
@@ -288,6 +288,7 @@ function controlWindow(id,action) {
 function requestedEntry() {
   // Keep existing arcade bookmarks working.
   if (location.hash==='#snake') history.replaceState(history.state,'','#moonworm');
+  if (location.hash==='#asteroids') history.replaceState(history.state,'','#cartwars');
   return routable.find(entry=>location.hash==='#'+entry.id);
 }
 function syncRoute() {

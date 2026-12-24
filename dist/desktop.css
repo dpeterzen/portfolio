@@ -146,7 +146,7 @@
 :is(.coda-launcher,.shortcut-flight) img {clip-path:polygon(50% 5%,60% 31%,82% 15%,72% 43%,100% 50%,71% 60%,88% 85%,60% 72%,50% 100%,40% 70%,15% 87%,28% 60%,0 50%,28% 40%,10% 14%,40% 30%)}
 .coda-launcher .icon-art {filter:drop-shadow(0 0 7px #44d8ff6e) drop-shadow(2px 2px 0 #11262e)}
 .coda-launcher:hover,.coda-launcher:focus-visible {outline:none;background:none}
-.desktop-icon .icon-label,.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {
+.desktop-icon .icon-label,.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {
   max-width:100%;
   width:fit-content;
   font:500 13px/1.27 var(--mono);
@@ -600,17 +600,17 @@ html:not([data-theme=coda]) .awake .cat-mail {display:block}
   left:max(4px,min(calc(43% - 318px),calc(68% - 740px)));
   top:max(4px,calc(44% - 187px));
 }
-.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:12px;white-space:nowrap;padding-inline:3px}
+.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:12px;white-space:nowrap;padding-inline:3px}
 @media (max-height:650px) {
   #workspace {--step:84px;--top:10px}
   .desktop-icon {gap:2px}
   .icon-art,.icon-art>.pixel-icon,.coda-launcher img {width:44px;height:44px}
-  .desktop-icon .icon-label,.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:12px}
+  .desktop-icon .icon-label,.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:12px}
 }
 @media (max-width:960px) and (min-width:640px) {
   #workspace {--edge:2px;--column:98px}
   .about-window:not(.maximized) {width:clamp(420px,calc(68% - var(--welcome-edge)),528px)}
-  .desktop-icon .icon-label,.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:11.5px}
+  .desktop-icon .icon-label,.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:11.5px}
 }
 @container (max-width:365px) {
   .welcome {padding:16px}
@@ -668,8 +668,8 @@ html:not([data-theme=coda]) .awake .cat-mail {display:block}
   #workspace {--edge:1.5%;--top:14px;--step:clamp(81px,12.5vh,105px)}
   .desktop-icons {grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);max-height:calc(4 * var(--step))}
   .desktop-icon {gap:3px}
-  .desktop-icon .icon-label,.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:11.5px}
-  .desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:clamp(10px,2.95vw,12px)}
+  .desktop-icon .icon-label,.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:11.5px}
+  .desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:clamp(10px,2.95vw,12px)}
   .icon-art,.icon-art>.pixel-icon,.coda-launcher img {width:45px;height:45px}
   #courier {right:14px;width:72px;height:51px}
   .about-window:not(.maximized) {
@@ -703,7 +703,7 @@ html:not([data-theme=coda]) .awake .cat-mail {display:block}
   .desktop-controls,.scene-switch {gap:0}
   .scene-switch {padding-right:2px;border:0}
   .desktop-icon .icon-label,.showing-welcome .desktop-icon .icon-label {font-size:10px}
-  .desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:9.5px;padding-inline:0}
+  .desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:9.5px;padding-inline:0}
   #courier {right:6px;width:63px}
   .start-button {min-width:58px;padding-inline:5px}
   .task-button {flex-basis:92px;min-width:92px;padding-inline:5px}
@@ -734,7 +734,7 @@ html:not([data-theme=coda]) .awake .cat-mail {display:block}
   #workspace {--top:4px}
   .icon-art,.icon-art>.pixel-icon,.coda-launcher img {width:clamp(24px,5.5vh,32px);height:clamp(24px,5.5vh,32px)}
   .desktop-icon {gap:0;padding:0}
-  .desktop-icon .icon-label,.desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:10px;padding-block:0}
+  .desktop-icon .icon-label,.desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:10px;padding-block:0}
   #courier {right:16px;width:56px;height:37px}
   .cat-nap {display:none}
 }
@@ -1057,7 +1057,7 @@ html[data-motion=off] :is(.buddy,.project-shortcut,.project-shortcut .pixel-icon
 }
 @media (max-width:479px) and (max-height:530px) {
   .desktop-icons {grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);max-height:216px;right:var(--edge)}
-  .desktop-icons .desktop-icon:is([data-open=asteroids],[data-open=moonworm]) .icon-label {font-size:clamp(9px,2.8vw,10px)}
+  .desktop-icons .desktop-icon:is([data-open=cartwars],[data-open=moonworm]) .icon-label {font-size:clamp(9px,2.8vw,10px)}
 }
 
 /* Keep the wallpaper blur behind the content and the window frames sharp. */
@@ -1120,7 +1120,7 @@ html[data-motion=off] :is(.buddy,.project-shortcut,.project-shortcut .pixel-icon
     .app-window .terminal-screen {--base:var(--screen);color:color-mix(in srgb,var(--screen-ink) 60%,white)}
     .app-window .sox-board {--base:#f9f4e5}
     .app-window .arcade-moonworm {--base:#0c1a3a}
-    .app-window .arcade-asteroids {--base:#081923}
+    .app-window .arcade-cartwars {--base:#1d1a2c}
     .app-window .guide-reader {--base:#0a202b}
     .app-window :is(.notepad-paper,.file-content,.letter-paper,.terminal-screen,.sox-board,.arcade,.guide-reader,.globe-address,.deck-library,.guestbook-notes) {
       background-color:color-mix(in srgb,var(--base) var(--opacity),transparent);

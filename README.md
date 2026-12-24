@@ -12,9 +12,11 @@ Open [localhost:4173](http://localhost:4173).
 
 Project content is in `dist/projects.js`. Serve `dist/` to deploy.
 
-The desktop includes Moonworm and Asteroids, available from their icons or the Start menu. Moonworm uses arrows or WASD. Asteroids uses left/right to rotate, up to thrust, and Space to fire. Both support P to pause, R to restart, F for fullscreen, and on-screen touch controls. Switching apps or leaving the browser pauses play. Best scores stay in this browser.
+The desktop includes Moonworm and Cartwars, available from their icons, the TV or the Start menu. Moonworm uses arrows or WASD. Cartwars uses left/right to rotate, up to push, and Space to throw. Both support P to pause, R to restart, F for fullscreen, and on-screen touch controls. Switching apps or leaving the browser pauses play. Best scores stay in this browser.
 
-Game simulations live in `dist/games-engine.js`; desktop controls and rendering are in `dist/arcade.js`. Run `node tests/games.test.cjs` for gameplay checks.
+In Cartwars you are trying to cross a parking lot for milk. Angry customers drift through with carts in three sizes, and the biggest are stuffed with groceries. Hit one with an apple, baguette or whatever else is in your cart and it splits into two smaller, angrier shoppers. Traffic cones protect you for a moment after each new cart. With motion off, the decorative wobble, footsteps and spinning food stay still. Cartwars began as Asteroids, so the old `#asteroids` link opens it and saved best scores carry over.
+
+Game simulations live in `dist/games-engine.js`, controls and Moonworm's rendering in `dist/arcade.js`, and the Cartwars artwork in `dist/cartwars.js`. Run `node tests/games.test.cjs` for gameplay checks.
 
 ## Desktop and postcards
 
