@@ -1,0 +1,113 @@
+/* Music.exe shares its transport controls with the small tape deck. */
+.music-window .window-content {
+  container-type:inline-size;
+  margin:5px 3px 2px;
+  font:500 12px/1.4 var(--mono);
+}
+.music-window button {font:inherit}
+.music-window .raised {padding:4px 10px;gap:0}
+.music-window .raised:active {padding:5px 9px 3px 11px}
+.deck-screen {
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  flex:1 0 152px;min-height:0;
+  color:#fff7d9;background:#0a0c1d;
+}
+.deck-screen canvas {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);image-rendering:pixelated;z-index:-2}
+.deck-screen::after {
+  content:'';position:absolute;inset:2px;pointer-events:none;z-index:-1;
+  background:linear-gradient(transparent calc(100% - 96px),#0c0a1ebd calc(100% - 41px),#0c0a1efa),
+    repeating-linear-gradient(#0000 0 2px,#080a2418 2px 3px);
+}
+.deck-display {display:flex;flex-direction:column;gap:1px;min-width:0;padding:0 16px;text-shadow:0 2px #130e21}
+.deck-state {font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#dad3eb}
+.deck-state::before {content:'';display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;background:#a991c4}
+.playing .deck-state::before {background:#90ffb5;box-shadow:0 0 9px #90ffb5a8}
+.deck-title {font:500 24px/1.12 var(--pixel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-window .deck-screen .raised {
+  position:absolute;top:10px;right:10px;width:32px;height:32px;
+  color:#f4ebff;background:#12183199;box-shadow:inset 0 0 0 1px #ffffff45;padding:6px;
+}
+.music-window .deck-screen .raised:hover {background:#353a5b}
+.deck-timeline {display:flex;align-items:center;gap:10px;padding:3px 15px 7px;font-size:11px;line-height:1}
+.deck-timeline span {white-space:nowrap}
+.music-window input[type=range] {
+  --track:#302f46;--active:#ffe89d;
+  flex:1;min-width:0;height:27px;margin:0;padding:0;appearance:none;cursor:pointer;
+  background:linear-gradient(to right,var(--active) var(--level),var(--track) var(--level)) center/100% 5px no-repeat;
+}
+.music-window input[type=range]::-webkit-slider-thumb {
+  appearance:none;width:11px;height:16px;border:2px solid #282537;background:var(--active);box-shadow:inset 2px 2px #fff7;
+}
+.music-window input[type=range]::-moz-range-thumb {width:8px;height:13px;border:2px solid #282537;background:var(--active);border-radius:0}
+.music-window input[type=range]:disabled {opacity:.4}
+.music-window .window-content svg {display:block;width:17px;height:17px;fill:currentColor;shape-rendering:crispEdges;flex-shrink:0}
+.deck-controls {display:flex;align-items:center;gap:3px;padding:9px 1px;flex-shrink:0}
+.music-window .deck-controls .raised {height:34px;min-width:36px;justify-content:center;padding:3px 7px;font-size:11px}
+.music-window .deck-controls .raised:active {padding:4px 6px 2px 8px}
+.music-window .deck-controls [data-player=play] {width:51px;background:var(--paper);color:var(--ink)}
+.music-window .deck-controls [data-player=play]:hover {filter:brightness(1.14)}
+.deck-volume {display:flex;align-items:center;flex:1;min-width:0;margin:0 11px}
+.music-window .deck-volume .raised {min-width:28px;padding-inline:5px;background:none;box-shadow:none}
+.music-window .deck-volume input[type=range] {--active:var(--accent);--track:var(--bevel-shadow)}
+.music-window .deck-controls [data-player=mini] {min-width:50px}
+.deck-list {
+  flex:0 0 112px;overflow-y:auto;scrollbar-width:thin;padding:4px;background:var(--paper);
+}
+.deck-row {display:flex;align-items:stretch}
+.deck-row button {height:34.5px;border:0;background:transparent;min-width:0}
+.deck-row button[data-track] {flex:1;text-align:left;display:grid;align-items:center;grid-template-columns:28px 1fr 74px 43px;gap:3px;padding:0 11px}
+.deck-row button:hover {background:var(--chrome)}
+.deck-row button[aria-current=true] {background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink)}
+.deck-row :is(span,strong) {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.deck-row strong {font-weight:600}
+.deck-row span {font-size:11px;opacity:.82}
+.deck-row span:last-child {text-align:right}
+.deck-row button:not([data-track]) {font-size:18px;width:29px}
+.deck-files {display:flex;align-items:center;gap:12px;justify-content:space-between;padding:8px 3px 0;flex-shrink:0}
+.deck-files span {font-size:10px;color:var(--muted);text-align:right}
+.music-window:is(.visuals-only,.mini-player) :is(.deck-files,.deck-list) {display:none}
+.music-window.mini-player:not(.maximized) {
+  --mini-width:min(350px,100% - 12px);
+  min-width:0;min-height:0;width:var(--mini-width)!important;height:167px!important;resize:none;
+  top:clamp(0px,var(--mini-top,100% - 190px),100% - 167px)!important;
+  left:clamp(0px,var(--mini-left,100% - 508px),100% - var(--mini-width))!important;
+}
+.mini-player .window-titlebar {cursor:grab}
+.mini-player .deck-screen {flex-basis:64px}
+.mini-player .deck-screen .deck-display {padding-inline:10px 82px}
+.mini-player .deck-title {font-size:17px}
+.mini-player .deck-timeline {padding:0 11px 2px}
+.mini-player .deck-controls {padding:5px 0 0}
+.mini-player .deck-screen [data-player=expand] {display:none}
+.mini-player .deck-screen canvas {inset:auto 11px 33px auto;width:64px;height:26px;z-index:0}
+.mini-player .deck-state {font-size:9px}
+@container (max-width:390px) {
+  .deck-volume {margin:0 3px}
+  .music-window .deck-controls .raised {min-width:30px;padding:2px 4px}
+  .music-window .deck-controls [data-player=play] {width:36px}
+  .music-window .deck-controls [data-player=mini] {min-width:39px}
+  .deck-row button[data-track] {grid-template-columns:22px 1fr 45px 34px;padding:0 6px}
+  .deck-row strong {font-size:11px}
+  .deck-files span {font-size:9px}
+  .deck-display {padding-inline:11px}
+  .deck-title {font-size:20px}
+}
+@container (max-width:322px) {
+  .deck-volume {margin:0 2px 0 0}
+  .music-window .deck-controls .raised {min-width:28px;padding:2px}
+  .music-window .deck-controls [data-player=play] {width:32px}
+  .music-window .deck-controls [data-player=mini] {min-width:34px}
+}
+@media (max-width:639px) {
+  .music-window:not(.maximized) {height:min(548px,100% - 14px)!important;top:50%!important;left:50%!important;translate:-50% -50%;width:min(96%,485px)!important}
+  .music-window.mini-player:not(.maximized) {
+    top:clamp(0px,var(--mini-top,100% - 223px),100% - 167px)!important;
+    left:clamp(0px,var(--mini-left,(100% - var(--mini-width)) / 2),100% - var(--mini-width))!important;
+    translate:none;
+  }
+}
+@media (max-height:510px) {
+  .music-window:not(.mini-player) .deck-screen {flex-basis:114px}
+  .deck-controls {padding-block:4px}
+}

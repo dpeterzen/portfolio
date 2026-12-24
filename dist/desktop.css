@@ -714,3 +714,18 @@ html[data-motion=off] :is(.buddy,.project-shortcut,.project-shortcut .pixel-icon
  .orbit .legend {left:10px;top:8px}
  .orbit .raised {right:7px;bottom:7px}
 }
+
+/* Music is always reachable beside the camera, even on a crowded phone. */
+#tape {display:grid;place-items:center;width:29px;height:28px;background:none;border:0;padding:0}
+#tape:hover,#tape.playing {background:var(--paper)}
+#tape svg {width:24px;height:24px}
+.desktop-icon[data-open=music] {left:calc(var(--edge) + var(--column));--row:1}
+@media (max-width:960px),(max-height:760px) {
+  .desktop-icon[data-open=music] {--row:2}
+  [data-theme=coda] .desktop-icon[data-open=music] {--row:3}
+}
+@media (max-width:639px) {
+  .desktop-icon[data-open=music] {display:none}
+  #tape {width:24px}
+  #tape svg {width:21px;height:21px}
+}

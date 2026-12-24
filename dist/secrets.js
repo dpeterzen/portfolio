@@ -41,46 +41,57 @@
   function letterContent() {
     return `<div class="notepad-toolbar"><span>Unsent correspondence</span><span id="letter-number"></span></div><article class="letter-paper inset"><p class="letter-subject" id="letter-subject"></p><div id="letter-body"></div><p class="letter-signature" id="letter-signature"></p><p class="letter-clue">This file feels different somewhere else.</p></article><div class="window-status"><span id="letter-discovery">one file / two places</span><span>unsent.txt</span></div>`;
   }
-  // The desktop is silent until the visitor turns on the speaker.
+  // Load Cuelume only after the visitor opts in. One cue per action, even
+  // when a click also opens a window or changes the view.
   function setupChimes() {
-    const button = document.querySelector('#chimes');
-    let audio;
-    if (!window.AudioContext) button.hidden = true;
-    function play(...notes) {
-      if (!audio || button.getAttribute('aria-pressed') !== 'true' || document.hidden) return;
-      notes.forEach((frequency, index) => {
-        const start = audio.currentTime + .095 * index;
-        const tone = audio.createOscillator(), gain = audio.createGain();
-        tone.frequency.value = frequency;
-        gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(.055, start + .009);
-        gain.gain.exponentialRampToValueAtTime(.0001, start + .6);
-        tone.connect(gain).connect(audio.destination);
-        tone.start(start);
-        tone.stop(start + .62);
+    const speaker = document.querySelector('#chimes');
+    let cues, enabled = false, lastSound = -Infinity;
+    if (!window.AudioContext) speaker.hidden = true;
+    function sound(name, direction) {
+      const now = performance.now();
+      if (!enabled || !cues || document.hidden || now-lastSound < 55) return;
+      lastSound = now;
+      cues.play(name, {
+        theme:'press', emphasis:'subtle', direction,
+        volume:document.querySelector('#tape.playing') ? .16 : .3
       });
     }
-    button.addEventListener('click', async () => {
-      const enabled = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(enabled));
-      button.title = enabled ? 'Turn off desktop sounds' : 'Turn on desktop sounds';
-      if (!enabled) return;
+    speaker.addEventListener('click', async () => {
+      enabled = !enabled;
+      speaker.setAttribute('aria-pressed',String(enabled));
+      speaker.title = enabled ? 'Turn off desktop sounds' : 'Turn on desktop sounds';
+      if (!enabled) { cues?.setEnabled(false); return; }
       try {
-        audio ??= new AudioContext();
-        await audio.resume();
-        play(523, 659, 784);
+        cues ??= await import('./vendor/cuelume.js?v=0.2.10');
+        cues.setEnabled(enabled);
+        sound('ready');
       } catch {
-        button.setAttribute('aria-pressed','false');
-        button.title = 'Desktop sounds unavailable';
-        document.querySelector('#desktop-status').textContent = button.title;
+        enabled = false;
+        speaker.setAttribute('aria-pressed','false');
+        speaker.title = 'Turn on desktop sounds';
+        document.querySelector('#desktop-status').textContent = 'Desktop sounds unavailable';
       }
     });
-    document.addEventListener('portfolio:window-open', ({detail}) => {
-      if (detail.id === 'notes') play(523, 784, 659);
-      else play(523, 659);
+    document.addEventListener('portfolio:window-open', ({detail}) => sound(detail.id === 'notes' ? 'ready' : 'open'));
+    document.addEventListener('portfolio:enter-room', () => sound('navigate'));
+    document.addEventListener('change', ({target}) => {
+      if (target.matches('input[type=checkbox],input[type=radio]')) sound('toggle',target.checked?'forward':'back');
+      else if (target.matches('select')) sound('select');
     });
-    document.addEventListener('portfolio:enter-room', () => play(392, 523));
-    return play;
+    document.addEventListener('click', ({target}) => {
+      if (!enabled) return;
+      const el = target.closest('button, a, summary');
+      if (!el || el === speaker || el.disabled || el.closest('.arcade-touch')) return;
+      if (el.matches('[data-control=close],[data-window-close]')) sound('close');
+      else if (el.matches('[data-control=minimize],[data-window-minimize]')) sound('navigate','back');
+      else if (el.matches('[data-scene-step],[data-note-step]')) sound('navigate',Number(el.dataset.sceneStep || el.dataset.noteStep)<0?'back':'forward');
+      else if (el.matches('[data-theme-choice],.task-button,[data-track]')) sound('select');
+      else if (el.matches('#start-button')) sound(el.getAttribute('aria-expanded')==='true'?'open':'close');
+      else if (el.matches('summary,[aria-pressed],[data-control=maximize],#show-desktop')) sound('toggle');
+      else if (el.matches('a')) sound('navigate');
+      else sound('tap');
+    });
+    return sound;
   }
 
   function init({open,close,projectList}) {
@@ -121,7 +132,7 @@
     cat.addEventListener('click', () => {
       if (!cat.classList.contains('awake')) {
         setAwake(true);
-        play(659, 988);
+        play('success');
         document.querySelector('#desktop-status').textContent = speech.textContent + ' ' + cat.title;
         return;
       }
@@ -214,7 +225,7 @@
     function toggleLamp() {
       if (root.dataset.wallpaperScene !== 'room') return false;
       lamp[currentTheme()] = !lamp[currentTheme()];
-      play(lamp[currentTheme()] ? 784 : 392);
+      play('toggle',lamp[currentTheme()] ? 'forward' : 'back');
       try { localStorage.setItem('portfolio-lamps-v1',JSON.stringify(lamp)); } catch { /* Keep this session. */ }
       syncLamp();
       if (root.dataset.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -1,6 +1,6 @@
 # Portfolio
 
-Daniel Peterson’s personal portfolio, built with HTML, CSS, and JavaScript. A desktop-style interface for browsing projects. No build step or dependencies.
+Daniel Peterson’s personal portfolio, built with HTML, CSS, and JavaScript. A desktop-style interface for browsing projects. No build step or package install required.
 
 ## Run locally
 
@@ -18,11 +18,27 @@ Game simulations live in `dist/games-engine.js`; desktop controls and rendering 
 
 ## Desktop and postcards
 
-The welcome window opens on phones and desktops. Select a project to open it, or use **Explore desktop** to minimize the windows. The computer illustration opens the terminal. The speaker enables optional chimes for this visit.
+The welcome window opens on phones and desktops. Select a project to open it, or use **Explore desktop** to minimize the windows. The computer illustration opens the terminal. The speaker enables optional interface sounds for this visit.
 
 The taskbar camera prints the current scene with a local postmark. Edit the message, then choose **Save PNG**. Switching scenes leaves the print intact until **Retake**. The camera only reads the portfolio artwork. The message and image stay in the browser.
 
 Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a time. The courier cat has a different outfit and greeting in each scene. Tap once to wake the cat and again to read the delivery. Turning motion off in Display or enabling reduced motion on the device keeps these details still.
+
+## Music
+
+Select the cassette in the taskbar or open [Music.exe](https://danimal-dev.com/#music). The current world selects the opening track. Press Play or choose a track to start listening. The music continues through scene changes and while minimized. Close the player to stop. **Mini** switches to a draggable tape deck. **Add files** queues songs from your device for the current tab. The files stay in the browser and disappear on reload.
+
+The player loads on demand and uses one audio element. The pixel visualizer reads the waveform and frequency bands through Web Audio. It stops rendering when hidden, paused or set to reduced motion.
+
+| World | Music |
+| --- | --- |
+| Dune | *Rooftops at Dusk*, original instrumental generated with OpenAI Sound |
+| Keep | *The Sleeping Tower*, original instrumental generated with OpenAI Sound |
+| Coda | Claude Debussy’s *Clair de lune*, [piano rendition by 88 Commons](https://88commons.com/piece/clair-de-lune/) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The MP3s in `dist/assets/music` have matched playback levels. The two original tracks have short fades. The Coda track omits the film’s opening and closing silence.
+
+The speaker loads the Press theme from [Cuelume](https://github.com/danielwh2/cuelume) 0.2.10 independently of the music player. The local ES module in `dist/vendor` bundles the playback functions and includes the [MIT license](dist/vendor/cuelume-LICENSE.txt).
 
 ## Go Sox
 

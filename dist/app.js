@@ -12,6 +12,7 @@ const entries = [
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
   {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
   {id:'globe',title:'Globe',icon:'globe',windowTitle:'Globe.exe',content:window.PortfolioGlobe.content,route:true},
+  {id:'music',title:'Music',icon:'music',windowTitle:'Music.exe',route:true,content:()=>'<p role="status">Loading player…</p>'},
   {id:'display',title:'Display',icon:'display',windowTitle:'Display Properties'},
   {id:'camera',title:'Camera',icon:'camera',desktop:false,windowTitle:'postcard.png — Camera'},
   {id:'letter',title:'unsent.txt',launcher:false,icon:'paper',windowTitle:'unsent.txt — Notepad'},
@@ -29,6 +30,16 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 let drag = null;
 let desktopReady = false;
 const windowEffects = new Map();
+let music, musicLoading;
+function loadMusic(app) {
+  musicLoading ??= import('./music.js?v=1').then(async ({createPlayer}) => {
+    music = await createPlayer(app);
+    music.sync(model.get('music'));
+  }).catch(() => {
+    app.querySelector('.window-content').textContent='Music couldn’t load. Reopen the player to retry.';
+    musicLoading = null;
+  });
+}
 const canAnimateWindows = () => desktopReady && !reduced.matches && document.documentElement.dataset.motion !== 'off' && !document.hidden;
 function stopWindowEffect(id) {
   const effect = windowEffects.get(id);
@@ -156,14 +167,16 @@ function makeWindow(entry,index) {
   const titlebar=app.querySelector('.window-titlebar');
   titlebar.addEventListener('dblclick',event=>{if(!event.target.closest('button'))controlWindow(entry.id,'maximize');});
   titlebar.addEventListener('pointerdown',event=>{
-    if(event.button!==0||event.target.closest('button')||model.get(entry.id).maximized||window.innerWidth<640)return;
+    if(event.button!==0||event.target.closest('button')||model.get(entry.id).maximized||
+      (window.innerWidth<640 && !app.classList.contains('mini-player')))return;
     drag={id:entry.id,pointer:event.pointerId,x:event.clientX,y:event.clientY,zoom:window.PortfolioZoom(),left:app.offsetLeft,top:app.offsetTop,width:app.offsetWidth,height:app.offsetHeight};
     titlebar.setPointerCapture(event.pointerId);app.classList.add('dragging');event.preventDefault();
   });
   titlebar.addEventListener('pointermove',event=>{
     if(!drag||drag.id!==entry.id||event.pointerId!==drag.pointer)return;
-    app.style.left=`${Math.max(0,Math.min(workspace.clientWidth-drag.width,drag.left+(event.clientX-drag.x)/drag.zoom))}px`;
-    app.style.top=`${Math.max(0,Math.min(workspace.clientHeight-drag.height,drag.top+(event.clientY-drag.y)/drag.zoom))}px`;
+    const prefix=app.classList.contains('mini-player')?'--mini-':'';
+    app.style.setProperty(prefix+'left',`${Math.max(0,Math.min(workspace.clientWidth-drag.width,drag.left+(event.clientX-drag.x)/drag.zoom))}px`);
+    app.style.setProperty(prefix+'top',`${Math.max(0,Math.min(workspace.clientHeight-drag.height,drag.top+(event.clientY-drag.y)/drag.zoom))}px`);
   });
   function endDrag(){if(drag?.id===entry.id){drag=null;app.classList.remove('dragging');}}
   titlebar.addEventListener('pointerup',endDrag);titlebar.addEventListener('pointercancel',endDrag);titlebar.addEventListener('lostpointercapture',endDrag);
@@ -183,7 +196,7 @@ function renderWindows() {
       if (canAnimateWindows() && !show && app.animate) {
         rect = app.getBoundingClientRect();
         ghost = app.cloneNode(true); ghost.removeAttribute('id');
-        if (entry.id==='camera' || entry.id==='globe') ghost.querySelector('canvas').getContext('2d').drawImage(app.querySelector('canvas'),0,0);
+        if (['camera','globe','music'].includes(entry.id) && app.querySelector('canvas')) ghost.querySelector('canvas').getContext('2d').drawImage(app.querySelector('canvas'),0,0);
         ghost.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
         ghost.classList.add('window-ghost'); ghost.inert = true;
         ghost.setAttribute('aria-hidden','true'); ghost.removeAttribute('role');
@@ -192,6 +205,10 @@ function renderWindows() {
     }
     app.hidden=!show;app.classList.toggle('active',model.active===entry.id);app.classList.toggle('maximized',state.maximized);app.style.zIndex=String(state.z+10);
     task.hidden=!state.open;task.classList.toggle('active',model.active===entry.id);task.setAttribute('aria-pressed',String(model.active===entry.id));
+    if (entry.id==='music') {
+      if (show && !music) loadMusic(app);
+      if (music) music.sync(state);
+    }
     if (changed && canAnimateWindows()) animateWindowVisibility(entry.id,app,task,show,fromTask,ghost,show ? app.getBoundingClientRect() : rect);
     const max=app.querySelector('[data-control="maximize"]');max.setAttribute('aria-label',`${state.maximized?'Restore':'Maximize'} ${entry.title}`);max.title=state.maximized?'Restore':'Maximize';
   }
@@ -252,7 +269,7 @@ document.querySelector('#explore-desktop').addEventListener('click',()=>{
 workspace.addEventListener('pointerdown',event=>{if(event.target===workspace){selectIcon(null);closeStart();}});
 function fitWindows() {
   for(const [id,app] of elements){
-    if(model.get(id).maximized||app.hidden||!app.style.left||window.innerWidth<640)continue;
+    if(model.get(id).maximized||app.hidden||app.classList.contains('mini-player')||!app.style.left||window.innerWidth<640)continue;
     app.style.left=`${Math.max(0,Math.min(parseFloat(app.style.left),workspace.clientWidth-app.offsetWidth))}px`;
     app.style.top=`${Math.max(0,Math.min(parseFloat(app.style.top),workspace.clientHeight-app.offsetHeight))}px`;
   }
