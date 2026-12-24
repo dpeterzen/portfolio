@@ -30,7 +30,7 @@ button:disabled{opacity:.5;cursor:default}
 .dune-city{background-image:url('assets/dune-city-cross.png?v=2')}
 .keep-city{background-image:url('assets/keep-city-cross.png')}
 .dune-room{background-image:url('assets/dune-office-cross.png')}
-.keep-room{background-image:url('assets/keep-office-cross.png?v=2')}
+.keep-room{background-image:url('assets/keep-office-cross.png?v=3')}
 .wallpaper-room{opacity:0;transition:opacity 2.4s cubic-bezier(.4,0,.2,1)}
 [data-wallpaper-transition=manual] .wallpaper-room{transition-duration:.76s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 [data-wallpaper-scene=room] .wallpaper-room{opacity:1}

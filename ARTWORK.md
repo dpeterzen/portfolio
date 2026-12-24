@@ -1,6 +1,6 @@
 # Wallpaper artwork
 
-Created and edited with the built-in image generation tool. Dune's indoor scene has a sleeping cat; Keep's indoor scene has a sleeping dragon. The stylized laptop user has uneven, tousled dark hair. The cat is hidden in the distant Dune city view. The latest character refinement prompts at the end supersede the earlier pet prompts.
+Created and edited with the built-in image generation tool. Dune's indoor scene has a sleeping cat; Keep's indoor scene has a sleeping golden retriever pup. The stylized laptop user has uneven, tousled dark hair. The cat is hidden in the distant Dune city view. The latest character refinement prompts at the end supersede the earlier pet prompts.
 
 The three relocated crosses follow the user's marked screenshots: the left turret in Keep's indoor view, the smaller left antenna in Dune's indoor view, and the pole beside the satellite dish in Dune's city view. The Keep city cross retains its original position. Crosses use delicate shaded wood and upper crossbars that blend with the architecture.
 
@@ -155,3 +155,11 @@ Use case: precise-object-edit. Edit target: the supplied full 1672x941 Coda stud
 ## Desktop illustrations and link previews
 
 The new desktop uses original SVG illustrations. The welcome computer and its plant live in `dist/assets/buddy.svg`. The project thumbnails in `wall.svg` and `lakeside.svg` are conceptual illustrations for this portfolio. The latter is an original pixel landscape, separate from Ruthie’s gallery. The desktop icons and the cat are inline in `dist/index.html`. The postcard camera draws a local copy of one of the six existing wallpapers with a custom pixel stamp and an editable caption. The social card uses the same Dune skyline, computer, and cat. Rendering instructions are in the README.
+
+## Keep room — sleeping puppy
+
+Saved asset: `dist/assets/keep-office-cross.png` (1672 × 941). This supersedes the earlier dragon. The built-in image generator redrew a detail from the original Keep room. Only the dog and the floor shadow were blended back into the full wallpaper. The cross above the left turret, the moon, and every pixel outside x1342–1452 and y651–711 are unchanged.
+
+Final prompt
+
+Use case: precise-object-edit. Image 1 is the edit target, a 3:2 enlarged crop of a tiny detail from a midnight blue pixel-art castle room. Return exactly this 3:2 framing, no zoom, no reframing. Redraw ONLY the strange sleeping creature on the floor between the chair and the chest as one unmistakable, very sweet, anatomically natural sleeping dog. Make it a small floppy-eared golden retriever pup, side view facing LEFT, sleeping peacefully in a low relaxed curl. His cheek rests on two forepaws, with one soft hanging ear, closed eye, short velvety muzzle and tiny black nose, soft haunches and a gently curved fluffy tail curling around the rear feet. Endearing, simple, clear silhouette that still reads at 85 pixels wide. He fits comfortably between the chair and chest with a little breathing room on both sides. Same location and slightly smaller than the existing animal, paws and chin touching the lit stone floor, head at left, rump at right, contact shadow. Muted warm biscuit fur in deep blue night shadow, delicate warm amber edge highlights from the desk lamp along his face and back. Keep him subdued and naturally integrated into the cool palette. Match the original chunky low-resolution pixel clusters and limited color shading of the surrounding illustration. No extra feet, no horns, no wings, no collar, no blanket, no props, no text. Preserve all other pixels as closely as possible, including the exact position, scale and appearance of the chair, laptop, lamp, person, desk legs, chest and rug.

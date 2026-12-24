@@ -536,3 +536,15 @@ html[data-motion=off] :is(.buddy,.project-shortcut,.project-shortcut .pixel-icon
   [data-theme=coda] .desktop-icon[data-open=display] {--row:1.25;right:calc(var(--edge) + var(--column))}
 }
 .start-menu {max-height:calc(100dvh - 57px);overflow:auto}
+
+/* Clear the Keep's moon and left turret when the desktop is exposed. */
+@media (max-width:639px) {
+  [data-theme=keep] #workspace:not(.showing-welcome) .desktop-icon:is([data-open=snake],[data-open=asteroids],[data-open=display]) {
+    left:28%;
+  }
+  [data-theme=keep] #workspace:not(.showing-welcome) .desktop-icon[data-open=display] {--row:2}
+  [data-theme=keep] #workspace:not(.showing-welcome) .coda-launcher {--row:0}
+}
+@media (min-width:640px) and (max-aspect-ratio:6/5) {
+  .keep-room,[data-theme=keep][data-wallpaper-scene=room] #scene-interactions {--scene-position:89%}
+}
