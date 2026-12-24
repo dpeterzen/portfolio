@@ -1,21 +1,17 @@
-// Each record creates a desktop folder and a full project view.
+// Each record feeds the welcome window, desktop shortcut and project folder.
 window.PORTFOLIO_PROJECTS = [
   {
-    id: 'tilerecall', name: 'TileRecall', kind: 'A place for what you find',
-    category: 'Web application', status: 'In development', pending: true,
-    url: 'https://tilerecall.com', icon: 'assets/tilerecall-mark.svg', visual: 'tiles', number: '01',
-    summary: 'Keep the internet worth keeping.',
-    description: 'Save notes, images, links, and documents on a visual canvas.',
-    details: [['Canvas', 'A place to collect and arrange.'], ['Recall', 'Search across what you saved.'], ['AI', 'Chat with the context on your wall.']],
-    caption: 'A conceptual sketch of a TileRecall wall.'
+    id: 'tilerecall', name: 'TileRecall', category: 'Web app', pending: true,
+    url: 'https://tilerecall.com', visual: 'tiles', art: 'assets/wall.svg',
+    summary: 'A canvas for notes, links, and images.',
+    description: 'Save a link next to a sketch, a document, or a half-written thought. Arrange them on a wall, search your collection, or ask AI a question about what you’ve saved.',
+    caption: 'A pixel sketch of the canvas concept.'
   },
   {
-    id: 'ruthie-paintings', name: 'Ruthie Paintings', kind: 'Art, with room to breathe',
-    category: 'Artist website', status: 'Website', pending: false,
-    url: 'https://ruthiepaintings.com', visual: 'paintings', number: '02',
-    summary: 'A space for the paintings.',
-    description: 'A website showcasing Ruthie’s artwork.',
-    details: [['Project', 'An independent artist’s website.'], ['Explore', 'Visit the site to see the artwork.']],
-    caption: 'An abstract gallery study, not a reproduction of Ruthie’s artwork.'
+    id: 'ruthie-paintings', name: 'Ruthie Paintings', category: 'Artist website', pending: false,
+    url: 'https://ruthiepaintings.com', visual: 'paintings', art: 'assets/lakeside.svg',
+    summary: 'An online gallery for Ruthie’s paintings.',
+    description: 'I built a home on the web for Ruthie’s paintings. The gallery gives each piece room to breathe and keeps the focus on the artwork.',
+    caption: 'An original pixel landscape for this desktop. See Ruthie’s paintings on her site.'
   }
 ];

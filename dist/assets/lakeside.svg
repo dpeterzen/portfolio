@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 64" shape-rendering="crispEdges">
+  <title>Evening over a mountain lake</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#915998"/><stop offset=".32" stop-color="#eb8090"/>
+      <stop offset=".65" stop-color="#ffb371"/><stop offset="1" stop-color="#ffe994"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#ffbd83"/><stop offset=".4" stop-color="#eb8a7e"/><stop offset="1" stop-color="#834687"/>
+    </linearGradient>
+    <path id="pine" d="M0 0h1v3h1v2h1v1H1v1h2v2h1v1H2v1h1v1h2v2H3v1h1v1h2v2H1v3H0v-3h-5v-2h2v-1h1v-1h-2v-2h2v-1h1v-1h-2V9h1V7h2V6h-2V5h1V3h1Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h112v41H0z"/>
+  <path fill="#ffb997" d="M0 7h6V5h7V4h6v1h4v2h4v1h7v2H0zm25 5h14v1H25zm59-4h7V6h4V4h5V3h6v2h6v5H81V9h3zM53 4h13v1H53z"/>
+  <path fill="#ffd195" d="M0 16h13v-1h7v-1h6v1h4v1h9v2H0zm34 4h11v1H34zm38-6h8v-2h5v-2h7v2h5v2h15v2H71zm-4 5h16v1H68zm-18-9h6v1h-6z"/>
+  <path fill="#ffefb2" d="M59 16h7v1h2v2h2v2h1v7h-1v2h-2v2h-2v1h-7v-1h-2v-2h-2v-2h-1v-7h1v-2h2v-2h2z"/>
+  <path fill="#fff9cf" d="M59 18h7v1h2v2h1v6H56v-6h1v-2h2zM50 24h12v1H50zm16 1h10v1H66zM30 4h1v1h-1zm14 3h1v1h-1zm34-4h1v1h-1z"/>
+  <path fill="#db7776" d="M0 28h30v-2h6v-2h4v-2h3v-2h4v2h3v1h3v3h3v1h4v2h7v-1h5v-2h3v-2h2v-2h3v-2h3v-2h4v3h5v4h20v16H0z"/>
+  <path fill="#ffab7e" d="M41 23h2v-2h3v3h-2v2h-5v1h-3v-1h2v-1h3zm31 5h3v-3h3v-2h2v-2h4v-2h2v3h-1v1h-4v3h-3v1h-2v2h-4z"/>
+  <path fill="#995178" d="M0 20h6v2h7v-2h3v-2h2v-2h5v2h3v3h3v2h3v2h4v1h4v2h5v2h5v1h5v2h5v2h8v-2h6v-1h4v-2h5v-3h3v-2h4v-2h2v-3h2v-2h3v-3h3v-2h3v3h3v3h4v1h5v20H0z"/>
+  <path fill="#bf6380" d="M25 20h1v2h3v1h2v3h4v2h-4v-2h-3v-2h-2zm60 9h4v-3h3v-4h2v-3h3v-3h2v4h-1v2h-2v2h-2v3h-2v1h-3v2h-4z"/>
+  <path fill="#66396a" d="M0 25h8v2h7v-2h5v2h6v1h4v2h4v2h3v1h7v2h6v2h5v2h14v-2h6v-1h6v-2h7v-2h6v-1h6v-3h5v-3h7v18H0z"/>
+  <path fill="url(#water)" d="M0 39h112v25H0z"/>
+  <path fill="#ffe09a" d="M48 39h28v1H48zm7 2h15v1H55zm6 2h13v1H61zm-11 2h17v1H50zm7 2h14v1H57zm6 2h5v1h-5zm-8 2h9v1h-9zm15-5h7v1h-7zm-9 7h12v1H61zm-4 3h10v1H57z"/>
+  <path fill="#954576" d="M18 41h21v1H18zm12 3h19v1H30zm9 4h14v1H39zm-8 2h13v1H31zm42-8h17v1H73zm4 6h19v2H77zm-5 3h10v1H72zm-24 3h8v1h-8z"/>
+  <g fill="#46295b">
+    <path d="M0 29h12v3h6v3h6v2h5v2h9v1h7v1H25v2h-9v2H0zm112 2h-9v3h-5v2h-6v2h-5v2h-8v1h20v3h13z"/>
+    <use href="#pine" transform="translate(15 19) scale(.7 1.1)"/><use href="#pine" transform="translate(21 25) scale(.63 .8)"/>
+    <use href="#pine" transform="translate(100 18) scale(.7 1.2)"/><use href="#pine" transform="translate(93 26) scale(.5 .7)"/>
+  </g>
+  <g fill="#292043">
+    <use href="#pine" transform="translate(5 5) scale(1.6 2.4)"/><use href="#pine" transform="translate(13 27) scale(.9 1.2)"/>
+    <use href="#pine" transform="translate(108 10) scale(1.4 2.4)"/><use href="#pine" transform="translate(100 30) scale(.9 1.3)"/>
+    <path d="M0 40h12v4h6v2h7v3h6v2h6v3h5v3h6v2h7v2h9v-1h8v-3h7v-2h6v-3h6v-4h6v-3h7v-2h8v21H0z"/>
+  </g>
+  <path fill="#784063" d="M0 48h13v-2h4v4h7v2h5v2h6v2h4v3h6v1h-9v-2H24v-3H14v-2H0zm112 0h-10v3h-9v3h-4v3h-7v3h10v-2h6v-2h14z"/>
+  <path fill="#f16a56" d="M4 45h3v3H4zm7 6h4v2h-4zm8-4h3v3h-3zm5 8h3v2h-3zm-18 1h3v3H6zm25-4h2v2h-2zm60-1h3v3h-3zm6 4h4v3h-4zm7-8h3v3h-3zm4 6h4v3h-4zm-30 4h3v2h-3z"/>
+  <path fill="#ffb45c" d="M5 45h2v1H5zm9 2h2v2h-2zm4 6h2v2h-2zm10-2h2v1h-2zm4 6h2v2h-2zm9 1h2v1h-2zm46-4h2v2h-2zm8-6h2v2h-2zm8 4h2v1h-2zm3 6h2v2h-2zm-16 1h2v2h-2z"/>
+</svg>

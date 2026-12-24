@@ -11,6 +11,7 @@ const entries = [
   {id:'asteroids',title:'Asteroids.exe',icon:'asteroids',game:true,windowTitle:'Asteroids.exe — Sector patrol'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
   {id:'display',title:'Display',icon:'display',windowTitle:'Display Properties'},
+  {id:'camera',title:'Camera',icon:'camera',desktop:false,windowTitle:'postcard.png — Camera'},
   {id:'letter',title:'unsent.txt',launcher:false,icon:'paper',windowTitle:'unsent.txt — Notepad'},
   {id:'notes',title:'The Beginner’s Guide.exe',launcher:false,icon:'paper',windowTitle:'The Beginner’s Guide.exe — Notes'},
   {id:'terminal',title:'terminal.exe',startTitle:'Run…',desktop:false,icon:'computer',windowTitle:'terminal.exe — Night shift'}
@@ -19,7 +20,7 @@ const model = new window.DesktopState(entries.map(entry=>entry.id));
 const elements = new Map(); const launchers = new Map(); const tasks = new Map();
 const svg = (icon, extra='') => `<svg class="pixel-icon ${extra}" aria-hidden="true"><use href="#i-${icon}"/></svg>`;
 const tileRecallMark = `<svg class="phosphor-core" viewBox="0 0 24 24" aria-hidden="true"><path class="brand-mark-piece" style="--piece-delay:0ms" d="M6.4,2.1Q7.0,2.0 7.7,2.0L16.3,2.0Q17.0,2.0 17.6,2.1L17.6,2.1Q18.3,2.2 18.9,2.4L18.9,2.4Q19.5,2.7 20.0,3.1L20.0,3.1Q20.5,3.5 20.9,4.0L20.9,4.0Q21.3,4.5 21.6,5.1L21.6,5.1Q21.8,5.7 21.9,6.4L21.9,6.4Q22.0,7.0 22.0,7.7L22.0,16.3Q22.0,17.0 21.9,17.6L21.9,17.6Q21.8,18.3 21.6,18.9L21.6,18.9Q21.3,19.5 20.9,20.0L20.9,20.0Q20.5,20.5 20.0,20.9L19.8,21.1Q19.5,21.3 19.1,21.5L19.1,21.5Q18.7,21.6 18.5,21.4L2.6,5.5Q2.4,5.3 2.5,4.9L2.5,4.9Q2.7,4.5 2.9,4.2L3.1,4.0Q3.5,3.5 4.0,3.1L4.0,3.1Q4.5,2.7 5.1,2.4L5.1,2.4Q5.7,2.2 6.4,2.1Z"/><path class="brand-mark-piece" style="--piece-delay:90ms" d="M11.7,21.3Q12.4,22.0 11.3,22.0L10.2,22.0Q9.1,22.0 8.4,21.3L2.7,15.6Q2.0,14.9 2.0,13.8L2.0,12.7Q2.0,11.6 2.7,12.3Z"/><path class="brand-mark-piece" style="--piece-delay:180ms" d="M17.2,21.8Q17.4,22.0 17.2,22.0L17.2,22.0Q17.0,22.0 16.8,22.0L15.2,22.0Q14.1,22.0 13.4,21.3L2.7,10.6Q2.0,9.9 2.0,8.8L2.0,7.2Q2.0,7.0 2.0,6.8L2.0,6.8Q2.0,6.6 2.2,6.8Z"/><path class="brand-mark-piece" style="--piece-delay:270ms" d="M7.3,21.9Q7.4,22.0 7.2,22.0L7.2,22.0Q7.0,22.0 6.8,22.0L6.4,21.9Q5.7,21.8 5.1,21.6L5.1,21.6Q4.5,21.3 4.0,20.9L4.0,20.9Q3.5,20.5 3.1,20.0L3.1,20.0Q2.7,19.5 2.4,18.9L2.4,18.9Q2.2,18.3 2.1,17.6L2.0,17.2Q2.0,17.0 2.0,16.8L2.0,16.8Q2.0,16.6 2.1,16.7Z"/></svg>`;
-const projectIcon = project => project.id === 'tilerecall' ? `<span class="pixel-icon project-brand-icon phosphor-mark" aria-hidden="true"><span class="phosphor-bloom"></span><span class="phosphor-fringe phosphor-warm"></span><span class="phosphor-fringe phosphor-cool"></span>${tileRecallMark}</span>` : project.icon ? `<img class="pixel-icon project-brand-icon" src="${project.icon}" alt="">` : svg('folder');
+const projectIcon = project => project.id === 'tilerecall' ? `<span class="pixel-icon project-brand-icon phosphor-mark" aria-hidden="true"><span class="phosphor-bloom"></span><span class="phosphor-fringe phosphor-warm"></span><span class="phosphor-fringe phosphor-cool"></span>${tileRecallMark}</span>` : svg(project.visual === 'paintings' ? 'paint' : 'folder');
 const entryIcon = entry => entry.project ? projectIcon(entry.project) : svg(entry.icon);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 let drag = null;
@@ -52,14 +53,11 @@ function launchIcon(entry) {
   // Windows reached only from the scene or the terminal: no desktop icon, no Start entry.
   if (entry.launcher === false) return;
   if (entry.desktop !== false) {
-  const button = document.createElement('button'); button.type='button'; button.className=`desktop-icon ${entry.project?.visual || ''}`;
-  button.dataset.open=entry.id; button.setAttribute('aria-label',`Open ${entry.title}${entry.project?' project folder':''}`);
-  button.innerHTML=`<span class="icon-art">${entryIcon(entry)}${entry.project&&!entry.project.icon?`<span class="folder-badge" aria-hidden="true">${entry.project.visual==='tiles'?'▦':'✎'}</span>`:''}</span><span class="icon-label">${entry.title}</span>`;
-  let touch = false;
-  button.addEventListener('pointerdown',event=>{touch=event.pointerType==='touch';});
-  button.addEventListener('click',event=>{ selectIcon(button); if (touch || event.detail===0 || window.innerWidth<640) openWindow(entry.id,true); });
-  button.addEventListener('dblclick',()=>openWindow(entry.id,true));
-  icons.append(button); launchers.set(entry.id,button);
+    const button = document.createElement('button'); button.type='button'; button.className=`desktop-icon ${entry.project?.visual || ''}`;
+    button.dataset.open=entry.id; button.setAttribute('aria-label',`Open ${entry.title}${entry.project?' project folder':''}`);
+    button.innerHTML=`<span class="icon-art">${entryIcon(entry)}</span><span class="icon-label">${entry.title}</span>`;
+    button.addEventListener('click',()=>{ selectIcon(button); openWindow(entry.id,true); });
+    icons.append(button); launchers.set(entry.id,button);
   }
   const start = document.createElement('button'); start.type='button'; start.className='start-item'; start.dataset.open=entry.id;
   start.innerHTML=`${entryIcon(entry)}<span>${entry.startTitle || entry.title}</span>`;
@@ -68,15 +66,62 @@ function launchIcon(entry) {
   document.querySelector('#start-items').append(start);
 }
 
-function projectStudy(project) {
-  if(project.visual==='tiles') return `<div class="pixel-canvas" aria-label="Conceptual TileRecall canvas"><span class="canvas-bar">my_wall / 4 tiles</span><div class="canvas-note"><b>Ideas.txt</b><p>Save it.<br>Find it.<br>Make something.</p></div><div class="canvas-landscape"></div><div class="canvas-bookmark">↗<br>Saved for later</div><div class="canvas-swatches"><i></i><i></i><i></i></div><div class="canvas-search">[ search your wall_ ]</div></div>`;
-  return `<div class="pixel-gallery" aria-label="Illustrative gallery study"><span>Ruthie Paintings</span><div class="pixel-painting p1"><i></i><b></b></div><div class="pixel-painting p2"><i></i><b></b></div><small>art / color / form</small></div>`;
-}
 function projectContent(project) {
-  return `<div class="explorer-toolbar"><button type="button" class="raised small-button" data-window-minimize>← Desktop</button><span class="address"><span>Address</span><span>C:\\Projects\\${project.name}</span></span></div><div class="explorer-body"><nav class="file-list" aria-label="${project.name} files"><span class="tree-root">${projectIcon(project)} ${project.name}</span><button type="button" class="file-tab selected" data-file="overview" aria-pressed="true">${svg('paper')} readme.txt</button><button type="button" class="file-tab" data-file="preview" aria-pressed="false">${svg('image')} preview.img</button><span class="file-count">2 files</span></nav><div class="file-content inset"><section data-pane="overview"><div class="document-heading">${svg('paper')}<span>readme.txt<small>${project.category}</small></span></div><h2>${project.name}</h2><p class="project-summary">${project.summary}</p><p class="project-description">${project.description}</p><dl>${project.details.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl><div class="project-link-row">${project.pending?`<span class="status-tag">IN DEVELOPMENT</span><span class="project-domain">${new URL(project.url).hostname}</span>`:`<a class="raised link-button" href="${project.url}" target="_blank" rel="noopener noreferrer">Visit website ↗<span class="sr-only"> (opens in a new tab)</span></a><span class="project-domain">${new URL(project.url).hostname}</span>`}</div></section><section data-pane="preview" hidden>${projectStudy(project)}<p class="preview-caption">${project.caption}</p></section></div></div><div class="window-status"><span>2 objects</span><span>${project.pending?'Work in progress':'Artist website'}</span></div>`;
+  const other = projects.length > 1 && projects[(projects.indexOf(project) + 1) % projects.length];
+  return `<div class="explorer-toolbar">
+    <button type="button" class="raised small-button" data-launch="about">← Projects</button>
+    <span class="address"><span>Address</span><span>C:\\Projects\\${project.name}</span></span>
+  </div>
+  <div class="file-content inset">
+    <section class="project-sheet">
+      <figure>
+        <img src="${project.art}" alt="" width="336" height="192">
+        <figcaption>${project.caption}</figcaption>
+      </figure>
+      <div class="project-text">
+        <div class="document-heading">${projectIcon(project)} ${project.category}</div>
+        <h2>${project.name}</h2>
+        <p class="project-description">${project.description}</p>
+        <div class="project-link-row">
+          ${project.pending ? '<span class="status-tag">In development</span>' :
+            `<a class="raised link-button" href="${project.url}" target="_blank" rel="noopener noreferrer">Visit gallery ↗<span class="sr-only"> (opens in a new tab)</span></a>`}
+          <span class="project-domain">${new URL(project.url).hostname}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="window-status">
+    <button type="button" data-window-minimize>Minimize</button>
+    ${other ? `<button type="button" data-launch="${other.id}">${other.name} ${svg('arrow')}</button>` : ''}
+  </div>`;
 }
 function aboutContent() {
-  return `<div class="notepad-toolbar"><span>Plain text document</span><span>UTF-8</span></div><div class="notepad-paper inset"><div class="readme-intro">${svg('computer')}<div><h2>Daniel Peterson</h2><p>Websites & independent projects.</p></div></div><div class="readme-divider">────────────────────────────</div><p>Welcome to my desktop.</p><p class="desktop-instructions"><span class="mouse-instruction">Double-click a folder to open it.</span><span class="touch-instruction">Tap a folder to open it.</span><br>Drag title bars to move windows.</p><div class="readme-actions"><button type="button" class="raised" id="explore-projects">Open projects</button><button type="button" class="raised" data-launch="display">Change theme</button></div></div><div class="window-status"><span class="status-greeting"><span class="sr-only">Hello world!</span><span id="status-greeting-text" lang="en" aria-hidden="true">Hello world!</span></span><span>TXT</span></div>`;
+  return `<div class="notepad-paper inset">
+    <div class="welcome">
+      <div class="readme-intro">
+        <button type="button" class="buddy" data-launch="terminal" aria-label="Open terminal" title="Run terminal.exe">
+          <img src="assets/buddy.svg" width="128" height="104" alt="">
+        </button>
+        <div>
+          <h2>Daniel Peterson</h2>
+          <p>I build web apps and websites. <br>Sometimes I hide games in them.</p>
+        </div>
+      </div>
+      <h3>Selected projects</h3>
+      <nav aria-label="Selected projects">${projects.map(project => `
+        <button type="button" class="project-shortcut" data-launch="${project.id}">
+          <span class="thumbnail"><img src="${project.art}" width="112" height="64" alt=""></span>
+          <span><strong>${project.name}</strong><span>${project.summary}</span></span>
+          ${svg('arrow')}
+        </button>`).join('')}
+      </nav>
+    </div>
+  </div>
+  <div class="window-status">
+    <span class="status-greeting"><span class="sr-only">Hello world!</span><span id="status-greeting-text" lang="en" aria-hidden="true">Hello world!</span></span>
+    <a href="https://github.com/dpeterzen" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+    <button type="button" id="explore-desktop">Explore desktop ${svg('arrow')}</button>
+  </div>`;
 }
 function guestbookContent() {
   return `<div class="guestbook-body"><div class="guestbook-heading">${svg('notebook')}<div><h2>Guestbook</h2><p>Notes are stored on this device only.</p></div></div><div id="guestbook-notes" class="guestbook-notes inset"></div><form id="note-form"><label for="note-name">Name</label><input class="inset" id="note-name" name="name" maxlength="32" required autocomplete="nickname" placeholder="Your name"><label for="note-message">Message</label><textarea class="inset" id="note-message" name="message" maxlength="280" rows="3" required placeholder="Write a note"></textarea><div class="form-bottom"><span id="character-count">0 / 280</span><button type="submit" class="raised">Save note</button></div><p id="form-error" role="alert" hidden></p><p id="note-status" role="status"></p></form></div><div class="window-status"><span>Visitor log</span><span>Local storage</span></div>`;
@@ -88,14 +133,15 @@ function makeWindow(entry,index) {
   const app = document.createElement('section'); app.className=`app-window ${entry.project?'project-window':`${entry.id}-window`}`; app.id=`window-${entry.id}`; app.hidden=true;
   app.setAttribute('role','dialog'); app.setAttribute('aria-labelledby',`title-${entry.id}`); app.setAttribute('aria-modal','false'); app.tabIndex=-1;
   const title=`<header class="window-titlebar"><span class="window-title">${entryIcon(entry)}<span id="title-${entry.id}">${entry.windowTitle}</span></span><div class="window-controls"><button type="button" data-control="minimize" aria-label="Minimize ${entry.title}" title="Minimize"><span class="control-min" aria-hidden="true"></span></button><button type="button" data-control="maximize" aria-label="Maximize ${entry.title}" title="Maximize"><span class="control-max" aria-hidden="true"></span></button><button type="button" data-control="close" aria-label="Close ${entry.title}" title="Close"><span class="control-close" aria-hidden="true">×</span></button></div></header>`;
-  app.innerHTML=title+`<div class="window-content">${entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
+  app.innerHTML=title+`<div class="window-content">${entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='camera'?window.PortfolioPostcards.content():entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
   if(entry.game) app.classList.add('game-window');
-  const width=entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?450:entry.id==='guestbook'?440:490;
-  const height=entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?490:entry.id==='about'?400:entry.id==='guestbook'?540:510;
-  const area={width:workspace.clientWidth,height:workspace.clientHeight};
-  app.style.width=`${Math.min(width,area.width-24)}px`; app.style.height=`${Math.min(height,area.height-28)}px`;
-  app.style.left=`${Math.max(8,Math.min(235+index*22,area.width-Math.min(width,area.width-24)-16))}px`;
-  app.style.top=`${Math.max(8,Math.min(65+index*19,area.height-Math.min(height,area.height-28)-12))}px`;
+  const width=entry.id==='camera'?730:entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?528:entry.id==='guestbook'?440:490;
+  const height=entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
+  app.style.width=`${width}px`; app.style.height=`${height}px`;
+  if(!['about','camera'].includes(entry.id) && !entry.project) {
+    app.style.left=`${Math.max(8, Math.min(235+index*22, workspace.clientWidth-width-16))}px`;
+    app.style.top=`${Math.max(8, Math.min(65+index*19, workspace.clientHeight-height-12))}px`;
+  }
   windowsHost.append(app); elements.set(entry.id,app);
   const task=document.createElement('button');task.type='button';task.className='task-button raised';task.hidden=true;task.setAttribute('aria-label',`Restore or minimize ${entry.title}`);task.innerHTML=`${entryIcon(entry)}<span>${entry.title}</span>`;
   task.addEventListener('click',()=>{model.task(entry.id);renderWindows();if(!model.get(entry.id).minimized){app.focus({preventScroll:true});app.querySelector('#terminal-input')?.focus({preventScroll:true});}});taskButtons.append(task);tasks.set(entry.id,task);
@@ -104,10 +150,6 @@ function makeWindow(entry,index) {
   app.querySelectorAll('[data-control]').forEach(button=>button.addEventListener('click',()=>controlWindow(entry.id,button.dataset.control)));
   app.querySelectorAll('[data-window-minimize]').forEach(button=>button.addEventListener('click',()=>controlWindow(entry.id,'minimize')));
   app.querySelectorAll('[data-window-close]').forEach(button=>button.addEventListener('click',()=>controlWindow(entry.id,'close')));
-  app.querySelectorAll('[data-file]').forEach(button=>button.addEventListener('click',()=>{
-    app.querySelectorAll('[data-file]').forEach(tab=>{const selected=tab===button;tab.classList.toggle('selected',selected);tab.setAttribute('aria-pressed',String(selected));});
-    app.querySelectorAll('[data-pane]').forEach(pane=>{pane.hidden=pane.dataset.pane!==button.dataset.file;});
-  }));
   const titlebar=app.querySelector('.window-titlebar');
   titlebar.addEventListener('dblclick',event=>{if(!event.target.closest('button'))controlWindow(entry.id,'maximize');});
   titlebar.addEventListener('pointerdown',event=>{
@@ -138,6 +180,7 @@ function renderWindows() {
       if (canAnimateWindows() && !show && app.animate) {
         rect = app.getBoundingClientRect();
         ghost = app.cloneNode(true); ghost.removeAttribute('id');
+        if (entry.id==='camera') ghost.querySelector('canvas').getContext('2d').drawImage(app.querySelector('canvas'),0,0);
         ghost.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
         ghost.classList.add('window-ghost'); ghost.inert = true;
         ghost.setAttribute('aria-hidden','true'); ghost.removeAttribute('role');
@@ -152,6 +195,12 @@ function renderWindows() {
   const desktopControl=document.querySelector('#show-desktop');
   const desktopAction=model.hiddenSet.length?'Restore windows':'Show desktop';
   desktopControl.setAttribute('aria-label',desktopAction);desktopControl.title=desktopAction;
+  workspace.classList.toggle('showing-welcome', !elements.get('about').hidden);
+  taskButtons.classList.toggle('multiple', [...tasks.values()].filter(task=>!task.hidden).length > 1);
+  const currentTask = tasks.get(model.active);
+  if (currentTask && taskButtons.scrollWidth > taskButtons.clientWidth) {
+    currentTask.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
   window.PortfolioArcade.sync(model.active);
 }
 function openWindow(id,route=false) {
@@ -165,7 +214,11 @@ function controlWindow(id,action) {
   if(action==='maximize')model.maximize(id);else if(action==='minimize')model.minimize(id);else model.close(id);
   renderWindows();
   if(action==='close'&&location.hash===`#${id}`)history.replaceState(null,'',location.pathname+location.search);
-  if(action!=='maximize'){if(model.active)elements.get(model.active).focus({preventScroll:true});else (launchers.get(id)?.closest('#start-menu')?startButton:launchers.get(id))?.focus({preventScroll:true});}
+  if(action!=='maximize'){
+    const launcher = launchers.get(id);
+    const target = elements.get(model.active) || (launcher?.offsetWidth ? launcher : startButton);
+    target.focus({preventScroll:true});
+  }
 }
 function syncRoute() {
   const project=entries.find(entry=>(entry.project||entry.game)&&location.hash===`#${entry.id}`);
@@ -179,12 +232,24 @@ startButton.addEventListener('click',()=>{startMenu.hidden=!startMenu.hidden;sta
 document.addEventListener('pointerdown',event=>{if(!startMenu.contains(event.target)&&!startButton.contains(event.target))closeStart();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented){if(!startMenu.hidden){closeStart();startButton.focus();}else if(model.active)controlWindow(model.active,'close');}});
 document.querySelector('#show-desktop').addEventListener('click',()=>{model.desktop();renderWindows();});
-document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',()=>openWindow(button.dataset.launch)));
-document.querySelector('#explore-projects').addEventListener('click',()=>{controlWindow('about','minimize');const first=launchers.get(projects[0]?.id);if(first){selectIcon(first);first.focus({preventScroll:true});}});
+document.querySelectorAll('[data-launch]').forEach(button=>button.addEventListener('click',()=>{
+  const source = button.closest('.project-window');
+  if(source) {
+    const id = source.id.slice('window-'.length);
+    model.minimize(id);
+    if(button.dataset.launch==='about' && location.hash===`#${id}`)history.replaceState(null,'',location.pathname+location.search);
+  }
+  openWindow(button.dataset.launch,true);
+}));
+document.querySelector('#explore-desktop').addEventListener('click',()=>{
+  model.desktop();
+  renderWindows();
+  launchers.get('about').focus({preventScroll:true});
+});
 workspace.addEventListener('pointerdown',event=>{if(event.target===workspace){selectIcon(null);closeStart();}});
 function fitWindows() {
   for(const [id,app] of elements){
-    if(model.get(id).maximized||app.hidden)continue;
+    if(model.get(id).maximized||app.hidden||!app.style.left||window.innerWidth<640)continue;
     app.style.left=`${Math.max(0,Math.min(parseFloat(app.style.left),workspace.clientWidth-app.offsetWidth))}px`;
     app.style.top=`${Math.max(0,Math.min(parseFloat(app.style.top),workspace.clientHeight-app.offsetHeight))}px`;
   }
@@ -205,8 +270,9 @@ message.addEventListener('input',()=>{document.querySelector('#character-count')
 document.querySelector('#note-form').addEventListener('submit',event=>{event.preventDefault();const name=document.querySelector('#note-name').value.trim();const text=message.value.trim();const error=document.querySelector('#form-error');document.querySelector('#note-status').textContent='';if(!name||!text){error.hidden=false;error.textContent='Enter a name and message.';return;}const next=[{name:name.slice(0,32),message:text.slice(0,280)},...notes].slice(0,30);try{localStorage.setItem(storageKey,JSON.stringify(next));}catch{error.hidden=false;error.textContent='Couldn’t save. Browser storage is unavailable.';return;}notes=next;renderNotes();event.target.reset();error.hidden=true;document.querySelector('#character-count').textContent='0 / 280';document.querySelector('#note-status').textContent='Saved on this device.';});
 function updateClock(){const now=new Date();const clock=document.querySelector('#clock');clock.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});clock.dateTime=now.toISOString();clock.title=now.toLocaleDateString([],{dateStyle:'full'});}
 updateClock();setInterval(updateClock,30000);
-if(entries.some(entry=>(entry.project||entry.game)&&location.hash===`#${entry.id}`))syncRoute();else{openWindow('about');if(window.innerWidth<640){model.minimize('about');renderWindows();}}
+if(entries.some(entry=>(entry.project||entry.game)&&location.hash===`#${entry.id}`))syncRoute();else openWindow('about');
 
+window.PortfolioPostcards.init();
 window.PortfolioSecrets.init({open:openWindow,close:id=>controlWindow(id,'close'),projectList:projects});
 
 let rebooting = false;

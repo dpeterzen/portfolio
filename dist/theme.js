@@ -22,7 +22,7 @@
     if (!allowed(theme)) return;
     document.documentElement.dataset.theme = theme;
     setFavicon(theme);
-    document.querySelector('meta[name="theme-color"]').content = theme === 'coda' ? '#152321' : theme === 'keep' ? '#202c3d' : '#514637';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'coda' ? '#10221f' : theme === 'keep' ? '#101d34' : '#301e1d';
     document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
     document.querySelectorAll('[data-dune]').forEach(element => { element.textContent = element.dataset[theme]; });
     if (persist) {

@@ -5,6 +5,7 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const control = document.querySelector('#wallpaper-cycle');
   const status = document.querySelector('#wallpaper-view');
+  const sceneName = document.querySelector('#scene-name');
   const scenes = ['city', 'room'];
   const key = 'portfolio-wallpaper-cycle-v1';
   let enabled = true;
@@ -13,10 +14,15 @@
   try { enabled = localStorage.getItem(key) !== 'off'; } catch { /* Storage is optional. */ }
   root.dataset.wallpaperScene = 'city';
 
+  function labelScene() {
+    sceneName.textContent = root.dataset.wallpaperScene === 'room' ? 'Room' : theme === 'coda' ? 'Cavern' : 'City';
+  }
+
   function advance(direction, manual = false) {
     const index = scenes.indexOf(root.dataset.wallpaperScene);
     root.dataset.wallpaperTransition = manual ? 'manual' : 'auto';
     root.dataset.wallpaperScene = scenes[(index + direction + scenes.length) % scenes.length];
+    labelScene();
     status.textContent = manual ? (root.dataset.wallpaperScene === 'city' ? (theme === 'coda' ? 'Cavern view' : 'City view') : 'Indoor view') : '';
   }
 
@@ -55,6 +61,7 @@
   document.addEventListener('portfolio:theme', event => {
     if (event.detail.theme === theme) return;
     theme = event.detail.theme;
+    labelScene();
     syncControl();
     // Theme and viewpoint are independent; keep the chevrons’ current view.
     status.textContent = root.dataset.wallpaperScene === 'city' ? (theme === 'coda' ? 'Cavern view' : 'City view') : 'Indoor view';
@@ -63,10 +70,12 @@
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => {
     root.dataset.wallpaperScene = 'city';
+    labelScene();
     status.textContent = '';
     syncControl();
     schedule();
   });
+  labelScene();
   syncControl();
   schedule();
 })();

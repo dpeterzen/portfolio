@@ -41,6 +41,48 @@
   function letterContent() {
     return `<div class="notepad-toolbar"><span>Unsent correspondence</span><span id="letter-number"></span></div><article class="letter-paper inset"><p class="letter-subject" id="letter-subject"></p><div id="letter-body"></div><p class="letter-signature" id="letter-signature"></p><p class="letter-clue">This file feels different somewhere else.</p></article><div class="window-status"><span id="letter-discovery">one file / two places</span><span>unsent.txt</span></div>`;
   }
+  // The desktop is silent until the visitor turns on the speaker.
+  function setupChimes() {
+    const button = document.querySelector('#chimes');
+    let audio;
+    if (!window.AudioContext) button.hidden = true;
+    function play(...notes) {
+      if (!audio || button.getAttribute('aria-pressed') !== 'true' || document.hidden) return;
+      notes.forEach((frequency, index) => {
+        const start = audio.currentTime + .095 * index;
+        const tone = audio.createOscillator(), gain = audio.createGain();
+        tone.frequency.value = frequency;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(.055, start + .009);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .6);
+        tone.connect(gain).connect(audio.destination);
+        tone.start(start);
+        tone.stop(start + .62);
+      });
+    }
+    button.addEventListener('click', async () => {
+      const enabled = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(enabled));
+      button.title = enabled ? 'Turn off desktop sounds' : 'Turn on desktop sounds';
+      if (!enabled) return;
+      try {
+        audio ??= new AudioContext();
+        await audio.resume();
+        play(523, 659, 784);
+      } catch {
+        button.setAttribute('aria-pressed','false');
+        button.title = 'Desktop sounds unavailable';
+        document.querySelector('#desktop-status').textContent = button.title;
+      }
+    });
+    document.addEventListener('portfolio:window-open', ({detail}) => {
+      if (detail.id === 'notes') play(523, 784, 659);
+      else play(523, 659);
+    });
+    document.addEventListener('portfolio:enter-room', () => play(392, 523));
+    return play;
+  }
+
   function init({open,close,projectList}) {
     const root = document.documentElement;
     const input = document.querySelector('#terminal-input');
@@ -55,6 +97,31 @@
       for (const theme of ['dune','keep','coda']) if (typeof saved?.[theme] === 'boolean') lamp[theme] = saved[theme];
     } catch { /* Storage is optional. */ }
     const currentTheme = () => ['dune','keep','coda'].includes(root.dataset.theme) ? root.dataset.theme : 'dune';
+    const play = setupChimes();
+    // The cat delivers the file that can also be found via the terminal.
+    const cat = document.querySelector('#courier');
+    let napTimer;
+    function setAwake(awake) {
+      clearTimeout(napTimer);
+      cat.classList.toggle('awake', awake);
+      cat.title = awake ? (currentTheme() === 'coda' ? 'Read a blue note' : 'Open unsent.txt') : 'Wake the cat';
+      cat.setAttribute('aria-label', cat.title);
+      if (awake) napTimer = setTimeout(() => setAwake(false), 15000);
+    }
+    cat.addEventListener('click', () => {
+      if (!cat.classList.contains('awake')) {
+        setAwake(true);
+        play(659, 988);
+        document.querySelector('#desktop-status').textContent = 'The cat brought you mail. ' + cat.title;
+        return;
+      }
+      setAwake(false);
+      if (currentTheme() === 'coda') {
+        selectNote(Math.floor(Math.random() * gameNotes.length));
+        open('notes');
+      } else open('letter');
+    });
+    document.addEventListener('portfolio:theme', () => setAwake(false));
     function print(text,kind = '') {
       const line = document.createElement('p'); line.textContent = text; line.className = kind;
       output.append(line);
@@ -137,6 +204,7 @@
     function toggleLamp() {
       if (root.dataset.wallpaperScene !== 'room') return false;
       lamp[currentTheme()] = !lamp[currentTheme()];
+      play(lamp[currentTheme()] ? 784 : 392);
       try { localStorage.setItem('portfolio-lamps-v1',JSON.stringify(lamp)); } catch { /* Keep this session. */ }
       syncLamp();
       if (root.dataset.motion !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

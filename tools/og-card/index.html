@@ -1,61 +1,92 @@
 <!doctype html>
-<!--
-  Link-preview card for danimal-dev.com. Not deployed: it lives outside dist/.
-  Re-render after a change (from the repo root):
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-      --allow-file-access-from-files --window-size=1200,630 --force-device-scale-factor=1 \
-      --virtual-time-budget=4000 --screenshot=/tmp/og.png "file://$PWD/tools/og-card/index.html"
-    sips -s format jpeg -s formatOptions 85 /tmp/og.png --out dist/assets/og-image.jpg
-  The site in miniature, not a pitch: the Dune desktop, one Notepad window holding only the
-  name, and the taskbar. No tagline on purpose. The name sits inside
-  the middle 630px, because WhatsApp and some iMessage layouts crop the image to a square.
-  Colours and bevels are copied from dist/styles.css (Dune theme).
--->
+<!-- Serve the repo root and render /tools/og-card/ at 1200×630. Wait for
+     data-ready and document.fonts.ready. The center 630px must also read
+     as a square. Use ?icon for the 180×180 home screen tile. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>danimal dev · preview artwork</title>
+<link rel="stylesheet" href="../../dist/styles.css">
+<link rel="stylesheet" href="../../dist/desktop.css">
 <style>
-  :root{--chrome:#c6bba1;--chrome-mid:#b0a58d;--bevel-light:#ede2c7;--bevel-shadow:#716653;--bevel-dark:#3e382f;--ink:#352f25;--muted:#776b57;--paper:#e3dac4;
-    --title:#62523a;--title-end:#8b7957;--title-ink:#f3e4c7;--pixel:'Pixelify Sans',monospace;--mono:'IBM Plex Mono',monospace}
-  *{box-sizing:border-box;margin:0}
-  html,body{width:1200px;height:630px;overflow:hidden;background:#2b2119}
-  .raised{background:var(--chrome);box-shadow:inset 1px 1px var(--bevel-light),inset -1px -1px var(--bevel-dark),inset 2px 2px #ffffff28,inset -2px -2px var(--bevel-shadow);color:var(--ink)}
-  .sunken{box-shadow:inset 1px 1px var(--bevel-shadow),inset -1px -1px var(--bevel-light)}
-  .scene{position:absolute;inset:0 0 56px;background:url('../../dist/assets/dune-city-cross.png') center top/1200px auto}
-  .window{position:absolute;left:50%;top:92px;width:620px;transform:translateX(-50%);padding:4px;box-shadow:inset 1px 1px var(--bevel-light),inset -1px -1px var(--bevel-dark),inset -2px -2px var(--bevel-shadow),0 18px 44px #000a;background:var(--chrome)}
-  .titlebar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 10px;
-    background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink);font:500 22px var(--pixel)}
-  .titlebar .t{display:flex;align-items:center;gap:10px}
-  .titlebar img{width:24px;height:24px;image-rendering:pixelated}
-  .controls{display:flex;gap:4px}
-  .controls i{width:32px;height:28px;display:grid;place-items:center;font:600 15px var(--mono);font-style:normal}
-  .body{margin-top:4px;background:var(--paper);height:178px;display:grid;place-items:center}
-  h1{font:600 88px/1 var(--pixel);color:var(--ink);letter-spacing:1px}
-  h1 .cursor{display:inline-block;width:.42em;height:.11em;margin-left:.1em;background:var(--ink);vertical-align:.02em}
-  .status{display:flex;gap:4px;margin-top:4px;font:400 16px var(--mono);color:var(--muted)}
-  .status span{flex:1;padding:7px 11px}
-  .status span:last-child{flex:0 0 36%}
-  .taskbar{position:absolute;inset:auto 0 0;height:56px;display:flex;align-items:center;gap:10px;padding:7px;background:var(--chrome);box-shadow:inset 0 1px var(--bevel-light),inset 0 3px var(--chrome-mid)}
-  .start{height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;font:500 23px var(--pixel)}
-  .task{height:40px;width:230px;display:flex;align-items:center;gap:9px;padding:0 12px;font:600 15px var(--mono);color:var(--ink);
-    background:var(--paper) repeating-conic-gradient(#ffffff15 0% 25%,transparent 0% 50%) 0 0/2px 2px}
-  .task img{width:20px;height:20px;image-rendering:pixelated}
-  .tray{margin-left:auto;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 15px var(--mono);color:var(--ink)}
-  .tray i{width:8px;height:8px;background:#7f9a5f;box-shadow:0 0 6px #a9cf7f}
+  * {box-sizing:border-box;margin:0}
+  html,body {width:1200px;height:630px;overflow:hidden;background:#2b2119}
+  body {
+    position:relative;
+    background:radial-gradient(ellipse at 55% 72%,#f0935329,transparent 68%),
+      url('../../dist/assets/dune-city-cross.png') center top/1200px auto;
+    image-rendering:pixelated;
+  }
+  .card {
+    position:absolute;left:50%;top:104px;translate:-50%;
+    width:580px;padding:5px;
+    border:2px solid var(--bevel-dark);
+    box-shadow:inset 2px 2px var(--bevel-light),inset -2px -2px var(--bevel-shadow),
+      8px 9px #200e174d,0 18px 50px #1a0b1470;
+    background:var(--chrome);
+  }
+  .title {
+    height:47px;padding:0 8px 0 12px;
+    background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink);
+    display:flex;align-items:center;gap:10px;
+    font:500 21px var(--mono);
+  }
+  .title svg,.task svg {width:30px;height:30px}
+  .controls {margin-left:auto;display:flex;gap:5px}
+  .controls i {width:34px;height:31px;display:grid;place-items:center;font:600 23px/1 var(--mono);padding:0}
+  .controls .control-max {width:16px;height:14px;border:2px solid;border-top-width:4px}
+  .controls .control-min {height:3px;width:14px}
+  .paper {
+    margin-top:5px;background:var(--paper);height:178px;
+    display:flex;align-items:center;justify-content:center;gap:17px;
+    box-shadow:inset 2px 2px var(--bevel-dark),inset -2px -2px var(--bevel-light);
+  }
+  .paper img {width:144px;height:auto}
+  h1 {font:600 59px/1 var(--pixel);letter-spacing:-1px;white-space:nowrap}
+  h1::after {content:'';display:inline-block;width:.42em;height:.11em;margin-left:.07em;background:currentColor}
+  .status {display:flex;gap:6px;margin-top:5px;font:500 17px var(--mono)}
+  .status span {display:flex;gap:10px;align-items:center;flex:1;padding:7px 12px}
+  .status span:last-child {flex:0 0 41%}
+  .status span:last-child::before {content:'';width:10px;height:10px;background:#6bae66;border:2px solid #386441}
+  .taskbar {height:55px;gap:12px;padding:8px}
+  .start {height:40px;font:600 20px var(--mono);gap:10px;padding:0 14px}
+  .task {width:145px;height:39px;background:var(--paper);display:flex;align-items:center;gap:6px;padding:0 8px;font:500 16px var(--mono)}
+  .tray {margin-left:auto;display:flex;align-items:center;gap:14px;height:40px;font:500 17px var(--mono);padding:0 14px}
+  .tray svg {width:28px;height:24px}
+  .card #courier {top:-84px;right:29px;width:132px;height:86px}
+  .cat-nap {font-size:23px;animation:none}
+  .cat-nap span {font-size:27px}
+  .cat-tail {animation:none}
+  .tile {display:none}
+  html[data-icon],html[data-icon] body {width:180px;height:180px}
+  [data-icon] .tile {display:grid;position:absolute;inset:0;background:var(--wall);place-items:center;z-index:30000}
+  [data-icon] .tile img {width:164px}
 </style>
 </head>
 <body>
-  <div class="scene"></div>
-  <div class="window">
-    <div class="titlebar"><span class="t"><img src="../../dist/assets/favicon.svg" alt="">readme.txt</span><span class="controls"><i class="raised">_</i><i class="raised">□</i><i class="raised">×</i></span></div>
-    <div class="body sunken"><h1>danimal dev<span class="cursor"></span></h1></div>
-    <div class="status"><span class="sunken">danimal-dev.com</span><span class="sunken">Hello world!</span></div>
+  <div class="card">
+    <div class="title">
+      <svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt
+      <span class="controls"><i class="raised"><b class="control-min"></b></i><i class="raised"><b class="control-max"></b></i><i class="raised">×</i></span>
+    </div>
+    <div class="paper"><img src="../../dist/assets/buddy.svg" alt=""><h1>danimal dev</h1></div>
+    <div class="status"><span class="inset">Daniel Peterson</span><span class="inset">Hello world!</span></div>
   </div>
   <div class="taskbar">
-    <span class="start raised"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M1 1h6v6H1Zm8 0h6v6H9ZM1 9h6v6H1Zm8 0h6v6H9Z" fill="#352f25"/></svg>Start</span>
-    <span class="task sunken"><img src="../../dist/assets/favicon.svg" alt="">readme.txt</span>
-    <span class="tray sunken"><i></i></span>
+    <span class="start raised"><svg width="20" height="20"><use href="#i-start"/></svg>Start</span>
+    <span class="task inset"><svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt</span>
+    <span class="tray inset"><svg class="pixel-icon"><use href="#i-camera"/></svg>11:11 PM</span>
   </div>
+  <div class="tile"><img src="../../dist/assets/buddy.svg" alt=""></div>
+  <script>
+    // Reuse the exact icons and cat drawn for the live site.
+    if (location.search === '?icon') document.documentElement.dataset.icon = '';
+    fetch('../../dist/index.html').then(response => response.text()).then(source => {
+      const desktop = new DOMParser().parseFromString(source,'text/html');
+      document.body.prepend(desktop.querySelector('.svg-library'));
+      document.querySelector('.card').append(desktop.querySelector('#courier'));
+      document.documentElement.dataset.ready = '';
+    });
+  </script>
 </body>
 </html>

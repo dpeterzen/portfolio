@@ -25,7 +25,7 @@ function setup({query = '', saved, unlocked = false, brokenStorage = false} = {}
 let app=setup();
 assert.equal(app.root.dataset.theme,'dune'); assert.equal(app.writes,0); assert.equal(app.copy[0].textContent,'Field station');
 app.buttons[1].dispatchEvent({type:'click'});
-assert.equal(app.root.dataset.theme,'keep'); assert.equal(app.stored,'keep'); assert.equal(app.buttons[1].attrs['aria-pressed'],'true'); assert.equal(app.buttons[0].attrs['aria-pressed'],'false'); assert.equal(app.meta.content,'#202c3d'); assert.equal(app.copy[0].textContent,'The archives');
+assert.equal(app.root.dataset.theme,'keep'); assert.equal(app.stored,'keep'); assert.equal(app.buttons[1].attrs['aria-pressed'],'true'); assert.equal(app.buttons[0].attrs['aria-pressed'],'false'); assert.equal(app.meta.content,'#101d34'); assert.equal(app.copy[0].textContent,'The archives');
 app.buttons[0].dispatchEvent({type:'click'}); assert.equal(app.stored,'dune'); assert.equal(app.copy[0].textContent,'Field station');
 app=setup({saved:'keep'}); assert.equal(app.root.dataset.theme,'keep'); assert.equal(app.writes,0);
 app=setup({query:'?theme=keep',saved:'dune'}); assert.equal(app.root.dataset.theme,'keep'); assert.equal(app.stored,'dune');
@@ -43,7 +43,7 @@ assert.equal(discoveries,1,'the entrance runs only for the first unlock');
 assert.equal(app.root.dataset.codaUnlocked,'true');
 assert.equal(app.favicon.href,'assets/favicon-notes.svg');
 assert.equal(app.root.dataset.theme,'coda'); assert.equal(app.copy[0].textContent,'Messages in the dark');
-assert.equal(app.meta.content,'#152321');
+assert.equal(app.meta.content,'#10221f');
 assert.equal(app.buttons[2].attrs['aria-pressed'],'true');
 app.buttons[0].dispatchEvent({type:'click'}); assert.equal(app.window.location.search,'?theme=dune');
 app=setup({saved:'coda'}); assert.equal(app.root.dataset.theme,'dune');

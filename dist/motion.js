@@ -22,6 +22,45 @@
       field.append(star);
     });
   });
+  // Only fetch a world's two backgrounds on the first trip there. Keep visited
+  // worlds mounted so the outgoing scene can still fade on a return trip.
+  const worlds = {
+    dune: document.querySelector('.wallpaper-dune'),
+    keep: document.querySelector('.wallpaper-keep'),
+    coda: document.querySelector('.notes-wallpaper')
+  };
+  let entrance;
+  document.addEventListener('portfolio:theme', () => {
+    worlds[root.dataset.theme].classList.add('visited');
+    entrance?.cancel();
+  });
+  document.addEventListener('portfolio:enter-room', () => {
+    if (root.dataset.motion !== 'on' || root.dataset.wallpaperScene !== 'city') return;
+    // Before wallpaper.js switches scenes, measure the actual glowing window,
+    // including the current crop, mobile browser chrome and large-screen zoom.
+    const room = worlds[root.dataset.theme].querySelector('.wallpaper-room');
+    const target = document.querySelector('#desk-lamp').getBoundingClientRect();
+    if (!room.animate || !target.width) return;
+    const bounds = room.getBoundingClientRect();
+    const x = (target.left + target.width/2 - bounds.left) / bounds.width;
+    const y = (target.top + target.height/2 - bounds.top) / bounds.height;
+    const at = `at ${x*100}% ${y*100}%`;
+    const radius = target.width / (2 * window.PortfolioZoom());
+    room.classList.add('entering');
+    const animation = room.animate([
+      {clipPath:`circle(${radius}px ${at})`,filter:'brightness(1.75)'},
+      {clipPath:`circle(${radius*2}px ${at})`,filter:'brightness(1.2)',offset:.18},
+      {clipPath:`circle(150% ${at})`,filter:'brightness(1)'}
+    ], {duration:840, easing:'cubic-bezier(.52,0,.14,1)'});
+    entrance = animation;
+    animation.onfinish = animation.oncancel = () => {
+      room.classList.remove('entering');
+      if (entrance === animation) entrance = null;
+    };
+  });
+  document.querySelectorAll('[data-scene-step]').forEach(button => {
+    button.addEventListener('click', () => entrance?.cancel());
+  });
   let activeFlight = null;
   document.addEventListener('portfolio:coda-unlocked', event => {
     if (root.dataset.motion === 'off' || preference.matches || document.hidden) return;
@@ -75,6 +114,7 @@
       document.querySelector('#motion-note').hidden = !preference.matches;
     }
     if (root.dataset.motion === 'off') {
+      entrance?.cancel();
       document.querySelectorAll('.app-window, .lamp-glow, .coda-flight, #desk-lamp').forEach(app => {
         app.getAnimations().forEach(animation => animation.cancel());
       });

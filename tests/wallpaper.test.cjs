@@ -18,12 +18,12 @@ function setup({reduced = false, saved, brokenStorage = false} = {}) {
   const timers = new Map();
   const root = {dataset: {theme: 'dune'}};
   const control = emitter();
-  const hint = {};
+  const sceneName = {};
   const status = {};
   const arrows = [-1, 1].map(step => emitter({dataset: {sceneStep: String(step)}}));
   const motion = emitter({matches: reduced});
   const document = emitter({hidden: false, documentElement: root,
-    querySelector: selector => selector === '#wallpaper-cycle' ? control : selector === '#wallpaper-view' ? status : hint,
+    querySelector: selector => ({'#wallpaper-cycle':control, '#wallpaper-view':status, '#scene-name':sceneName})[selector],
     querySelectorAll: () => arrows});
   const window = {matchMedia: () => motion,
     setTimeout(fn, delay) { const id = ++nextId; timers.set(id, {fn, at: now + delay}); return id; },
@@ -43,13 +43,15 @@ function setup({reduced = false, saved, brokenStorage = false} = {}) {
     now = until;
   }
   vm.runInNewContext(fs.readFileSync('dist/wallpaper.js', 'utf8'), {document, window, localStorage});
-  return {root, control, motion, document, timers, storage, advance, arrows, status};
+  return {root, control, motion, document, timers, storage, advance, arrows, status, sceneName};
 }
 
 let app = setup();
+assert.equal(app.sceneName.textContent, 'City');
 assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(29999); assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(1); assert.equal(app.root.dataset.wallpaperScene, 'room');
+assert.equal(app.sceneName.textContent, 'Room');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene, 'city');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene, 'room');
 app.document.emit('portfolio:theme', {theme: 'keep'});
@@ -132,8 +134,10 @@ assert.equal(app.timers.size, 1);
 app = setup();
 app.arrows[1].emit('click');
 app.document.emit('portfolio:theme', {theme:'coda'});
+assert.equal(app.sceneName.textContent, 'Room');
 assert.equal(app.root.dataset.wallpaperScene,'room');
 app.advance(30000); assert.equal(app.root.dataset.wallpaperScene,'city');
+assert.equal(app.sceneName.textContent, 'Cavern');
 app.arrows[1].emit('click'); app.arrows[1].emit('click');
 assert.equal(app.status.textContent,'Cavern view');
 console.log('PASS: timed sequence, manual navigation and deadline reset, rapid clicks, theme viewpoint preservation, pause persistence, background tabs, reduced motion, and blocked storage.');
