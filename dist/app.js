@@ -155,9 +155,9 @@ function aboutContent() {
     </div>
   </div>
   <div class="window-status">
-    <button type="button" class="dragon-pet" aria-label="Pet the dragon" data-hearts="0">
-      <span class="hatchling" aria-hidden="true">${svg('hatchling')}${svg('heart','love-puff')}</span>
-      <span class="pet-label" aria-hidden="true">nobody here.</span>
+    <button type="button" class="dragon-pet" aria-label="Feed the dragon" data-hearts="0">
+      <span class="hatchling" aria-hidden="true">${svg('hatchling')}</span>
+      <span class="craving" aria-hidden="true"></span><span class="dragon-fx" aria-hidden="true"></span>
       <span class="pet-hearts" aria-hidden="true">${svg('heart').repeat(3)}</span>
     </button>
     <span class="sr-only" role="status" id="pet-status"></span>
@@ -328,36 +328,196 @@ document.querySelector('#show-desktop').addEventListener('click',()=>{model.desk
 const pet = elements.get('about').querySelector('.dragon-pet');
 const dragon = pet.querySelector('.hatchling');
 const hearts = [...pet.querySelectorAll('.pet-hearts svg')];
-const petLabel = pet.querySelector('.pet-label');
-// It warms up one pat at a time, then remembers it was supposed to be hiding.
-const remarks = ['as you were.','oh. hey.','not bad.','okay. nice.'];
-let affection = 0, restTimer, remarkTimer;
+const craving = pet.querySelector('.craving');
+const effects = pet.querySelector('.dragon-fx');
+const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+// secrets.js plays these only while the taskbar speaker is on.
+const cue = name => document.dispatchEvent(new CustomEvent('portfolio:dragon',{detail:name}));
+// Crumbs match the food.
+const snacks = [
+  ['apple','#ff7b72'],['baguette','#e9ac57'],['cherries','#c81f46'],['banana','#f6d04d'],['carrot','#ec7a2c'],
+  ['broccoli','#55aa52'],['milk','#fff7e4'],['pizza','#ffd05c'],['donut','#ff8fbd']
+];
+let affection = 0, waiting = 0, upcoming, meal = Promise.resolve(), menu = [];
+function crave() {
+  // Work through the whole menu before repeating anything.
+  if (!menu.length) menu = snacks.map(snack=>[Math.random(),snack]).sort((a,b)=>a[0]-b[0]).map(([,snack])=>snack);
+  upcoming = menu.pop();
+  // Let the old thought fade before drawing the next one.
+  setTimeout(()=>craving.replaceChildren(window.Cartwars.snack(upcoming[0])),craving.firstChild ? 240 : 0);
+}
 function showHearts(count) {
   affection = count;
   pet.dataset.hearts = count;
-  petLabel.textContent = remarks[count];
-  clearTimeout(remarkTimer);
-  if (count < hearts.length) remarkTimer = setTimeout(()=>{petLabel.textContent = count ? '' : 'nobody here.';},2400);
   hearts.forEach((heart,i)=>heart.classList.toggle('filled',i<count));
-  document.querySelector('#pet-status').textContent = count ? `“${remarks[count]}” Dragon happiness, ${count} of ${hearts.length} hearts` : '';
 }
-pet.addEventListener('click',()=>{
-  clearTimeout(restTimer);
-  showHearts(affection % hearts.length + 1);
-  const happy = affection === hearts.length;
-  if (happy) restTimer = setTimeout(()=>showHearts(0),3200);
-  if (!canAnimateWindows()) return;
-  // The first pats just press its head down. Only a full set earns a hop.
-  dragon.querySelector('.pixel-icon').animate(happy ? {
-    transform:['translateY(0)','translateY(-4px)','translateY(0)','translateY(-2px)','translateY(0)']
-  } : {
-    transform:['translateY(0)','translateY(2px)','translateY(2px)','translateY(0)']
-  },{duration:happy ? 460 : 420,delay:happy ? 260 : 0,easing:'ease-out'});
-  if (happy) dragon.querySelector('.love-puff').animate({
-    transform:['translate(0,0) scale(.45)','translate(7px,-14px) scale(1.2)','translate(4px,-30px) scale(.9)'],
+const report = text => {document.querySelector('#pet-status').textContent = text;};
+const dragonIcon = dragon.querySelector('.pixel-icon');
+const mouth = () => ({x:dragon.offsetLeft + dragonIcon.clientWidth - 2,y:20});
+// Crumbs, hearts, flames and smoke are all short-lived bits in the slot.
+function bit(x, y, frames, options, node=document.createElement('i')) {
+  node.classList.add('dragon-bit');
+  node.style.left = `${x}px`;
+  node.style.top = `calc(var(--headroom) + ${y}px)`;
+  effects.append(node);
+  const animation = node.animate(frames,{fill:'both',easing:'ease-out',...options});
+  animation.onfinish = animation.oncancel = () => node.remove();
+}
+function crumbs(color) {
+  const {x,y} = mouth();
+  for (let i=0; i<5; i++) {
+    const dx = 3 + i*4 - Math.random()*4, up = 9 + Math.random()*6;
+    bit(x,y,{backgroundColor:[color,color],translate:['0 0',`${dx*.6}px ${-up}px`,`${dx}px 6px`],opacity:[1,1,0]},{duration:430 + Math.random()*170});
+  }
+}
+function floatHearts(count) {
+  for (let i=0; i<count; i++) bit(mouth().x - 4,2,{
+    transform:['translate(0,0) scale(.4)',`translate(${i*8 - 3}px,-15px) scale(${1.2 - i*.15})`,`translate(${i*6 - 6}px,-34px) scale(.9)`],
     opacity:[0,1,1,0]
-  },{duration:1100,easing:'ease-out'});
+  },{duration:1100,delay:i*150},hearts[0].cloneNode(true));
+}
+function smoke() {
+  const {x} = mouth();
+  for (let i=0; i<4; i++) bit(x,16,{
+    backgroundColor:['#d8cfd8','#8d8493'],translate:['0 0',`${4 + i*2}px ${-12 - i*3}px`,`${1 + i*4}px ${-24 - i*4}px`],scale:[1.5,2.5,1],opacity:[.9,.7,0]
+  },{duration:800,delay:i*90});
+}
+function fireballArt() {
+  const holder = document.createElement('div');
+  holder.innerHTML = svg('fireball','fireball');
+  return holder.firstElementChild;
+}
+const flameColors = ['var(--fire-hot)','var(--fire-light)','var(--fire)','var(--fire-dark)'];
+// Three snacks light the pilot. The fireball takes the hearts with it.
+async function breatheFire() {
+  const {x,y} = mouth(), end = pet.clientWidth - 14, travel = 560;
+  pet.classList.add('inhaling');
+  cue('inhale');
+  for (let i=0; i<9; i++) bit(x + 2,y,{
+    backgroundColor:[flameColors[2],flameColors[0]],translate:[`${18 + i%3*12}px ${-16 + i*5%22}px`,'0 0'],scale:[1,2],opacity:[0,1]
+  },{duration:300,delay:i*45,easing:'ease-in'});
+  dragonIcon.animate({transform:['translate(0)','translate(-3px,1px)','translate(-5px,1px)','translate(-4px,0)','translate(-5px,1px)']},{duration:700,easing:'ease-out'});
+  await pause(700);
+
+  pet.classList.replace('inhaling','biting');
+  cue('blast');
+  dragonIcon.animate({transform:['translate(-5px,1px)','translate(4px,-1px)','translate(2px)','translate(3px)','translate(0)']},{duration:travel + 200,easing:'ease-out'});
+  const glow = document.createElement('i');
+  glow.className = 'fire-glow';
+  pet.append(glow);
+  glow.animate({opacity:[0,.85,.6,0]},{duration:travel + 520,fill:'both'}).onfinish = () => glow.remove();
+  bit(x - 6,y - 11,{translate:['0 0',`${end - x - 10}px -3px`],scale:[.45,1.1,1.45]},{duration:travel,easing:'linear'},
+    fireballArt());
+  for (let i=0; i<22; i++) {
+    const reach = (end - x)*(.3 + Math.random()*.6), drift = Math.random()*18 - 11;
+    bit(x,y - 2,{backgroundColor:flameColors,translate:['0 0',`${reach}px ${drift}px`],scale:[1.5,3.2,.6],opacity:[1,1,0]},{duration:330 + Math.random()*180,delay:i*24});
+  }
+  const burning = hearts.map((heart,i)=>{
+    const place = pet.querySelector('.pet-hearts').offsetLeft + heart.clientWidth*i;
+    return heart.animate({filter:['brightness(1)','brightness(2.6)','brightness(.4)'],scale:[1,1.35,.3],translate:['0 0','0 -3px','3px -9px'],opacity:[1,1,0]},
+      {duration:300,delay:travel*Math.max(0,Math.min(1,(place - x)/(end - x))) - 40,fill:'forwards',easing:'ease-out'});
+  });
+  await pause(travel);
+
+  cue('burst');
+  for (let i=0; i<14; i++) {
+    const angle = Math.PI*(.55 + i/14*.9), reach = 14 + Math.random()*20;
+    bit(end,y - 4,{backgroundColor:flameColors,translate:['0 0',`${Math.cos(angle)*reach}px ${-Math.sin(angle)*reach}px`],scale:[3,2,.5],opacity:[1,1,0]},{duration:360 + Math.random()*220});
+  }
+  await pause(170);
+  pet.classList.remove('biting');
+  await pause(230);
+  cue('puff');
+  smoke();
+  await pause(650);
+  // Keep the burnt hearts out of sight while the row fades.
+  setTimeout(()=>burning.forEach(animation=>animation.cancel()),450);
+}
+async function enjoy([name]) {
+  showHearts(affection + 1);
+  cue('heart');
+  report(`The dragon ate the ${name}. ${affection} of ${hearts.length} hearts.`);
+  const full = affection === hearts.length;
+  if (canAnimateWindows()) floatHearts(full ? 3 : 1);
+  if (!full) return;
+  try {
+    await pause(canAnimateWindows() ? 750 : 1600);
+    if (canAnimateWindows()) {
+      report('Full of snacks, the dragon breathes a fireball and hides again.');
+      await breatheFire();
+    }
+  } finally {
+    pet.classList.remove('inhaling','biting');
+    showHearts(0);
+  }
+}
+// Arc the food from the visitor's side of the slot down to the ledge.
+function toss(plate, event, spot) {
+  const zoom = window.PortfolioZoom(), slot = pet.getBoundingClientRect();
+  const width = plate.width/4*1.2, height = plate.height/4*1.2;
+  plate.style.width = `${width}px`;
+  const x = mouth().x + 3 + spot*11, y = dragon.offsetHeight - height;
+  const reach = pet.clientWidth - width - 4;
+  const aim = event.detail ? (event.clientX - slot.left)/zoom - width/2 : reach;
+  const from = Math.min(reach,Math.max(x + 60,aim));
+  const at = (dx,dy) => `${x + dx}px ${y + dy}px`;
+  plate.style.translate = at(0,0);
+  const frames = Array.from({length:13},(_,i)=>{
+    const t = i/12;
+    return {offset:t*.8,translate:at((from - x)*(1 - t),-6*(1 - t) - 112*t*(1 - t)),rotate:`${-360*t}deg`,opacity:Math.min(1,t*8)};
+  });
+  frames.push({offset:.9,translate:at(0,-5),rotate:'0deg',opacity:1},{offset:1,translate:at(0,0),rotate:'0deg',opacity:1});
+  setTimeout(()=>cue('land'),540);
+  return plate.animate(frames,{duration:680}).finished;
+}
+async function eat(plate, landed, color) {
+  await landed;
+  // The first one gets a suspicious look.
+  if (!affection) await pause(320);
+  const width = parseFloat(plate.style.width), y = plate.style.translate.split(' ')[1], {x} = mouth();
+  plate.style.transition = 'translate .12s';
+  plate.style.translate = `${x}px ${y}`;
+  for (let bite=1; bite<=3; bite++) {
+    pet.classList.add('biting');
+    await pause(150);
+    const gone = bite/3*100;
+    plate.style.clipPath = `polygon(${gone}% 0,100% 0,100% 100%,${gone}% 100%,${gone + 9}% 75%,${gone}% 50%,${gone + 9}% 25%)`;
+    plate.style.translate = `${x - width*bite/3}px ${y}`;
+    if (bite===3) plate.style.visibility = 'hidden';
+    pet.classList.remove('biting');
+    cue('chomp');
+    crumbs(color);
+    dragonIcon.animate({transform:['translate(0)','translate(2px,1px)','translate(0)']},{duration:130});
+    await pause(140);
+  }
+  await pause(120);
+}
+pet.addEventListener('click',event=>{
+  // Three helpings are plenty. The kitchen reopens after the fire.
+  if (affection + waiting >= hearts.length) return;
+  const snack = upcoming;
+  crave();
+  if (!canAnimateWindows()) {
+    cue('chomp');
+    enjoy(snack);
+    return;
+  }
+  const plate = window.Cartwars.snack(snack[0]);
+  plate.className = 'snack';
+  effects.append(plate);
+  cue('toss');
+  const landed = toss(plate,event,waiting++);
+  pet.classList.add('eating');
+  // One mouth. Anything else waits on the ledge.
+  meal = meal.then(()=>eat(plate,landed,snack[1])).catch(()=>{}).then(()=>{
+    plate.remove();
+    waiting--;
+    pet.classList.toggle('eating',waiting>0);
+    pet.classList.remove('biting');
+    return enjoy(snack);
+  });
 });
+crave();
 
 let shortcutPreview, previewTimer;
 function finishShortcutPreview() {

@@ -263,5 +263,20 @@
   }
 
   const ending=wave=>wave<2?'You never reached the door.':wave<5?'You forgot the milk.':'The store closed an hour ago.';
-  window.Cartwars={draw,ending};
+  // The readme dragon eats from the same shelf, plus two things it shouldn't.
+  const [apple,baguette,cherries,banana,carrot,broccoli,milk]=foods;
+  const shelf={apple,baguette,cherries,banana,carrot,broccoli,milk,
+    pizza:p=>{for(let row=0;row<11;row++)p('#ffd05c',-6+Math.ceil(row/2),-4+row,12-Math.ceil(row/2)*2,1);p('#c9823c',-7,-6,14,2);p('#eeb468',-6,-6,12,1);p('#d8432f',-4,-3,3,3);p('#d8432f',1,-2,3,3);p('#d8432f',-1,2,2,2);},
+    donut:p=>{p.blob('#d99a55',0,0,7,6);p.blob('#ff8fbd',0,-1,6,5);p('#5a2f3c',-2,-2,4,3);for(const [x,y,color] of [[-5,-1,'#fff4a8'],[-2,-5,'#8fe3ff'],[2,-4,'#fff4a8'],[4,0,'#8fe3ff'],[-3,2,'#fff'],[1,2,'#fff4a8']])p(color,x,y,2,1);}
+  };
+  // A trimmed copy, so each bite starts at the food's real edge.
+  function snack(name) {
+    const {image}=sprite(28,20,shelf[name]),{width,height}=image,{data}=image.getContext('2d').getImageData(0,0,width,height);
+    let left=width,right=0,top=height,bottom=0;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(data[(y*width+x)*4+3]){left=Math.min(left,x);right=Math.max(right,x+1);top=Math.min(top,y);bottom=Math.max(bottom,y+1);}
+    const copy=canvas(right-left,bottom-top);
+    copy.getContext('2d').drawImage(image,-left,-top);
+    return copy;
+  }
+  window.Cartwars={draw,ending,snack};
 })();

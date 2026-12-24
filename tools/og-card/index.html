@@ -11,51 +11,43 @@
 <style>
   * {box-sizing:border-box;margin:0}
   html,body {width:1200px;height:630px;overflow:hidden;background:#2b2119}
+  /* Quiet the skyline behind the window and let its own lights carry the edges. */
   body {
     position:relative;
-    background:radial-gradient(ellipse at 55% 72%,#f0935329,transparent 68%),
-      url('../../dist/assets/dune-city-cross.png') center top/1200px auto;
+    background:radial-gradient(ellipse 44% 52% at 50% 64%,#1a0d14b0,transparent),
+      linear-gradient(transparent 74%,#1a0d1466),
+      url('../../dist/assets/dune-city-cross.png') center 0/1200px auto;
     image-rendering:pixelated;
   }
   .card {
-    position:absolute;left:50%;top:104px;translate:-50%;
-    width:580px;padding:5px;
+    position:absolute;left:50%;top:148px;translate:-50%;
+    width:612px;padding:6px;
     border:2px solid var(--bevel-dark);
     box-shadow:inset 2px 2px var(--bevel-light),inset -2px -2px var(--bevel-shadow),
-      8px 9px #200e174d,0 18px 50px #1a0b1470;
+      10px 11px #200e1766,0 30px 80px #14070ecc;
     background:var(--chrome);
   }
   .title {
-    height:47px;padding:0 8px 0 12px;
+    height:48px;padding:0 8px 0 13px;
     background:linear-gradient(90deg,var(--title),var(--title-end));color:var(--title-ink);
-    display:flex;align-items:center;gap:10px;
+    display:flex;align-items:center;gap:11px;
     font:500 21px var(--mono);
   }
-  .title svg,.task svg {width:30px;height:30px}
+  .title svg {width:30px;height:30px}
   .controls {margin-left:auto;display:flex;gap:5px}
   .controls i {width:34px;height:31px;display:grid;place-items:center;font:600 23px/1 var(--mono);padding:0}
   .controls .control-max {width:16px;height:14px;border:2px solid;border-top-width:4px}
   .controls .control-min {height:3px;width:14px}
   .paper {
-    margin-top:5px;background:var(--paper);height:178px;
-    display:flex;align-items:center;justify-content:center;gap:17px;
+    margin-top:6px;background:var(--paper);color:var(--ink);padding:47px 0 42px;text-align:center;
     box-shadow:inset 2px 2px var(--bevel-dark),inset -2px -2px var(--bevel-light);
   }
-  .paper .television {width:132px;image-rendering:auto}
-  h1 {font:600 51px/1 var(--pixel);letter-spacing:-1px;white-space:nowrap}
-  h1::after {content:'';display:inline-block;width:.42em;height:.11em;margin-left:.07em;background:currentColor}
-  .status {display:flex;gap:6px;margin-top:5px;font:500 17px var(--mono)}
-  .status span {display:flex;gap:10px;align-items:center;flex:1;padding:7px 12px}
-  .status span:last-child {flex:0 0 41%}
-  .status span:last-child::before {content:'';width:10px;height:10px;background:#6bae66;border:2px solid #386441}
-  .taskbar {height:55px;gap:12px;padding:8px}
-  .start {height:40px;font:600 20px var(--mono);gap:10px;padding:0 14px}
-  .task {width:145px;height:39px;background:var(--paper);display:flex;align-items:center;gap:6px;padding:0 8px;font:500 16px var(--mono)}
-  .tray {margin-left:auto;display:flex;align-items:center;gap:14px;height:40px;font:500 17px var(--mono);padding:0 14px}
-  .tray svg {width:28px;height:24px}
-  .card #courier {top:-84px;right:29px;width:132px;height:86px}
-  .cat-nap {font-size:23px;animation:none}
-  .cat-nap span {font-size:27px}
+  h1 {font:600 75px/1 var(--pixel);letter-spacing:-1.5px;white-space:nowrap}
+  .role {margin-top:24px;font:500 27px/1.2 var(--mono);letter-spacing:-.4px}
+  .site {display:inline-block;margin-top:29px;padding-top:21px;border-top:2px dashed var(--line);width:510px;color:var(--muted);font:500 20px/1 var(--mono)}
+  /* Four card pixels to each of the cat's own, so nothing lands on a half. */
+  .card #courier {top:-92px;right:26px;width:160px;height:96px}
+  .cat-nap {display:none}
   .cat-tail {animation:none}
   .tile {display:none}
   html[data-icon],html[data-icon] body {width:180px;height:180px}
@@ -69,16 +61,11 @@
       <svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt
       <span class="controls"><i class="raised"><b class="control-min"></b></i><i class="raised"><b class="control-max"></b></i><i class="raised">×</i></span>
     </div>
-    <div class="paper"><div class="television"><div class="buddy">
-      <img src="../../dist/assets/buddy.svg" alt="">
-      <span class="tv-glass"><span class="tv-station"><svg class="pixel-icon"><use href="#i-globe"/></svg></span></span>
-    </div></div><h1>dan peterson</h1></div>
-    <div class="status"><span class="inset">Web apps &amp; websites</span><span class="inset">Hello world!</span></div>
-  </div>
-  <div class="taskbar">
-    <span class="start raised"><svg width="20" height="20"><use href="#i-start"/></svg>Start</span>
-    <span class="task inset"><svg class="pixel-icon"><use href="#i-paper"/></svg>readme.txt</span>
-    <span class="tray inset"><svg class="pixel-icon"><use href="#i-camera"/></svg>11:11 PM</span>
+    <div class="paper">
+      <h1>dan peterson</h1>
+      <p class="role">Web developer in Boston</p>
+      <p class="site">danimal-dev.com</p>
+    </div>
   </div>
   <div class="tile"><img src="../../dist/assets/dp.svg" alt=""></div>
   <script>

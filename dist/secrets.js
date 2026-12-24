@@ -88,20 +88,34 @@
     const levels = {tap:.56, type:.50, select:.74, toggle:.76, open:.55, close:.55, navigate:.40, ready:.38, success:.38};
     let cues, enabled = false, lastSound = -Infinity;
     if (!window.AudioContext) speaker.hidden = true;
-    function sound(name, direction) {
+    function ring(name, level, options) {
       if (!enabled || !cues || document.hidden) return;
+      // The tray speaker is independent of music mute. Raise the clicks
+      // with the playing track, even when its window is minimized.
+      const music = document.querySelector('#window-music.playing .deck-volume input')?.valueAsNumber || 0;
+      cues.play(name, {theme:'bubble', emphasis:'normal', ...options, volume:Math.min(1, level * (1 + .8 * music/100))});
+    }
+    function sound(name, direction) {
       const now = performance.now();
       // Merge duplicate events from one action. Cuelume softens repeated taps.
       if (now-lastSound < 65) return;
       lastSound = now;
-      // The tray speaker is independent of music mute. Raise the clicks
-      // with the playing track, even when its window is minimized.
-      const music = document.querySelector('#window-music.playing .deck-volume input')?.valueAsNumber || 0;
-      cues.play(name, {
-        theme:'bubble', emphasis:'normal', direction,
-        volume:Math.min(1, levels[name] * (1 + .8 * music/100))
-      });
+      ring(name, levels[name], {direction});
     }
+    // The dragon borrows the crunchier mechanical cues. Fire layers a few at once.
+    const dragonCues = {
+      toss:[['navigate',.28]],
+      land:[['tap',.3,{theme:'mech'}]],
+      chomp:[['type',.48,{theme:'mech',emphasis:'strong'}]],
+      heart:[['success',.3]],
+      inhale:[['count',.7,{duration:700,emphasis:'strong'}]],
+      blast:[['navigate',.9,{theme:'mech',emphasis:'strong'}],['close',.6,{emphasis:'strong'}],['loading',1,{theme:'mech',emphasis:'strong'}]],
+      burst:[['error',.5,{theme:'mech',emphasis:'strong'}]],
+      puff:[['open',.3,{theme:'mech'}]]
+    };
+    document.addEventListener('portfolio:dragon', ({detail}) => {
+      for (const [name,level,options] of dragonCues[detail]) ring(name, level, options);
+    });
     async function setSounds(on) {
       if (speaker.hidden) return;
       enabled = on;
@@ -151,7 +165,8 @@
         setSounds(true);
         return;
       }
-      if (!enabled) return;
+      // The dragon makes its own noises.
+      if (!enabled || el.matches('.dragon-pet')) return;
       // Arcade buttons act on pointerdown. Keyboard clicks have no pointer.
       if (el.matches('[data-game-key]')) {
         if (event.detail===0) sound('type');

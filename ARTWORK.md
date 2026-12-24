@@ -160,7 +160,7 @@ The browser tab and home screen icon use the hand-drawn pixel initials in `dist/
 
 The TileRecall preview in `dist/assets/tilerecall-wall.jpg` is a miniature trip-planning wall with the blue brand mark, a checklist and TileRecall’s own `tide-sail.webp` banner. Ruthie’s preview uses the storefront demo’s own share card (`storefront-demo-share-v1.jpg`) with her original paintings and logo. With motion enabled, each preview zooms inside its frame to frame the TileRecall logo and sailboat together or focus on the desert painting.
 
-The desktop icons and the cat are inline in `dist/index.html`. The postcard camera draws a local copy of one of the six existing wallpapers with a custom pixel stamp and an editable caption. The social card uses the same Dune skyline, TV, and cat. Rendering instructions are in the README.
+The desktop icons and the cat are inline in `dist/index.html`. The postcard camera draws a local copy of one of the six existing wallpapers with a custom pixel stamp and an editable caption. The social card uses the same Dune skyline and cat. Rendering instructions are in the README.
 
 ## Keep room — sleeping puppy
 
