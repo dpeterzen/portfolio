@@ -18,7 +18,7 @@ Game simulations live in `dist/games-engine.js`; desktop controls and rendering 
 
 ## Desktop and postcards
 
-The welcome window opens on phones and desktops. Select a project to open it, or use **Explore desktop** to minimize the windows. Choose **Boston** to open the globe, **free vibes** to open Music, or **guide** to discover The Beginner’s Guide. The little dragon in the lower left changes color with the world. Pet it three times to fill its hearts.
+The welcome window opens on phones and desktops. Select a project to open it, or use **Explore desktop** to minimize the windows. Choose **Boston** to open the globe, **free vibes** to open Music, or **guide** to discover The Beginner’s Guide. The little dragon hiding in the lower left changes color with the world. It peeks over the ledge now and then. Pet it three times to coax it out and fill its hearts. It ducks back down afterward.
 
 App icons slide across the cream TV every five seconds. Hover or focus to hold a channel. Use the side buttons or left and right arrow keys to tune, then click the picture or press Enter to open the app. Drag either antenna tip or focus it and press an arrow key. The antennas move independently until one gets close enough to nudge the other. A short burst of static clears as the picture settles. If the signal drops on its own, the TV adjusts itself after a few seconds. With motion off, the TV waits for you to change channels. The terminal also opens from **Start → Run…**.
 

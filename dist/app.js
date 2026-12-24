@@ -155,9 +155,9 @@ function aboutContent() {
     </div>
   </div>
   <div class="window-status">
-    <button type="button" class="dragon-pet" aria-label="Pet the dragon" title="Pet the dragon">
+    <button type="button" class="dragon-pet" aria-label="Pet the dragon" data-hearts="0">
       <span class="hatchling" aria-hidden="true">${svg('hatchling')}${svg('heart','love-puff')}</span>
-      <span class="pet-label">Pet the dragon</span>
+      <span class="pet-label" aria-hidden="true">nobody here.</span>
       <span class="pet-hearts" aria-hidden="true">${svg('heart').repeat(3)}</span>
     </button>
     <span class="sr-only" role="status" id="pet-status"></span>
@@ -327,11 +327,18 @@ document.querySelector('#show-desktop').addEventListener('click',()=>{model.desk
 const pet = elements.get('about').querySelector('.dragon-pet');
 const dragon = pet.querySelector('.hatchling');
 const hearts = [...pet.querySelectorAll('.pet-hearts svg')];
-let affection = 0, restTimer;
+const petLabel = pet.querySelector('.pet-label');
+// It warms up one pat at a time, then remembers it was supposed to be hiding.
+const remarks = ['as you were.','oh. hey.','not bad.','okay. nice.'];
+let affection = 0, restTimer, remarkTimer;
 function showHearts(count) {
   affection = count;
+  pet.dataset.hearts = count;
+  petLabel.textContent = remarks[count];
+  clearTimeout(remarkTimer);
+  if (count < hearts.length) remarkTimer = setTimeout(()=>{petLabel.textContent = count ? '' : 'nobody here.';},2400);
   hearts.forEach((heart,i)=>heart.classList.toggle('filled',i<count));
-  document.querySelector('#pet-status').textContent = count ? `Dragon happiness, ${count} of ${hearts.length} hearts` : '';
+  document.querySelector('#pet-status').textContent = count ? `“${remarks[count]}” Dragon happiness, ${count} of ${hearts.length} hearts` : '';
 }
 pet.addEventListener('click',()=>{
   clearTimeout(restTimer);
@@ -339,7 +346,12 @@ pet.addEventListener('click',()=>{
   const happy = affection === hearts.length;
   if (happy) restTimer = setTimeout(()=>showHearts(0),3200);
   if (!canAnimateWindows()) return;
-  dragon.animate({translate:['0 0','0 -3px','0 0']},{duration:270,easing:'ease-out'});
+  // The first pats just press its head down. Only a full set earns a hop.
+  dragon.querySelector('.pixel-icon').animate(happy ? {
+    transform:['translateY(0)','translateY(-4px)','translateY(0)','translateY(-2px)','translateY(0)']
+  } : {
+    transform:['translateY(0)','translateY(2px)','translateY(2px)','translateY(0)']
+  },{duration:happy ? 460 : 420,delay:happy ? 260 : 0,easing:'ease-out'});
   if (happy) dragon.querySelector('.love-puff').animate({
     transform:['translate(0,0) scale(.45)','translate(7px,-14px) scale(1.2)','translate(4px,-30px) scale(.9)'],
     opacity:[0,1,1,0]

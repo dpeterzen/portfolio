@@ -382,28 +382,59 @@ button.buddy::after {
 .window-status :is(a,button):active {box-shadow:inset 1px 1px var(--bevel-dark),inset -1px -1px var(--bevel-light)}
 .window-status .pixel-icon {width:14px;height:14px}
 .about-window .window-status a .pixel-icon {width:18px;height:18px}
-/* A pocket version of the sleeping dragons, with a heart for each pat. */
+/* A pocket version of the sleeping dragons, hiding badly. Each pat coaxes it
+   further over the ledge and adds a heart. */
 .about-window .window-status .dragon-pet {
   --scales:#75b458;--scale-light:#cce980;--scale-shadow:#297465;
-  flex:1;min-width:0;padding:0 3px;container-type:inline-size;
+  --sink:42%;--lid:var(--scales);
+  flex:1;min-width:0;padding:0 9px;justify-content:flex-start;container-type:inline-size;
   background:color-mix(in srgb,var(--wall) 74%,var(--chrome));color:#fff1d8;
   box-shadow:inset 1px 1px var(--bevel-dark),inset -1px -1px var(--bevel-light);
   font:500 14px/1 var(--pixel);outline-offset:-3px;
 }
 [data-theme=keep] .about-window .dragon-pet {--scales:#ee6952;--scale-light:#ffb876;--scale-shadow:#a53855}
 [data-theme=coda] .about-window .dragon-pet {--scales:#54cbdc;--scale-light:#bbffe9;--scale-shadow:#4875a6}
-.hatchling {position:relative;display:block}
+.about-window .dragon-pet:is(:hover,:focus-visible) {--sink:28%;--lid:transparent}
+.about-window .dragon-pet[data-hearts='1'] {--sink:22%;--lid:var(--scales)}
+.about-window .dragon-pet[data-hearts='2'] {--sink:10%;--lid:var(--scales)}
+.about-window .dragon-pet[data-hearts='3'] {--sink:0%;--lid:var(--scales);--lid-low:var(--scales)}
+/* Clip only the bottom, so the dragon ducks but its heart can float away. */
+.hatchling {
+  position:relative;display:flex;align-items:center;align-self:stretch;flex:none;
+  margin-bottom:1px;clip-path:inset(-50px -50px 0 -10px);
+}
+.hatchling .pixel-icon:first-child {translate:0 var(--sink)}
+[data-motion=on] .hatchling .pixel-icon:first-child {transition:translate .7s cubic-bezier(.3,0,.2,1)}
+[data-motion=on] .dragon-pet[data-hearts='0']:not(:hover,:focus-visible) .hatchling .pixel-icon:first-child {
+  animation:dragon-peek 11s 2s infinite;
+}
+/* Glance over the ledge, blink, lose interest. */
+@keyframes dragon-peek {
+  0%,52% {transform:none;--lid:var(--scales);--lid-low:transparent}
+  57%,63% {transform:translateY(-3px);--lid:transparent;--lid-low:transparent}
+  63.5%,65% {transform:translateY(-3px);--lid:var(--scales);--lid-low:var(--scales)}
+  65.5%,76% {transform:translateY(-3px);--lid:transparent;--lid-low:transparent}
+  78%,82% {transform:translateY(-3px);--lid:var(--scales);--lid-low:transparent}
+  90%,100% {transform:none;--lid:var(--scales);--lid-low:transparent}
+}
 .hatchling .pixel-icon:first-child {width:42px;height:24px}
 .dragon-pet:is(:hover,:focus-visible) .hatchling {filter:brightness(1.2)}
 .pet-label {white-space:nowrap;margin:0 4px}
-.pet-hearts {display:flex;gap:2px;color:#766579}
+[data-hearts='0'] .pet-label {opacity:.72}
+.pet-hearts {display:flex;gap:2px;margin-left:auto;color:#766579}
+[data-hearts='0'] .pet-hearts {opacity:0}
+[data-motion=on] .pet-hearts {transition:opacity .35s}
 .pet-hearts .filled,.hatchling .love-puff {color:#ff5b70}
 .hatchling .love-puff {position:absolute;left:95%;top:2px;opacity:0;pointer-events:none}
-@container (max-width:211px) {
-  .pet-label {display:none}
+@container (max-width:171px) {
+  /* Take turns with the hearts when there is no room for both. */
+  [data-hearts='0'] .pet-hearts,[data-hearts]:not([data-hearts='0']) .pet-label {display:none}
   .pet-hearts {gap:4px}
 }
-@container (max-width:100px) {
+@container (max-width:150px) {
+  [data-hearts] .pet-label {display:none}
+}
+@container (max-width:88px) {
   .hatchling .pixel-icon:first-child {width:32px;height:20px}
   .pet-hearts {gap:1px}
   .pet-hearts .pixel-icon {width:11px;height:10px}
