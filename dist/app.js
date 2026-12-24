@@ -10,12 +10,14 @@ const entries = [
   {id:'snake',title:'Snake.exe',icon:'snake',game:true,windowTitle:'Snake.exe — Pocket arcade'},
   {id:'asteroids',title:'Asteroids.exe',icon:'asteroids',game:true,windowTitle:'Asteroids.exe — Sector patrol'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
+  {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
   {id:'display',title:'Display',icon:'display',windowTitle:'Display Properties'},
   {id:'camera',title:'Camera',icon:'camera',desktop:false,windowTitle:'postcard.png — Camera'},
   {id:'letter',title:'unsent.txt',launcher:false,icon:'paper',windowTitle:'unsent.txt — Notepad'},
   {id:'notes',title:'The Beginner’s Guide.exe',launcher:false,icon:'paper',windowTitle:'The Beginner’s Guide.exe — Notes'},
   {id:'terminal',title:'terminal.exe',startTitle:'Run…',desktop:false,icon:'computer',windowTitle:'terminal.exe — Night shift'}
 ];
+const routable = entries.filter(entry => entry.project || entry.game || entry.route);
 const model = new window.DesktopState(entries.map(entry=>entry.id));
 const elements = new Map(); const launchers = new Map(); const tasks = new Map();
 const svg = (icon, extra='') => `<svg class="pixel-icon ${extra}" aria-hidden="true"><use href="#i-${icon}"/></svg>`;
@@ -133,7 +135,7 @@ function makeWindow(entry,index) {
   const app = document.createElement('section'); app.className=`app-window ${entry.project?'project-window':`${entry.id}-window`}`; app.id=`window-${entry.id}`; app.hidden=true;
   app.setAttribute('role','dialog'); app.setAttribute('aria-labelledby',`title-${entry.id}`); app.setAttribute('aria-modal','false'); app.tabIndex=-1;
   const title=`<header class="window-titlebar"><span class="window-title">${entryIcon(entry)}<span id="title-${entry.id}">${entry.windowTitle}</span></span><div class="window-controls"><button type="button" data-control="minimize" aria-label="Minimize ${entry.title}" title="Minimize"><span class="control-min" aria-hidden="true"></span></button><button type="button" data-control="maximize" aria-label="Maximize ${entry.title}" title="Maximize"><span class="control-max" aria-hidden="true"></span></button><button type="button" data-control="close" aria-label="Close ${entry.title}" title="Close"><span class="control-close" aria-hidden="true">×</span></button></div></header>`;
-  app.innerHTML=title+`<div class="window-content">${entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='camera'?window.PortfolioPostcards.content():entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
+  app.innerHTML=title+`<div class="window-content">${entry.content?entry.content():entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='camera'?window.PortfolioPostcards.content():entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
   if(entry.game) app.classList.add('game-window');
   const width=entry.id==='camera'?730:entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?528:entry.id==='guestbook'?440:490;
   const height=entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
@@ -206,7 +208,7 @@ function renderWindows() {
 function openWindow(id,route=false) {
   if(id === 'notes' && document.documentElement.dataset.codaUnlocked !== 'true') return;
   model.open(id);renderWindows();const app=elements.get(id);app.focus({preventScroll:true});
-  if(route&&entries.some(entry=>entry.id===id&&(entry.project||entry.game))&&location.hash!==`#${id}`)history.pushState(null,'',`#${id}`);
+  if(route&&routable.some(entry=>entry.id===id)&&location.hash!==`#${id}`)history.pushState(null,'',`#${id}`);
   document.querySelector('#desktop-status').textContent=`${entries.find(entry=>entry.id===id).title} opened`;
   document.dispatchEvent(new CustomEvent('portfolio:window-open',{detail:{id}}));
 }
@@ -221,9 +223,9 @@ function controlWindow(id,action) {
   }
 }
 function syncRoute() {
-  const project=entries.find(entry=>(entry.project||entry.game)&&location.hash===`#${entry.id}`);
-  if(project)openWindow(project.id);
-  else {for(const item of entries.filter(entry=>entry.project||entry.game))if(model.get(item.id).open)model.minimize(item.id);renderWindows();}
+  const selected=routable.find(entry=>location.hash===`#${entry.id}`);
+  if(selected)openWindow(selected.id);
+  else {for(const item of routable)if(model.get(item.id).open)model.minimize(item.id);renderWindows();}
 }
 window.addEventListener('popstate',syncRoute);window.addEventListener('hashchange',syncRoute);
 const startButton=document.querySelector('#start-button');const startMenu=document.querySelector('#start-menu');
@@ -270,7 +272,8 @@ message.addEventListener('input',()=>{document.querySelector('#character-count')
 document.querySelector('#note-form').addEventListener('submit',event=>{event.preventDefault();const name=document.querySelector('#note-name').value.trim();const text=message.value.trim();const error=document.querySelector('#form-error');document.querySelector('#note-status').textContent='';if(!name||!text){error.hidden=false;error.textContent='Enter a name and message.';return;}const next=[{name:name.slice(0,32),message:text.slice(0,280)},...notes].slice(0,30);try{localStorage.setItem(storageKey,JSON.stringify(next));}catch{error.hidden=false;error.textContent='Couldn’t save. Browser storage is unavailable.';return;}notes=next;renderNotes();event.target.reset();error.hidden=true;document.querySelector('#character-count').textContent='0 / 280';document.querySelector('#note-status').textContent='Saved on this device.';});
 function updateClock(){const now=new Date();const clock=document.querySelector('#clock');clock.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});clock.dateTime=now.toISOString();clock.title=now.toLocaleDateString([],{dateStyle:'full'});}
 updateClock();setInterval(updateClock,30000);
-if(entries.some(entry=>(entry.project||entry.game)&&location.hash===`#${entry.id}`))syncRoute();else openWindow('about');
+window.RedSox.init();
+if(routable.some(entry=>location.hash===`#${entry.id}`))syncRoute();else openWindow('about');
 
 window.PortfolioPostcards.init();
 window.PortfolioSecrets.init({open:openWindow,close:id=>controlWindow(id,'close'),projectList:projects});

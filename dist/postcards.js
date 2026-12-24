@@ -5,7 +5,7 @@
     dune: {
       name:'Dune', ink:'#99412a', paper:'#fff0ce', stamp:'#f4aa56',
       city:['.dune-city','One window is still awake.'],
-      room:['.dune-room','The cat got the warm spot again.'],
+      room:['.dune-room','The little green dragon got the warm spot.'],
       motif:[
         '  ##      ##  ',
         '  ###    ###  ',

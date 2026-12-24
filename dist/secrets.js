@@ -256,6 +256,28 @@
     document.querySelectorAll('[data-note-step]').forEach(button => button.addEventListener('click', () => {
       selectNote((selectedNote + Number(button.dataset.noteStep) + gameNotes.length) % gameNotes.length);
     }));
+    // A note behind a window, desktop icon or the edge of the scene can't
+    // catch the light. Recheck at each glint as the user moves windows.
+    let glintTimer, lastGlint;
+    function sparkleNote() {
+      lastGlint?.classList.remove('glint');
+      const visible = [...worldNotes.querySelectorAll('button:not([hidden])')].filter(button => {
+        const r = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+      });
+      const choices = visible.length > 1 ? visible.filter(button => button !== lastGlint) : visible;
+      lastGlint = choices[Math.floor(Math.random()*choices.length)];
+      lastGlint?.classList.add('glint');
+      glintTimer = setTimeout(sparkleNote, 3400 + Math.random()*3600);
+    }
+    function syncSparkles() {
+      clearTimeout(glintTimer);
+      lastGlint?.classList.remove('glint');
+      if (!worldNotes.hidden && root.dataset.motion === 'on' && !document.hidden) {
+        glintTimer = setTimeout(sparkleNote, 1600 + Math.random()*1200);
+      }
+    }
+    new MutationObserver(syncSparkles).observe(root,{attributeFilter:['data-motion','data-motion-paused']});
     function syncWorldNotes() {
       const active = currentTheme() === 'coda';
       worldNotes.hidden = !active;
@@ -264,6 +286,7 @@
         if (hidden && document.activeElement === button) document.querySelector('#start-button').focus();
         button.hidden = hidden;
       });
+      syncSparkles();
     }
     selectNote(0);
     function syncTheme() {

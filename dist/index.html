@@ -24,13 +24,24 @@
   <meta name="twitter:description" content="I build web apps and websites. Sometimes I hide games in them.">
   <meta name="twitter:image" content="https://danimal-dev.com/assets/og-image.jpg?v=5">
   <meta name="twitter:image:alt" content="A cat sleeps on a retro window with a smiling pixel computer and the words danimal dev above a moonlit desert city.">
-  <script src="theme.js?v=20261224-1"></script><script src="motion.js?v=20261224-1" defer></script><link rel="stylesheet" href="styles.css?v=20261224-5">
-  <link rel="stylesheet" href="desktop.css?v=20261224-2">
-  <script src="postcards.js?v=20261224-3" defer></script>
-  <script src="projects.js?v=20261224-1" defer></script><script src="window-state.js?v=20261028-12" defer></script><script src="notes.js?v=20261028-12" defer></script><script src="secrets.js?v=20261224-1" defer></script><script src="games-engine.js?v=20261028-12" defer></script><script src="arcade.js?v=20261028-12" defer></script><script src="app.js?v=20261224-1" defer></script><script src="greeting.js?v=20261028-12" defer></script><script src="wallpaper.js?v=20261224-1" defer></script>
+  <script src="theme.js?v=20261224-1"></script><script src="motion.js?v=20261224-1" defer></script><link rel="stylesheet" href="styles.css?v=20261224-6">
+  <link rel="stylesheet" href="desktop.css?v=20261224-3">
+  <script src="postcards.js?v=20261224-4" defer></script>
+  <script src="redsox.js?v=1" defer></script>
+  <script src="projects.js?v=20261224-1" defer></script><script src="window-state.js?v=20261028-12" defer></script><script src="notes.js?v=20261028-12" defer></script><script src="secrets.js?v=20261224-2" defer></script><script src="games-engine.js?v=20261028-12" defer></script><script src="arcade.js?v=20261028-12" defer></script><script src="app.js?v=20261224-2" defer></script><script src="greeting.js?v=20261028-12" defer></script><script src="wallpaper.js?v=20261224-1" defer></script>
 </head>
 <body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <radialGradient id="mist"><stop stop-color="#fff0d8"/><stop offset=".5" stop-color="#d2dcee" stop-opacity=".72"/><stop offset="1" stop-color="#b6c8ed" stop-opacity="0"/></radialGradient>
+    <symbol id="i-redsox" viewBox="0 0 40 40">
+      <g stroke="#fff5df" stroke-width="2" stroke-linejoin="round" paint-order="stroke fill">
+        <path fill="#ae2036" d="M14 2h5V1h3v5h1v2h1v7h1v3h1v2h2v1h3v1h3v1h2v2h1v2h1v3h-2v1h-7v-1h-5v-1h-6v-2h-4Z"/>
+        <path fill="#fffae9" stroke="none" d="M15 3h1v3h-1zm2 0h1v3h-1zm2-1h1v4h-1zm2 0h1v4h-1zM33 26h2v-1h1v2h1v2h-2v1h-2v-1h-1v-2h1zM15 23h3v1h2v4h-4z"/>
+        <path fill="#d42a40" d="M12 4h3v1h3v1h2v3h-1v3h-1v3h-1v2h-1v3h-1v5h1v2h2v1h1v1h2v1h1v1h1v1h1v2h1v3h-2v1h-5v-1h-2v-1h-2v-1h-2v-1h-2v-1H8v-1H6v-1H3v-1H2v-2H1v-2h1v-2h1v-1h1v-2h1v-2h1v-3h1v-3h1v-2h1V9h1V7h1V5h1Z"/>
+      </g>
+      <path fill="#9e1d34" d="M18 11h1v1h-1v3h-1v2h-1v3h-1v5h-1v-6h1v-3h1v-2h1v-3zM7 31h2v1h2v1h2v1h2v1h2v1h2v1h4v1h-5v-1h-2v-1h-2v-1h-2v-1h-2v-1H8v-1H7z"/>
+      <path fill="#fffae9" d="M12 5h1v2h-1v3h-1V7h1zm2 1h1v2h-1v3h-1V8h1zm2 0h1v3h-1v2h-1V9h1zm2 1h1v2h-1v3h-1V9h1zM4 24h2v1h1v2H6v3H4v-1H3v-3h1zm16 9h3v2h1v1h-2v1h-3v-3h1z"/>
+    </symbol>
     <symbol id="i-folder" viewBox="0 0 32 32"><path d="M2 7h12l3 4h13v17H2Z" fill="var(--icon-edge)"/><path d="M3 8h10l3 4h13v14H3Z" fill="var(--folder-dark)"/><path d="M2 13h28v15H2Z" fill="var(--icon-edge)"/><path d="M3 14h26v12H3Z" fill="var(--folder)"/><path d="M3 14h26v2H3Z" fill="var(--folder-light)"/><path d="M4 26h24v1H4Z" fill="var(--folder-dark)"/></symbol>
     <symbol id="i-computer" viewBox="0 0 32 32"><path d="M3 2h26v20H3Zm11 20h4v4h9v4H5v-4h9Z" fill="var(--icon-edge)"/><path d="M4 3h24v18H4Z" fill="var(--chrome)"/><path d="M6 5h20v13H6Z" fill="var(--screen)"/><path d="M8 8h5v2H8Zm4 2h3v2h-3Zm-4 2h5v2H8Zm9 2h6v1h-6Z" fill="var(--screen-ink)"/><path d="M23 19h3v1h-3ZM7 27h18v2H7Z" fill="var(--folder-light)"/></symbol>
     <symbol id="i-start" viewBox="0 0 16 16"><path d="M1 1h6v6H1Zm8 0h6v6H9ZM1 9h6v6H1Zm8 0h6v6H9Z" fill="currentColor"/></symbol>
@@ -114,7 +125,38 @@
       <path fill="#fbffff" d="M11 9h2v2h-2z"/>
     </symbol>
   </defs></svg>
-  <div class="wallpaper" aria-hidden="true"><div class="wallpaper-dune"><div class="wallpaper-scene dune-city"><div class="sky-canvas"><div class="sky-stars"></div><i class="shooting-star"></i><i class="shooting-star second"></i></div></div><div class="wallpaper-scene wallpaper-room dune-room"><div class="artwork-plane room-light"></div></div></div><div class="wallpaper-keep"><div class="wallpaper-scene keep-city"><div class="sky-canvas"><div class="sky-stars"></div><i class="shooting-star"></i><i class="shooting-star second"></i></div></div><div class="wallpaper-scene wallpaper-room keep-room"><div class="artwork-plane room-light"></div></div></div></div>
+  <div class="wallpaper" aria-hidden="true">
+    <div class="wallpaper-dune">
+      <div class="wallpaper-scene dune-city"><div class="sky-canvas"><div class="sky-stars"></div><i class="shooting-star"></i><i class="shooting-star second"></i></div></div>
+      <div class="wallpaper-scene wallpaper-room dune-room">
+        <div class="artwork-plane dragon-breath">
+          <svg viewBox="0 0 1672 941" width="100%" height="100%">
+            <g transform="translate(1273.5 709.5) scale(.76)" fill="url(#mist)">
+              <circle class="wisp" r="5"/>
+              <circle class="wisp" cx="4" r="4"/>
+              <circle class="wisp" r="3.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="artwork-plane room-light"></div>
+      </div>
+    </div>
+    <div class="wallpaper-keep">
+      <div class="wallpaper-scene keep-city"><div class="sky-canvas"><div class="sky-stars"></div><i class="shooting-star"></i><i class="shooting-star second"></i></div></div>
+      <div class="wallpaper-scene wallpaper-room keep-room">
+        <div class="artwork-plane dragon-breath">
+          <svg viewBox="0 0 1672 941" width="100%" height="100%">
+            <g transform="translate(1348 701)" fill="url(#mist)">
+              <circle class="wisp" r="5"/>
+              <circle class="wisp" cx="4" r="4"/>
+              <circle class="wisp" r="3.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="artwork-plane room-light"></div>
+      </div>
+    </div>
+  </div>
   <div class="notes-wallpaper" aria-hidden="true"><div class="wallpaper-scene notes-city"></div><div class="wallpaper-scene wallpaper-room notes-room"><div class="artwork-plane room-light"></div></div></div>
   <div class="ambient" aria-hidden="true"><div class="ambient-haze"></div><div class="ambient-particles"></div></div>
   <header class="desktop-topbar"><button type="button" class="os-name" aria-label="Daniel Peterson’s portfolio, open readme" data-launch="about"><svg class="pixel-icon" aria-hidden="true"><use href="#i-computer"/></svg>danimal dev</button><div class="desktop-controls"><div class="scene-switch" role="group" aria-label="Wallpaper views"><button type="button" data-scene-step="-1" aria-label="Previous scene" title="Previous scene"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m8 2-4 4 4 4"/></svg></button><span id="scene-name">City</span><button type="button" data-scene-step="1" aria-label="Next scene" title="Next scene"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button><span id="wallpaper-view" class="sr-only" role="status"></span></div><div class="theme-switch" role="group" aria-label="Desktop theme"><button type="button" data-theme-choice="dune" aria-pressed="true"><svg class="pixel-icon" aria-hidden="true"><use href="#i-dune"/></svg>Dune</button><button type="button" data-theme-choice="keep" aria-pressed="false"><svg class="pixel-icon" aria-hidden="true"><use href="#i-keep"/></svg>Keep</button><button type="button" data-theme-choice="coda" aria-pressed="false"><svg class="pixel-icon" aria-hidden="true"><use href="#i-spark"/></svg>Coda</button></div></div></header>

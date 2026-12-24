@@ -23,7 +23,6 @@
   box-shadow:0 1px #140c1959;
 }
 .wallpaper, .notes-wallpaper, #workspace, .ambient {top:42px}
-.sky-canvas {width:max(100%,calc((100vh / var(--ui-zoom) - 42px)*1.777))}
 .os-name {
   display:flex;
   align-items:center;
@@ -352,7 +351,6 @@
 @media (max-width:639px) {
   .desktop-topbar {padding:0 9px;height:39px}
   .wallpaper,.notes-wallpaper,#workspace,.ambient {top:39px}
-  .sky-canvas {width:max(100%,calc((100dvh - 39px)*1.777))}
   .os-name {gap:6px;font-size:16px}
   .os-name .pixel-icon {width:20px;height:20px}
   .desktop-controls {gap:6px}
@@ -547,4 +545,69 @@ html[data-motion=off] :is(.buddy,.project-shortcut,.project-shortcut .pixel-icon
 }
 @media (min-width:640px) and (max-aspect-ratio:6/5) {
   .keep-room,[data-theme=keep][data-wallpaper-scene=room] #scene-interactions {--scene-position:89%}
+}
+
+/* Leave the desk and both dragons clear on compact desktops. */
+.desktop-icon[data-open=redsox] {--row:4.35;left:auto;right:var(--edge)}
+@media (min-width:640px) and (max-height:760px), (min-width:640px) and (max-width:960px) {
+  .desktop-icon[data-open=redsox] {left:calc(var(--edge) + var(--column));--row:0}
+}
+@media (max-width:639px) {
+  .showing-welcome .desktop-icon[data-open=redsox] {display:none}
+  #workspace:not(.showing-welcome) .desktop-icon[data-open=redsox] {left:28%;--row:0}
+  [data-theme=keep] #workspace:not(.showing-welcome) .desktop-icon[data-open=redsox] {--row:3.15}
+  [data-theme=dune] #workspace:not(.showing-welcome) .desktop-icon[data-open=display] {left:28%;--row:1}
+  [data-theme=coda] #workspace:not(.showing-welcome) .desktop-icon:is([data-open=snake],[data-open=asteroids]) {left:28%}
+  [data-theme=coda] #workspace:not(.showing-welcome) .desktop-icon[data-open=redsox] {--row:2}
+}
+@media (max-width:639px) and (min-height:531px) and (max-height:610px) {
+  [data-theme=keep] #workspace:not(.showing-welcome) .desktop-icon[data-open=redsox] {--row:4.15}
+}
+@media (max-width:639px) and (min-height:480px) and (max-height:720px) {
+  [data-theme=coda][data-wallpaper-scene=room] #workspace:not(.showing-welcome) .coda-launcher {left:28%;--row:3.15}
+}
+@media (max-height:530px) and (max-width:639px) {
+  #courier {right:4px}
+}
+@media (max-height:530px) {
+  [data-wallpaper-scene=room] .lamp-hint {top:auto;bottom:100%}
+}
+
+/* The hand-operated scoreboard at Fenway inspired the green header. */
+.sox-board {
+  margin-top:4px;flex:1;overflow:auto;display:flex;flex-direction:column;
+  color:#202e3b;background:#f9f4e5;font:500 13px/1.35 var(--mono);
+}
+.sox-board header {
+  display:flex;align-items:center;gap:14px;padding:19px 17px;
+  background:#164b40;color:#fff7db;border-bottom:4px double #e9e2c2;
+}
+.sox-board header .pixel-icon {width:51px;height:51px;image-rendering:auto}
+.sox-board h2 {font:600 24px/1.1 var(--pixel);margin:0 0 5px}
+#sox-season {font-size:11px}
+#sox-record {margin-left:auto;font:600 35px/1 var(--pixel);white-space:nowrap}
+#sox-games {padding:0 18px 14px}
+#sox-games h3 {
+  font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px;
+  color:#a52934;margin:16px 0 0;padding-bottom:5px;border-bottom:2px solid;
+}
+#sox-games div {
+  display:grid;grid-template-columns:4.5em 1fr auto;gap:8px;align-items:center;
+  padding:8px 0;border-bottom:1px dashed #c9c2aa;
+}
+#sox-games span:last-child {font-weight:600;white-space:nowrap}
+.sox-board footer {
+  margin-top:auto;background:#eae3ce;display:flex;align-items:center;flex-wrap:wrap;
+  gap:8px;padding:11px 17px;font-size:12px;
+}
+.sox-board footer a {margin-left:auto;color:#163852;font-weight:600}
+.sox-board footer button {color:var(--ink);min-height:26px}
+@container (max-width:415px) {
+  .sox-board header {gap:9px;padding:16px 10px}
+  .sox-board header .pixel-icon {width:36px;height:36px}
+  .sox-board h2 {font-size:19px}
+  #sox-record {font-size:26px}
+  #sox-games {font-size:11px;padding-inline:10px}
+  #sox-games div {min-height:40px;gap:4px}
+  .sox-board footer {font-size:11px;padding-inline:10px}
 }

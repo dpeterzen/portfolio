@@ -22,6 +22,14 @@ The welcome window opens on phones and desktops. Select a project to open it, or
 
 The taskbar camera prints the current scene with a local postmark. Edit the message, then choose **Save PNG**. Switching scenes leaves the print intact until **Retake**. The camera only reads the portfolio artwork. The message and image stay in the browser.
 
+Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a time. Turning motion off in Display or enabling reduced motion on the device keeps these details still.
+
+## Go Sox
+
+Open **Go Sox** from the desktop, Start menu or [direct link](https://danimal-dev.com/#redsox). The browser loads the Boston Red Sox regular-season schedule from MLB when the window opens. Reopening it within five minutes reuses the result. Between seasons, the board keeps the last record and shows the next scheduled games when available. All times are Eastern.
+
+The app uses no API key, background polling or application server. The site allows connections to `https://statsapi.mlb.com` in `dist/_headers`. When the feed is unavailable, visitors can retry or follow the [full schedule](https://www.mlb.com/redsox/schedule). Run `node tests/redsox.test.cjs` to check the schedule logic offline.
+
 ## Link preview artwork
 
 From the repo root, run `python3 -m http.server 4192 --bind 127.0.0.1` and open [the card](http://127.0.0.1:4192/tools/og-card/). The template reuses the desktop icons, cat, and fonts. Wait for the icons and fonts to load, then capture a 1200 × 630 viewport at device scale 1 as `dist/assets/og-image.jpg`. Check that the name and computer fit in a centered square crop. Capture [the home screen icon](http://127.0.0.1:4192/tools/og-card/?icon) at 180 × 180 as `dist/assets/apple-touch-icon.png`. Bump the image version in both social tags in `dist/index.html`.
