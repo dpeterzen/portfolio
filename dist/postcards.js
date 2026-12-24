@@ -21,7 +21,7 @@
     keep: {
       name:'Keep', ink:'#263f73', paper:'#fff3db', stamp:'#9bbfee',
       city:['.keep-city','Meet me on the bridge after the last bell.'],
-      room:['.keep-room','Type quietly. The pup just fell asleep.'],
+      room:['.keep-room','Type quietly. The dragon just fell asleep.'],
       motif:[
         '   #      #   ',
         '  ###    ###  ',
