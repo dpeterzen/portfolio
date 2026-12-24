@@ -1,10 +1,10 @@
 # Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
-# The CSP mirrors what the site loads today: its own scripts, images and CSS, plus Google Fonts and MLB schedule data.
-# style-src needs 'unsafe-inline' because app.js writes style="" attributes into markup; scripts stay 'self' only.
+# Cloudflare injects beacon.min.js, sometimes with a version suffix. Its /cdn-cgi/rum requests are same-origin.
+# style-src needs 'unsafe-inline' because app.js writes style="" attributes into markup.
 # A new external script, font, image or iframe has to be added here or the browser blocks it.
 # HSTS leaves out includeSubDomains and preload on purpose, so a future subdomain on plain HTTP still works.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://statsapi.mlb.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://statsapi.mlb.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
