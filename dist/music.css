@@ -52,7 +52,7 @@
 .music-window .deck-volume input[type=range] {--active:var(--accent);--track:var(--bevel-shadow)}
 .music-window .deck-controls [data-player=mini] {min-width:50px}
 .deck-list {
-  flex:0 0 112px;overflow-y:auto;scrollbar-width:thin;padding:4px;background:var(--paper);
+  flex:0 0 146px;overflow-y:auto;scrollbar-width:thin;padding:4px;background:var(--paper);
 }
 .deck-row {display:flex;align-items:stretch}
 .deck-row button {height:34.5px;border:0;background:transparent;min-width:0}
@@ -110,4 +110,69 @@
 @media (max-height:510px) {
   .music-window:not(.mini-player) .deck-screen {flex-basis:114px}
   .deck-controls {padding-block:4px}
+}
+
+/* The turntable is a removable layer over the live ribbons. */
+.deck-screen {--label:#ffde8e}
+.deck-screen[data-label=keep] {--label:#a4dfff}
+.deck-screen[data-label=coda] {--label:#82f3cc}
+.deck-screen[data-label=vault] {--label:#ff99c5}
+.deck-screen .deck-display {padding-right:98px}
+.deck-tempo {
+  position:absolute;right:16px;bottom:44px;color:var(--label);
+  font:500 11px/1.5 var(--mono);letter-spacing:.25px;
+}
+.music-window .deck-screen [data-player=vinyl] {
+  left:11px;right:auto;width:auto;gap:6px;padding-inline:8px;
+  font-size:10px;color:#eadffc;
+}
+[data-player=vinyl]::before {
+  content:'';border-radius:50%;width:10px;height:10px;
+  border:2px solid currentColor;background:radial-gradient(currentColor 1px,transparent 2px);
+}
+.music-window .deck-screen [data-player=vinyl][aria-pressed=true] {color:var(--label);box-shadow:inset 0 0 0 1px currentColor}
+.turntable {
+  position:absolute;top:44%;left:50%;translate:-50% -50%;
+  height:min(47%,37cqw);aspect-ratio:1;
+}
+.record {
+  width:100%;height:100%;padding:0;display:grid;place-items:center;
+  border-radius:50%;border:2px solid #080819;
+  box-shadow:0 0 0 1px #ffffff4a,0 3px 8px #000a,inset 0 0 0 3px #222339;
+  background:conic-gradient(from 10deg,transparent 3%,#bae0ff45 10%,transparent 15% 45%,#cbbbed54 58%,transparent 66%),
+    repeating-radial-gradient(circle,#201f32 0 1px,#0a0919 1px 3px);
+}
+.music-window .window-content .record svg {
+  width:100%;height:100%;border-radius:50%;
+  padding:23%;box-shadow:inset 0 0 0 1px #aaa5d84a;
+  background:conic-gradient(from 10deg,transparent 0 22%,#ababef18 25%,transparent 29% 66%,#e0c7ff18 70%,transparent 75%);
+  animation:spin-record 1.8s linear infinite paused;
+}
+.record:hover {box-shadow:0 0 0 2px var(--label),0 0 14px #ffffff60}
+.music-window.playing .window-content .record svg {animation-play-state:running}
+@keyframes spin-record {to{transform:rotate(1turn)}}
+.music-window .window-content .tonearm {
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+  filter:drop-shadow(1px 2px 1px #0009);
+}
+.tonearm g {transform-origin:90px 10px;transform:rotate(-24deg);transition:transform .42s ease}
+.playing .tonearm g {transform:rotate(var(--arm))}
+.deck-screen:not(.vinyl-on) .turntable,.mini-player :is(.deck-tempo,[data-player=vinyl],.tonearm) {display:none}
+.mini-player .window-content .turntable .tonearm {display:none}
+.mini-player .turntable {top:auto;bottom:32px;left:10px;translate:none;height:34px}
+.mini-player .vinyl-on .deck-display {padding-left:52px}
+.rolling-time {display:flex;height:1.15em;line-height:1.15;overflow:hidden}
+.rolling-time span {position:relative}
+.rolling-time span::before {position:absolute;left:0;bottom:100%;content:attr(data-previous)}
+[data-motion=off] .tonearm g {transition:none}
+@container (max-width:365px) {
+  .deck-screen .deck-display {padding-right:78px}
+  .deck-tempo {right:12px;font-size:10px}
+}
+@media (max-height:595px) {
+  .music-window:not(.mini-player) .turntable {top:36%;height:42%}
+}
+@media (max-height:510px) {
+  .music-window:not(.mini-player) .turntable {top:33%}
+  .music-window:not(.mini-player) .deck-title {font-size:17px}
 }

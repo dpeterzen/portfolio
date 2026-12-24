@@ -2,7 +2,8 @@
 const skies = {
   dune: ['#100c20','#401839','#fb6935','#ffb353','#ffdaa0'],
   keep: ['#070d21','#172760','#765bff','#44afff','#9deaff'],
-  coda: ['#07151e','#103c46','#08a993','#68b9f6','#adfadc']
+  coda: ['#07151e','#103c46','#08a993','#68b9f6','#adfadc'],
+  vault: ['#100a20','#3b1358','#9a46f9','#fc448a','#ffc58d']
 };
 const tau = Math.PI*2;
 
@@ -60,10 +61,28 @@ export function createVisualizer(canvas) {
       return;
     }
     ctx.drawImage(sky,0,0);
-    const lobes=world==='dune'?3:world==='keep'?5:2;
+    const lobes=world==='dune'?3:world==='keep'?5:world==='vault'?6:2;
     const t=phase;
     ctx.save();
     ctx.globalCompositeOperation='lighter';
+    // The bonus track has a pair of brick walls driven by the bass and hats.
+    if (world==='vault') {
+      for (let i=0;i<14;i++) {
+        const hzBin=Math.floor(1.45**i);
+        const strength=playing && root.dataset.motion==='on' ? band(hzBin,hzBin*2) : .3;
+        const count=1+Math.floor(10*strength**2);
+        const x=Math.round(cx*(.88-.019*i));
+        for(let j=0;j<count;j++) {
+          ctx.globalAlpha=.25+.55*j/count;
+          ctx.fillStyle=colors[j===count-1?4:j>4?3:2];
+          const y=Math.round(cy+(i-7)*radius*.066);
+          const w=Math.max(1,Math.round(radius*.073));
+          const dx=x-j*(w+1);
+          ctx.fillRect(Math.floor(cx-dx-w),y,w,Math.max(1,Math.round(radius*.04)));
+          ctx.fillRect(Math.floor(cx+dx),y,w,Math.max(1,Math.round(radius*.04)));
+        }
+      }
+    }
     // Fold the waveform around the star, one ribbon for each orbit.
     for (let ring=0;ring<15;ring++) {
       const q=ring/14;
@@ -107,7 +126,7 @@ export function createVisualizer(canvas) {
     low+=(band(1,6)-low)*.28;
     melody+=(band(6,28)-melody)*.28;
     high+=(band(28,160)-high)*.28;
-    phase+=Math.min(80,now-previous)*(.00035+.0007*melody);
+    phase+=Math.min(80,now-previous)*(.00035+.0007*melody+(world==='vault' ? .0017*low : 0));
     previous=now;
     draw();
   }

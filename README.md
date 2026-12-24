@@ -28,15 +28,16 @@ Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a tim
 
 Select the cassette in the taskbar or open [Music.exe](https://danimal-dev.com/#music). The current world selects the opening track. Press Play or choose a track to start listening. The music continues through scene changes and while minimized. Close the player to stop. **Mini** switches to a draggable tape deck. **Add files** queues songs from your device for the current tab. The files stay in the browser and disappear on reload.
 
-The player loads on demand and uses one audio element. The pixel visualizer reads the waveform and frequency bands through Web Audio. It stops rendering when hidden, paused or set to reduced motion.
+The player starts silent with the volume set to 24%. It loads on demand and uses one audio element. The pixel visualizer reads the waveform and frequency bands through Web Audio. It stops rendering when hidden, paused or set to reduced motion. **Vinyl** toggles the turntable. Click the record to play or pause. BPM values are estimates from the bundled recordings.
 
 | World | Music |
 | --- | --- |
 | Dune | *Rooftops at Dusk*, original instrumental generated with OpenAI Sound |
 | Keep | *The Sleeping Tower*, original instrumental generated with OpenAI Sound |
 | Coda | Claude Debussy’s *Clair de lune*, [piano rendition by 88 Commons](https://88commons.com/piece/clair-de-lune/) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Bonus | *Secret Floor*, original instrumental generated with OpenAI Sound |
 
-The MP3s in `dist/assets/music` have matched playback levels. The two original tracks have short fades. The Coda track omits the film’s opening and closing silence.
+The MP3s in `dist/assets/music` have matched playback levels, with the bonus track a little quieter. The three original tracks have short fades. The Coda track omits the film’s opening and closing silence. Playback stops after Coda so the faster bonus track only plays on request.
 
 The speaker loads the Press theme from [Cuelume](https://github.com/danielwh2/cuelume) 0.2.10 independently of the music player. The local ES module in `dist/vendor` bundles the playback functions and includes the [MIT license](dist/vendor/cuelume-LICENSE.txt).
 

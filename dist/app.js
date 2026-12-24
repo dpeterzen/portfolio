@@ -32,7 +32,7 @@ let desktopReady = false;
 const windowEffects = new Map();
 let music, musicLoading;
 function loadMusic(app) {
-  musicLoading ??= import('./music.js?v=1').then(async ({createPlayer}) => {
+  musicLoading ??= import('./music.js?v=2').then(async ({createPlayer}) => {
     music = await createPlayer(app);
     music.sync(model.get('music'));
   }).catch(() => {
@@ -150,7 +150,7 @@ function makeWindow(entry,index) {
   app.innerHTML=title+`<div class="window-content">${entry.content?entry.content():entry.game?window.PortfolioArcade.content(entry.id):entry.project?projectContent(entry.project):entry.id==='camera'?window.PortfolioPostcards.content():entry.id==='about'?aboutContent():entry.id==='guestbook'?guestbookContent():entry.id==='terminal'?window.PortfolioSecrets.terminalContent():entry.id==='letter'?window.PortfolioSecrets.letterContent():entry.id==='notes'?window.PortfolioSecrets.notesContent():displayContent()}</div><span class="resize-grip" aria-hidden="true"></span>`;
   if(entry.game) app.classList.add('game-window');
   const width=entry.id==='camera'?730:entry.game?(entry.id==='snake'?530:650):entry.id==='notes'?570:entry.id==='terminal'?580:entry.id==='letter'?510:entry.project?740:entry.id==='about'?528:entry.id==='guestbook'?440:490;
-  const height=entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
+  const height=entry.id==='music'?548:entry.id==='camera'?600:entry.game?650:entry.id==='notes'?590:entry.id==='terminal'?410:entry.id==='letter'?480:entry.project?426:entry.id==='about'?442:entry.id==='guestbook'?540:510;
   app.style.width=`${width}px`; app.style.height=`${height}px`;
   if(!['about','camera','globe'].includes(entry.id) && !entry.project) {
     app.style.left=`${Math.max(8, Math.min(235+index*22, workspace.clientWidth-width-16))}px`;
