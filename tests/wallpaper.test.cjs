@@ -153,3 +153,16 @@ assert.equal(app.root.dataset.wallpaperScene,'city','automatic alternation conti
 app.document.emit('portfolio:enter-room');
 app.document.emit('portfolio:enter-room');
 assert.equal(app.root.dataset.wallpaperScene,'room','repeated entry never toggles back outside');
+
+app = setup();
+app.document.emit('portfolio:exit-room');
+assert.equal(app.root.dataset.wallpaperScene,'city','exiting does nothing outdoors');
+app.document.emit('portfolio:enter-room');
+app.advance(25000);
+app.document.emit('portfolio:exit-room');
+assert.equal(app.root.dataset.wallpaperScene,'city','indoor window leads back outside');
+assert.equal(app.root.dataset.wallpaperTransition,'manual');
+app.advance(29999);
+assert.equal(app.root.dataset.wallpaperScene,'city','exiting resets the automatic deadline');
+app.advance(1);
+assert.equal(app.root.dataset.wallpaperScene,'room','automatic alternation continues after exit');

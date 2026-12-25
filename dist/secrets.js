@@ -140,6 +140,7 @@
       else sound(detail.id === 'notes' ? 'ready' : 'open');
     });
     document.addEventListener('portfolio:enter-room', () => sound('navigate'));
+    document.addEventListener('portfolio:exit-room', () => sound('navigate','back'));
     document.addEventListener('change', ({target}) => {
       if (target.matches('input[type=checkbox],input[type=radio]')) sound('toggle',target.checked?'forward':'back');
       // A single tick when a drag finishes, including volume and seek.
@@ -192,9 +193,10 @@
     const input = document.querySelector('#terminal-input');
     const output = document.querySelector('#terminal-output');
     const lampButton = document.querySelector('#desk-lamp');
+    const exitButton = document.querySelector('#scene-exit');
     const history = []; let historyIndex = 0, draft = '';
     let lamp = {dune:true,keep:true,coda:true};
-    let lampScene = null, lampHintTimer, lampReveal;
+    let lampScene = null, lampHintTimer, reveals = [];
     const found = new Set();
     try {
       const saved = JSON.parse(localStorage.getItem('portfolio-lamps-v1'));
@@ -256,8 +258,10 @@
         lampScene = scene; clearTimeout(lampHintTimer);
         // A mouse finds the hint by coming near the circle; touch has no hover, so it still flashes once per scene.
         if (!finePointer.matches) {
-          lampButton.dataset.hint = 'visible';
-          lampHintTimer = setTimeout(() => { delete lampButton.dataset.hint; },4500 + revealDelay);
+          for (const button of [lampButton,exitButton]) button.dataset.hint = 'visible';
+          lampHintTimer = setTimeout(() => {
+            for (const button of [lampButton,exitButton]) delete button.dataset.hint;
+          },4500 + revealDelay);
         }
       }
       lampButton.hidden = false;
@@ -267,7 +271,7 @@
       lampButton.setAttribute('aria-label',label); lampButton.title = label;
       const hint = lampButton.querySelector('.lamp-hint');
       const action = finePointer.matches ? 'click' : 'tap';
-      hint.textContent = indoors ? `${action} lamp` : `${action} window · enter`;
+      hint.textContent = indoors ? `${action} lamp` : 'enter';
       hint.style.setProperty('--hint-shift','0px');
       const bounds = document.querySelector('#workspace').getBoundingClientRect();
       const hit = lampButton.getBoundingClientRect();
@@ -277,17 +281,37 @@
         const shift = Math.max(bounds.left + 8 - hintBounds.left, Math.min(0,bounds.right - 8 - hintBounds.right));
         hint.style.setProperty('--hint-shift',`${shift / window.PortfolioZoom()}px`);
       }
+      syncExit(indoors,bounds);
       if (sceneChanged) {
-        lampReveal?.cancel();
+        reveals.forEach(animation => animation.cancel());
         // The target moves with the incoming artwork; reveal it after that
         // scene becomes legible, rather than flashing over the outgoing one.
-        if (animateReveal && !lampButton.hidden) lampReveal = lampButton.animate(
+        reveals = !animateReveal ? [] : [lampButton,exitButton].filter(button => !button.hidden).map(button => button.animate(
           [{opacity:0},{opacity:1}],
           {duration:automatic ? 500 : 360,delay:revealDelay,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'}
-        );
+        ));
       }
       if (lampButton.hidden && document.activeElement === lampButton) document.querySelector('#start-button').focus({preventScroll:true});
       syncHintReach();
+    }
+    // The outline scales with the artwork. Only its label needs placing: just above the sill,
+    // centered on however much of the window this viewport's crop leaves on screen.
+    function syncExit(indoors,bounds) {
+      const focused = document.activeElement === exitButton;
+      exitButton.hidden = !indoors;
+      if (indoors) {
+        const area = exitButton.querySelector(`.exit-${currentTheme()} .exit-area`).getBoundingClientRect();
+        const left = Math.max(area.left,bounds.left), right = Math.min(area.right,bounds.right);
+        const top = Math.max(area.top,bounds.top), bottom = Math.min(area.bottom,bounds.bottom);
+        const zoom = window.PortfolioZoom();
+        exitButton.hidden = right - left < 24 * zoom || bottom - top < 24 * zoom;
+        if (!exitButton.hidden) {
+          const plane = exitButton.getBoundingClientRect();
+          exitButton.style.setProperty('--exit-x',`${((left + right) / 2 - plane.left) / zoom}px`);
+          exitButton.style.setProperty('--exit-y',`${(bottom - plane.top) / zoom}px`);
+        }
+      }
+      if (focused && exitButton.hidden) (lampButton.hidden ? document.querySelector('#start-button') : lampButton).focus({preventScroll:true});
     }
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     // Distance from the circle's edge, in px, at which its hint appears.
@@ -523,6 +547,12 @@
         document.dispatchEvent(new CustomEvent('portfolio:enter-room'));
         document.querySelector('#desktop-status').textContent = 'Stepped inside.';
       }
+    });
+    exitButton.addEventListener('click', event => {
+      // The second half of a double-click on "enter" can land on the window that just appeared.
+      if (event.detail > 1) return;
+      document.dispatchEvent(new CustomEvent('portfolio:exit-room'));
+      document.querySelector('#desktop-status').textContent = 'Stepped outside.';
     });
     document.addEventListener('portfolio:theme', syncTheme);
     document.addEventListener('portfolio:window-open', event => {

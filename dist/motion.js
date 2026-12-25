@@ -61,6 +61,7 @@
   document.querySelectorAll('[data-scene-step]').forEach(button => {
     button.addEventListener('click', () => entrance?.cancel());
   });
+  document.addEventListener('portfolio:exit-room', () => entrance?.cancel());
   let activeFlight = null;
   document.addEventListener('portfolio:coda-unlocked', event => {
     if (root.dataset.motion === 'off' || preference.matches || document.hidden) return;
@@ -115,7 +116,7 @@
     }
     if (root.dataset.motion === 'off') {
       entrance?.cancel();
-      document.querySelectorAll('.app-window, .lamp-glow, .coda-flight, #desk-lamp').forEach(app => {
+      document.querySelectorAll('.app-window, .lamp-glow, .coda-flight, #desk-lamp, #scene-exit').forEach(app => {
         app.getAnimations().forEach(animation => animation.cancel());
       });
     }

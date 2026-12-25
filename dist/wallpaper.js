@@ -47,6 +47,10 @@
     if (root.dataset.wallpaperScene !== 'room') advance(1,true);
     schedule();
   });
+  document.addEventListener('portfolio:exit-room', () => {
+    if (root.dataset.wallpaperScene === 'room') advance(-1,true);
+    schedule();
+  });
 
   function syncControl() {
     control.checked = enabled && !motion.matches;
