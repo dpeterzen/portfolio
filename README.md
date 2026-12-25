@@ -36,7 +36,7 @@ Both indoor dragons breathe in their sleep. Coda's blue notes glint one at a tim
 
 ## Music
 
-Select the cassette in the taskbar or open [Music.exe](https://danimal-dev.com/#music). The player opens on *Night Signal*. Changing the display leaves both the playlist and the playhead alone. Press Play or choose a track to start listening. The music continues through scene changes and while minimized. Close the player to stop. **Mini** switches to a draggable tape deck. **Add files** queues songs from your device for the current tab. The files stay in the browser and disappear on reload.
+Select the cassette in the taskbar or open [Music.exe](https://danpeterson.dev/#music). The player opens on *Night Signal*. Changing the display leaves both the playlist and the playhead alone. Press Play or choose a track to start listening. The music continues through scene changes and while minimized. Close the player to stop. **Mini** switches to a draggable tape deck. **Add files** queues songs from your device for the current tab. The files stay in the browser and disappear on reload.
 
 When the pointer leaves the player, the controls and visualizer frost over. The current track, title and waveform stay sharp. Hover over the player or tab back into it to clear the glass.
 
@@ -64,13 +64,13 @@ Opening Music from the desktop, TV, Start menu or taskbar enables interface soun
 
 ## Go Sox
 
-Open **Go Sox** from the desktop, Start menu or [direct link](https://danimal-dev.com/#redsox). Choose a month to see its win/loss tally, then a date to see the opponent and score or start time. Doubleheaders have two markers and two rows of details. The browser loads the Boston Red Sox regular-season schedule from MLB when the window opens. Reopening it within five minutes reuses the result. Between seasons, the board keeps the last season’s calendar and record and shows the next scheduled games when available. All times are Eastern.
+Open **Go Sox** from the desktop, Start menu or [direct link](https://danpeterson.dev/#redsox). Choose a month to see its win/loss tally, then a date to see the opponent and score or start time. Doubleheaders have two markers and two rows of details. The browser loads the Boston Red Sox regular-season schedule from MLB when the window opens. Reopening it within five minutes reuses the result. Between seasons, the board keeps the last season’s calendar and record and shows the next scheduled games when available. All times are Eastern.
 
 The app uses no API key, background polling or application server. The site allows connections to `https://statsapi.mlb.com` in `dist/_headers`. When the feed is unavailable, visitors can retry or follow the [full schedule](https://www.mlb.com/redsox/schedule). Run `node tests/redsox.test.cjs` to check the schedule logic offline.
 
 ## Globe
 
-Open **Globe** from the desktop, Start menu or [direct link](https://danimal-dev.com/#globe). The canvas turns toward Boston, drops a city pin and shows the local time. Four seconds after the pin lands, a tiny saucer flies around Earth once. **Spin again** replays the sequence. With motion disabled the pin appears immediately and the saucer stays hidden.
+Open **Globe** from the desktop, Start menu or [direct link](https://danpeterson.dev/#globe). The canvas turns toward Boston, drops a city pin and shows the local time. Four seconds after the pin lands, a tiny saucer flies around Earth once. **Spin again** replays the sequence. With motion disabled the pin appears immediately and the saucer stays hidden.
 
 The coordinates are fixed to central Boston. The app never requests a visitor's location. The coastline samples in `dist/globe.js` come from [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), sampled every two degrees of latitude. Rendering runs locally with no map service.
 

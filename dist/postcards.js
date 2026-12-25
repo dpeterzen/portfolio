@@ -172,7 +172,7 @@
         ctx.font = '600 76px "Pixelify Sans",monospace';
         ctx.fillText(`Greetings from ${place.name}`,68,1080);
         ctx.font = '500 27px "IBM Plex Mono",monospace';
-        ctx.fillText('danimal-dev.com',65,1202);
+        ctx.fillText('danpeterson.dev',65,1202);
         ctx.fillRect(346,1190,1389,3);
         postmark(ctx,place,date);
         caption.value = message;
