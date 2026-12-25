@@ -64,7 +64,7 @@ Opening Music from the desktop, TV, Start menu or taskbar enables interface soun
 
 ## Go Sox
 
-Open **Go Sox** from the desktop, Start menu or [direct link](https://danpeterson.dev/#redsox). Choose a month to see its win/loss tally, then a date to see the opponent and score or start time. Doubleheaders have two markers and two rows of details. The browser loads the Boston Red Sox regular-season schedule from MLB when the window opens. Reopening it within five minutes reuses the result. Between seasons, the board keeps the last season’s calendar and record and shows the next scheduled games when available. All times are Eastern.
+Open **Sox** on the desktop, **Go Sox** in the Start menu or the [direct link](https://danpeterson.dev/#redsox). Choose a month to see its win/loss tally, then a date to see the opponent and score or start time. Doubleheaders have two markers and two rows of details. The browser loads the Boston Red Sox regular-season schedule from MLB when the window opens. Reopening it within five minutes reuses the result. Between seasons, the board keeps the last season’s calendar and record and shows the next scheduled games when available. All times are Eastern.
 
 The app uses no API key, background polling or application server. The site allows connections to `https://statsapi.mlb.com` in `dist/_headers`. When the feed is unavailable, visitors can retry or follow the [full schedule](https://www.mlb.com/redsox/schedule). Run `node tests/redsox.test.cjs` to check the schedule logic offline.
 

@@ -10,7 +10,7 @@ const entries = [
   {id:'moonworm',title:'Moonworm.exe',icon:'moonworm',game:true,windowTitle:'Moonworm.exe — Pocket arcade'},
   {id:'cartwars',title:'Cartwars.exe',icon:'cartwars',game:true,windowTitle:'Cartwars.exe — Lot C'},
   {id:'guestbook',title:'Guestbook',icon:'notebook',windowTitle:'Guestbook — Visitor log'},
-  {id:'redsox',title:'Go Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
+  {id:'redsox',title:'Go Sox',iconTitle:'Sox',icon:'redsox',windowTitle:'Go Sox',content:window.RedSox.content,route:true},
   {id:'globe',title:'Globe',icon:'globe',windowTitle:'Globe.exe',content:window.PortfolioGlobe.content,route:true},
   {id:'music',title:'Music',icon:'music',windowTitle:'Music.exe',route:true,content:()=>'<p role="status">Loading player…</p>'},
   {id:'display',title:'Display',icon:'display',windowTitle:'Display Properties'},
@@ -72,8 +72,8 @@ function launchIcon(entry) {
   if (entry.launcher === false) return;
   if (entry.desktop !== false) {
     const button = document.createElement('button'); button.type='button'; button.className=`desktop-icon ${entry.project?.visual || ''}`;
-    button.dataset.open=entry.id; button.setAttribute('aria-label',`Open ${entry.title}${entry.project?' project folder':''}`);
-    button.innerHTML=`<span class="icon-art">${entryIcon(entry)}${entry.id==='display'?displayStorm:''}</span><span class="icon-label">${entry.title}</span>`;
+    button.dataset.open=entry.id; button.setAttribute('aria-label',`Open ${entry.iconTitle || entry.title}${entry.project?' project folder':''}`);
+    button.innerHTML=`<span class="icon-art">${entryIcon(entry)}${entry.id==='display'?displayStorm:''}</span><span class="icon-label">${entry.iconTitle || entry.title}</span>`;
     button.addEventListener('click',()=>{ selectIcon(button); openWindow(entry.id,true); });
     if (entry.id==='music') document.querySelector('.desktop-pair').prepend(button);
     else icons.append(button);
