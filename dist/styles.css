@@ -505,7 +505,7 @@ html[data-motion=off] #desk-lamp::after{display:none}
 .exit-area{fill-opacity:0;pointer-events:all;cursor:pointer;transition:fill-opacity .6s ease}
 .exit-line{fill:none;stroke:#f4d295;stroke-opacity:.5;stroke-width:1.25;stroke-dasharray:1.25 2.5;vector-effect:non-scaling-stroke;pointer-events:none;transition:stroke-opacity .6s ease}
 #scene-exit:is(:hover,:focus-visible) .exit-area{fill-opacity:1}
-#scene-exit:is(:hover,:focus-visible) .exit-line{stroke-opacity:.8}
+#scene-exit:is(:hover,:focus-visible) .exit-line{stroke-opacity:.7}
 #scene-exit .lamp-hint{top:auto;bottom:calc(100% - var(--exit-y,100%) + var(--exit-lift,12px));left:var(--exit-x,50%);transform:translateX(-50%)}
 #scene-exit:is([data-hint=visible],:hover,:focus-visible) .lamp-hint{opacity:.9;transition-duration:.25s}
 html[data-motion=off] :is(.exit-area,.exit-line){transition:none}
