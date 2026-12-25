@@ -293,6 +293,7 @@
       }
       if (lampButton.hidden && document.activeElement === lampButton) document.querySelector('#start-button').focus({preventScroll:true});
       syncHintReach();
+      if (exitButton.dataset.hint) wakeExit();
     }
     // The outline scales with the artwork. Only its label needs placing: just above the sill,
     // centered on however much of the window this viewport's crop leaves on screen.
@@ -329,6 +330,43 @@
       pointer = {x:event.clientX,y:event.clientY};
       pointerFrame ||= requestAnimationFrame(syncHintReach);
     }, {passive:true});
+    // The window's dots ease into a slow crawl, coast to a stop, and glow warmest nearest the cursor.
+    // Keyboard and touch have no cursor, so their light rests on the sill by the label.
+    const CRAWL_SPEED = 4, CRAWL_EASE = .45, LIGHT_EASE = .12;
+    const DASH_PERIOD = 3.75; // Matches stroke-dasharray, so wrapping the offset never shows.
+    const exitArt = exitButton.querySelector('svg'), exitLamp = exitButton.querySelector('#exit-lamp');
+    for (const line of exitButton.querySelectorAll('.exit-line')) {
+      const lit = line.cloneNode(); lit.classList.add('exit-lit'); lit.style.stroke = 'url(#exit-lamp)';
+      line.after(lit);
+    }
+    let exitFrame = 0, exitTime = 0, crawl = 0, crawlSpeed = 0, light = null;
+    function wakeExit() {
+      if (exitFrame || exitButton.hidden) return;
+      exitTime = performance.now(); light = null;
+      exitFrame = requestAnimationFrame(stepExit);
+    }
+    function stepExit(now) {
+      exitFrame = 0;
+      const elapsed = Math.min(.1,Math.max(0,(now - exitTime) / 1000)); exitTime = now;
+      if (exitButton.hidden) { crawlSpeed = 0; return; }
+      const active = exitButton.matches(':hover,:focus-visible,[data-hint=visible]'), moving = root.dataset.motion !== 'off';
+      crawlSpeed = moving ? crawlSpeed + ((active ? CRAWL_SPEED : 0) - crawlSpeed) * (1 - Math.exp(-elapsed / CRAWL_EASE)) : 0;
+      crawl = (crawl + crawlSpeed * elapsed) % DASH_PERIOD;
+      exitButton.style.setProperty('--exit-crawl',`${-crawl}px`);
+      if (active) {
+        const art = exitArt.getBoundingClientRect(), zoom = window.PortfolioZoom();
+        const byCursor = pointer && exitButton.matches(':hover');
+        const x = byCursor ? pointer.x - art.left : parseFloat(exitButton.style.getPropertyValue('--exit-x')) * zoom;
+        const y = byCursor ? pointer.y - art.top : parseFloat(exitButton.style.getPropertyValue('--exit-y')) * zoom;
+        const target = {x:x / art.width * 1672, y:y / art.height * 941};
+        const follow = light && moving ? 1 - Math.exp(-elapsed / LIGHT_EASE) : 1;
+        light ??= target;
+        light = {x:light.x + (target.x - light.x) * follow, y:light.y + (target.y - light.y) * follow};
+        exitLamp.setAttribute('cx',light.x.toFixed(1)); exitLamp.setAttribute('cy',light.y.toFixed(1));
+      }
+      if (active || crawlSpeed > .05) exitFrame = requestAnimationFrame(stepExit); else crawlSpeed = 0;
+    }
+    for (const type of ['pointerover','focus']) exitButton.addEventListener(type,wakeExit);
     document.documentElement.addEventListener('mouseleave', () => { pointer = null; syncHintReach(); });
     // The border beam runs once as the desktop settles, then on a slow repeat, so the circle reads as
     // something to click without moving all the time.
